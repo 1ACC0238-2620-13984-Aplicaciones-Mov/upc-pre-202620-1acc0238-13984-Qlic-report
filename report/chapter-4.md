@@ -798,6 +798,298 @@ Para la entrega se requiere una captura de GitHub Insights con el periodo del Sp
 
 ### 4.2.2. Sprint 2
 
+#### 4.2.2.1. Sprint Planning 2
+
+El Sprint 2 se desarrolló entre el 7 de octubre y el 12 de noviembre de 2026, a continuación de la entrega TB1. Su planificación partió de dos condiciones: el RESTful API ya contaba con autenticación, registro de dispositivos y detección de fugas (Sprint 1), y la solución todavía no tenía una aplicación móvil que lo consumiera. Por ello el equipo priorizó, junto con las historias del backlog, la construcción de la aplicación nativa en Kotlin y la base de la aplicación en Flutter, integradas con el API desplegado.
+
+Durante el Sprint el equipo ajustó el alcance respecto de la asignación inicial del Product Backlog: se adelantaron las historias de suscripciones (US31–US34), soporte (US35–US38) y gestión de la cuenta (US07–US09), que la aplicación móvil necesitaba para completar sus flujos principales, y se trasladaron al Sprint 3 las historias de reportes (US21–US23), tanques (US28 y US29) y organización por local (US13). La sección 2.4.3 refleja esta redistribución.
+
+| Campo de planificación | Registro del Sprint 2 |
+|---|---|
+| Sprint # | Sprint 2 |
+| **Sprint Planning Background** | |
+| Date | 2026-10-07 |
+| Time | 5:00 PM |
+| Location | Reunión virtual mediante Discord |
+| Prepared By | Avila Palacios, Aaron Alexander |
+| Attendees (to planning meeting) | Avila Palacios, Aaron Alexander / Briceño Llanos, Ayrton Omar / Conde Huashuayo, Sebasthian Alex / Condori Lozano, Alessandro Ramiro |
+| Sprint 1 Review Summary | El Sprint 1 entregó el Landing Page desplegado en GitHub Pages con la propuesta de valor, los planes, el formulario de contacto y el selector de idioma (US01–US04), y el RESTful API desplegado en Render con siete endpoints documentados en Swagger: registro e inicio de sesión con token JWT (US05, US06, TS01), registro y asignación de dispositivos (US10–US12) y detección y consulta de alertas de fuga (US15, US16). Quedó pendiente la aplicación móvil, sin la cual las historias del API no podían ser utilizadas por los segmentos objetivo. |
+| Sprint 1 Retrospective Summary | El equipo identificó como acierto la separación del backend por bounded contexts y el uso de Conventional Commits. Como oportunidades de mejora señaló que la mayor parte de los commits se concentró en los días previos a la entrega, que las tarjetas de Trello no se actualizaron durante el Sprint y que algunos cambios se integraron directamente en `main`. Se acordó trabajar cada historia en una rama `feature/*`, integrarla en `develop` mediante pull request y distribuir el avance a lo largo del Sprint. |
+| **Sprint Goal & User Stories** | |
+| Sprint 2 Goal | *Our focus is on* llevar Qlic al celular del suscriptor con una aplicación conectada al API, y en darle control sobre sus alertas, su plan, el acceso de otras personas y la atención de incidencias. *We believe it delivers* autonomía para gestionar el monitoreo del agua sin depender del equipo de Qlic *to* responsables de PYMES y jefes de hogar. *This will be confirmed when* un suscriptor puede, desde la aplicación Android, iniciar sesión, registrar un dispositivo, configurar el umbral de una alerta, contratar o cambiar su plan, invitar a otro usuario y registrar una incidencia contra el API desplegado. |
+| Sprint 2 Velocity | 57 Story Points. El equipo tomó como referencia la capacidad demostrada en el Sprint 1 y la amplió al incorporar el desarrollo de las aplicaciones móviles en paralelo con el backend. |
+| Sum of Story Points | 57 |
+
+*Tabla 4.2. User Stories del Sprint 2.*
+
+| User Story | Título | Producto | Story Points |
+|---|---|---|---:|
+| US07 | Recuperar el acceso a la cuenta | RESTful API | 3 |
+| US08 | Compartir el acceso con otro usuario | RESTful API y app Kotlin | 5 |
+| US09 | Actualizar los datos del perfil | RESTful API | 2 |
+| US17 | Configurar el umbral de consumo | RESTful API y app Kotlin | 5 |
+| US18 | Limitar la frecuencia de las notificaciones | RESTful API y app Kotlin | 3 |
+| US19 | Notificar la alerta a los usuarios autorizados | RESTful API y app Kotlin | 3 |
+| US20 | Confirmar la atención de una alerta | RESTful API y app Kotlin | 3 |
+| US24 | Identificar consumo en horarios sin actividad | RESTful API y app Kotlin | 5 |
+| US31 | Contratar un plan de suscripción | RESTful API y app Kotlin | 5 |
+| US32 | Acceder a un periodo de prueba | RESTful API y app Kotlin | 3 |
+| US33 | Cambiar o cancelar el plan contratado | RESTful API y app Kotlin | 5 |
+| US34 | Consultar el historial de pagos | RESTful API y app Kotlin | 2 |
+| US35 | Registrar una incidencia | RESTful API y app Kotlin | 3 |
+| US36 | Solicitar una visita técnica | RESTful API | 5 |
+| US37 | Hacer seguimiento a una incidencia | RESTful API y app Kotlin | 3 |
+| US38 | Consultar los términos y condiciones del servicio | RESTful API | 2 |
+| **Total** | | | **57** |
+
+Además de estas historias, el Sprint incluyó la integración en la aplicación Kotlin de las historias del Sprint 1 que ya estaban disponibles en el API (US05, US06, US10–US12, US15 y US16), la base de la aplicación Flutter con su flujo de autenticación, y las Technical Stories TS03 (ingesta de lecturas), TS04 (endpoints de alertas y umbrales) y TS07 (endpoints de suscripciones). Estos ítems no suman Story Points adicionales porque sus historias ya fueron estimadas en el Sprint en que se implementó su backend.
+
+#### 4.2.2.2. Aspect Leaders and Collaborators
+
+Los aspectos del Sprint 2 corresponden a los bounded contexts que se ampliaron en el RESTful API, a las dos aplicaciones móviles y a las actividades de despliegue, documentación y validación. Cada líder coordina las tareas de su aspecto en el Sprint Backlog 2 (sección 4.2.2.3) y es responsable de su evidencia; los colaboradores revisan los cambios e intervienen en las tareas compartidas.
+
+*Tabla 4.3. Leadership-and-Collaboration Matrix (LACX) del Sprint 2.*
+
+| Team Member (Last Name, First Name) | GitHub Username | IAM y acceso compartido (US07–US09) | Alertas configurables (US17–US20) | Suscripciones (US31–US34) | Soporte (US35–US38) | Consumo fuera de horario (US24, TS03) | App Android Kotlin | App Flutter | Despliegue y documentación de servicios | Evidencias de desarrollo y testing | Validación y evaluación heurística |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Avila Palacios, Aaron Alexander | `AaronAvilap` | C | C | C | C | C | **L** | C | C | C | C |
+| Briceño Llanos, Ayrton Omar | `AyrtonBriceno` | C | **L** | **L** | C | C | C | C | C | **L** | C |
+| Conde Huashuayo, Sebasthian Alex | `SebasthianCH` | C | C | C | C | C | C | **L** | C | C | **L** |
+| Condori Lozano, Alessandro Ramiro | `AlessandroRCL` | **L** | C | C | **L** | **L** | C | C | **L** | C | C |
+
+#### 4.2.2.3. Sprint Backlog 2
+
+El objetivo del Sprint 2 es que el suscriptor pueda gestionar desde la aplicación Android sus alertas, su plan, el acceso compartido y sus incidencias contra el API desplegado. Las historias se descompusieron en tareas de 4 a 8 horas, asignadas según la matriz LACX de la sección 4.2.2.2. El tablero de Trello del Sprint registra las tareas en las listas `To Do`, `In Progress`, `To Review` y `Done`; al cierre del Sprint todas se encuentran en `Done`.
+
+Tablero de Trello del Sprint 2: [COMPLETAR: URL pública del tablero]
+
+![Tablero de Trello del Sprint 2](../images/sprint2/trello-sprint2.png)
+
+*Figura 4.10.* Tablero de Trello del Sprint 2 al cierre del Sprint.
+
+*Tabla 4.4. Sprint Backlog 2.*
+
+| Sprint # | User Story Id | User Story Title | Work-Item / Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+|---:|---|---|---|---|---|---:|---|---|
+| 2 | US17 | Configurar el umbral de consumo | T2-01 | Umbral propio y automático | Modelar el umbral por Water Point con valor propio o calculado (+25 % sobre la línea base) y su handler | 6 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US18 | Limitar la frecuencia de las notificaciones | T2-02 | Preferencias de notificación | Implementar la ventana de agrupación y la urgencia mínima que habilita el envío push | 4 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US19 | Notificar la alerta a los usuarios autorizados | T2-03 | Destinatarios de alertas | Registrar, listar y habilitar o deshabilitar destinatarios de las alertas de la cuenta | 5 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US20 | Confirmar la atención de una alerta | T2-04 | Confirmación de atención | Registrar la acción realizada y cambiar la alerta a `ACKNOWLEDGED` | 4 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US17–US20 | Alertas configurables | T2-05 | Endpoints y pruebas de alertas | Exponer los endpoints de umbrales, preferencias, destinatarios y confirmación con pruebas JUnit 5 (TS04) | 6 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US31 | Contratar un plan de suscripción | T2-06 | Contratación y pago | Activar el plan con pago confirmado y registrar el rechazo sin activar la suscripción | 6 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US32 | Acceder a un periodo de prueba | T2-07 | Periodo de prueba | Otorgar el periodo de prueba una sola vez y restringir funciones al vencer | 4 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US33 | Cambiar o cancelar el plan contratado | T2-08 | Cambio y cancelación de plan | Programar el cambio para el siguiente periodo y cancelar manteniendo el acceso pagado | 5 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US34 | Consultar el historial de pagos | T2-09 | Historial de pagos y endpoints | Listar los pagos con fecha, monto, plan y estado y exponer los endpoints de suscripciones (TS07) | 4 | Briceño Llanos, Ayrton Omar | Done |
+| 2 | US07–US09 | Gestión de la cuenta | T2-10 | Categorías de error y claims JWT | Mapear las excepciones de dominio a 400, 403, 404 y 409 y obtener cuenta y permiso desde el token | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US07 | Recuperar el acceso a la cuenta | T2-11 | Restablecimiento de contraseña | Emitir un enlace de validez limitada, de un solo uso, sin revelar si el correo existe | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US08 | Compartir el acceso con otro usuario | T2-12 | Invitaciones y permisos | Invitar usuarios con permiso `VIEWER` u `OPERATOR` según el límite del plan, aceptar y revocar el acceso | 8 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US09 | Actualizar los datos del perfil | T2-13 | Perfil de la cuenta | Consultar y actualizar el perfil y el nombre del local con validación de campos obligatorios | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US07–US09 | Gestión de la cuenta | T2-14 | Endpoints IAM y pruebas | Exponer los endpoints con mensajes en `en_US` y `es_419` y pruebas unitarias y de integración | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US35 | Registrar una incidencia | T2-15 | Registro de incidencias | Registrar la incidencia por dispositivo, Water Point o alerta activa en estado `PENDING` | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US36 | Solicitar una visita técnica | T2-16 | Visita técnica | Solicitar la visita con ventana de disponibilidad y asignar un técnico con fecha programada | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US37, US38 | Seguimiento y términos | T2-17 | Consultas de soporte | Listar las incidencias con su estado y publicar los términos y condiciones vigentes | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US35–US38 | Soporte | T2-18 | Endpoints de soporte y pruebas | Exponer los endpoints de soporte con ACL hacia Alerting, Monitoring y Subscriptions y sus pruebas | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | TS03 | Endpoint de ingesta de lecturas | T2-19 | Ingesta de lecturas | Registrar las lecturas de consumo de cada dispositivo asociadas a su Water Point | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | US24 | Identificar consumo en horarios sin actividad | T2-20 | Reporte fuera de horario | Declarar el horario de actividad y separar el consumo dentro y fuera de él, con sus pruebas | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | — | Despliegue | T2-21 | Render Blueprint con PostgreSQL | Definir el servicio Docker y la base PostgreSQL administrada con credenciales inyectadas por variables de entorno | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | — | Documentación de servicios | T2-22 | OpenAPI del Sprint 2 | Documentar en Swagger los endpoints del Sprint y registrar la sección 4.2.2.7 | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | — | App Android | T2-23 | Proyecto Android y diseño | Crear el proyecto Kotlin con Jetpack Compose, tema Material 3, navegación y selector de idioma | 6 | Avila Palacios, Aaron Alexander | Done |
+| 2 | US05, US06 | Registro e inicio de sesión | T2-24 | Autenticación móvil | Implementar registro e inicio de sesión con sesión cifrada en Android Keystore | 8 | Avila Palacios, Aaron Alexander | Done |
+| 2 | — | App Android | T2-25 | Cliente API autenticado | Configurar Retrofit con el token Bearer y el manejo de errores del API | 4 | Avila Palacios, Aaron Alexander | Done |
+| 2 | US10–US12 | Gestión de dispositivos | T2-26 | Dispositivos en la app | Listar y registrar dispositivos con lectura de código QR y asignarlos a un Water Point | 8 | Avila Palacios, Aaron Alexander | Done |
+| 2 | US15–US20 | Alertas | T2-27 | Alertas en la app | Listar, filtrar y confirmar alertas y configurar umbrales, preferencias y destinatarios | 8 | Avila Palacios, Aaron Alexander | Done |
+| 2 | US31–US34 | Suscripciones | T2-28 | Suscripción en la app | Contratar, iniciar la prueba, cambiar o cancelar el plan y consultar el historial de pagos | 8 | Avila Palacios, Aaron Alexander | Done |
+| 2 | — | App Android | T2-29 | Dashboard y accesibilidad | Consolidar las métricas disponibles en el dashboard y completar localización y accesibilidad | 6 | Avila Palacios, Aaron Alexander | Done |
+| 2 | US24, US35, US08 | Consumo, soporte y acceso compartido | T2-30 | Pantallas complementarias | Agregar las pantallas de horario de actividad, incidencias y acceso compartido | 8 | Condori Lozano, Alessandro Ramiro | Done |
+| 2 | — | App Flutter | T2-31 | Base de la app Flutter | Configurar el proyecto, el cliente API, el tema, la sesión y los textos en inglés y español | 8 | Conde Huashuayo, Sebasthian Alex | Done |
+| 2 | US05, US06 | Registro e inicio de sesión | T2-32 | Autenticación en Flutter | Implementar el repositorio de autenticación y las pantallas de inicio de sesión y registro | 6 | Conde Huashuayo, Sebasthian Alex | Done |
+| 2 | — | Validación | T2-33 | Diseño de la validación | Definir participantes, tareas, métricas y guion de las entrevistas de validación (4.3.1) | 5 | Conde Huashuayo, Sebasthian Alex | Done |
+| 2 | — | Validación | T2-34 | Evaluación heurística | Registrar la evaluación según heurísticas de la aplicación y del Landing Page (4.3.3) | 5 | Conde Huashuayo, Sebasthian Alex | Done |
+| 2 | — | Evidencias | T2-35 | Evidencias de desarrollo y testing | Consolidar los commits, la matriz de pruebas y las capturas del Sprint | 5 | Briceño Llanos, Ayrton Omar | Done |
+
+#### 4.2.2.4. Development Evidence for Sprint Review
+
+En el Sprint 2 se trabajó sobre tres repositorios de producto. En el **RESTful API** (`qlic-backend-api`) se implementaron los bounded contexts de gestión de la cuenta (US07–US09), alertas configurables (US17–US20), suscripciones (US31–US34), soporte (US35–US38) y consumo fuera de horario (US24), además de la ingesta de lecturas (TS03) y el Blueprint de despliegue en Render con PostgreSQL. En la **aplicación Android** (`qlic-fronted-kotlin`), desarrollada con Kotlin, Jetpack Compose y Material 3, se construyeron el registro e inicio de sesión con sesión cifrada, la gestión de dispositivos con lectura de código QR, la gestión de alertas, los flujos de suscripción, el dashboard y las pantallas de consumo, soporte y acceso compartido. En la **aplicación Flutter** (`qlic-fronted-flutter`) se configuró la base del proyecto y el flujo de autenticación. El Landing Page no tuvo cambios en este Sprint.
+
+*Tabla 4.5. Commits de implementación del Sprint 2.*
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| qlic-backend-api | `feature/alerting-management` | `32ed811` | feat(alerting): implement US17, US18, US19, and US20 with JUnit 5 unit tests | — | 2026-11-03 |
+| qlic-backend-api | `feature/subscriptions-context` | `0aede0a` | feat(subscriptions): implement US31, US32, US33, and US34 with JUnit 5 test suite | — | 2026-11-03 |
+| qlic-backend-api | `feature/iam-account-management` | `a1a5bdb` | feat(shared): add HTTP-mapped domain exception categories and JWT claim helpers | — | 2026-11-10 |
+| qlic-backend-api | `feature/iam-account-management` | `831aa72` | feat(iam): add domain model for password reset, invitations and authorized users (US07, US08, US09) | — | 2026-11-10 |
+| qlic-backend-api | `feature/iam-account-management` | `1a25142` | feat(iam): implement password reset, invitation, shared sign-in and profile handlers | — | 2026-11-10 |
+| qlic-backend-api | `feature/iam-account-management` | `ac0365e` | feat(iam): persist access management, plan entitlement ACL and VIEWER write restriction | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `dd280a7` | feat(support): add incident, technical visit and terms of service domain model (US35-US38) | — | 2026-11-10 |
+| qlic-backend-api | `feature/iam-account-management` | `02ff499` | feat(iam): expose password reset, shared access and profile endpoints with i18n messages | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `045cf4f` | feat(support): implement incident registration, visit request, technician assignment and queries | — | 2026-11-10 |
+| qlic-backend-api | `feature/iam-account-management` | `ab4d5ff` | test(iam): add unit and integration tests for US07, US08 and US09 | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `39d2409` | feat(support): persist incidents, add ACL adapters to alerting, monitoring and subscriptions and seed reference data | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `1784567` | feat(support): expose incidents, support staff and terms of service endpoints with i18n messages | — | 2026-11-10 |
+| qlic-backend-api | `feature/consumption-off-hours` | `8cca8da` | feat(monitoring): add consumption reading ingestion per Water Point | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `491fe8a` | test(support): add unit and integration tests for US35, US36, US37 and US38 | — | 2026-11-10 |
+| qlic-backend-api | `feature/consumption-off-hours` | `901d92e` | feat(consumption): implement activity schedule and off-hours consumption report (US24) | — | 2026-11-10 |
+| qlic-backend-api | `feature/render-postgresql` | `ea93052` | chore(deploy): add Render Blueprint with managed PostgreSQL and document Sprint 2 endpoints | — | 2026-11-10 |
+| qlic-backend-api | `feature/consumption-off-hours` | `b8d142f` | test(consumption): add aggregation and integration tests for US24 | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `8efa2dd` | chore(android): scaffold native Qlic application | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `941c197` | feat(design-system): add Qlic Material theme and controls | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `a314a2d` | feat(localization): add persistent English and Spanish switching | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `2a19981` | feat(navigation): add localized application shell | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `cfbd430` | feat(auth): add validated authentication domain | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `0d2ef50` | feat(auth): integrate API and encrypted session storage | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `9c65c89` | feat(auth): add localized sign-in and registration flow | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `69278ad` | docs: document native app setup and security | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `51ad02a` | fix(auth): harden release serialization and session lifecycle | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `c3648f5` | chore: ignore local worktrees | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `6396816` | docs: define mobile backend integration | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `7578145` | feat(auth): persist session identity | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `5cf28d8` | feat(network): add authenticated API client | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `476ff39` | feat(devices): add backend repository | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `8bdfc7f` | feat(devices): add native device management UI | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `6bce97d` | feat(alerts): add backend repository | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `2765d66` | feat(alerts): add native alert management UI | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `fafbe18` | test(alerts): verify urgency card semantics | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `761f2f0` | feat(subscriptions): add native billing flows | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `32827fb` | feat(dashboard): aggregate supported backend metrics | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `a961ea4` | feat(app): wire backend screens and account sign-out | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `5e1b155` | feat(ui): complete localization and accessibility | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `798707a` | fix(dashboard): restore visible Qlic brand | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `a5fb782` | docs: document mobile integration and safe demo scope | — | 2026-11-12 |
+| qlic-fronted-kotlin | `feature/us24-us35-us08-app-screens` | `74d7f4b` | feat(app): add consumption, incident and shared-access screens (US24, US35, US08) | - Reports tab now shows the activity schedule form and the last 7 days of consumption inside and outside activity hours (US24). - Support screen registers incidents for a device and lists them (US35, US37). - New Share access screen invites users, accepts invitations and revokes access (US08). - English and Spanish strings, view model unit tests and navigation wiring. | 2026-11-12 |
+| qlic-fronted-flutter | `develop` | `3efd608` | chore: initialize flutter project | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `ebf488a` | feat(config): añade configuración base de la aplicación | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `f98ca6d` | feat(network): añade cliente API y excepciones | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `c9d75a5` | feat(theme): configura el tema global de la aplicación | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `414140f` | feat(session): implementa modelos, store y notifier de sesión | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `05a66e1` | feat(l10n): añade textos de la aplicación en inglés y español | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `977d231` | feat(iam): añade repositorio de autenticación | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `63fbf25` | feat(iam): añade pantallas de inicio de sesión y registro | — | 2026-11-11 |
+| qlic-fronted-flutter | `develop` | `1d7c3d4` | feat(core): añade formato de fechas y vista de error | — | 2026-11-11 |
+
+#### 4.2.2.5. Testing Suite Evidence for Sprint Review
+
+La suite del Sprint 2 combina pruebas unitarias y de integración del RESTful API con pruebas unitarias e instrumentadas de la aplicación Android. En el API, las pruebas unitarias ejercitan los command handlers y servicios de dominio con dobles de prueba en memoria, y las pruebas de integración levantan el contexto de Spring Boot con una base H2 y recorren los endpoints con MockMvc, incluido el token JWT. Cada prueba registra en su `@DisplayName` la historia y el escenario de aceptación que verifica (por ejemplo, `US08 - Scenario 2: ...`), de modo que el resultado se traza con los criterios Dado/Cuando/Entonces de la sección 2.4.1. Los archivos `.feature` en Gherkin con sus Step Definitions se incorporan en el Sprint 3, a partir de estos mismos escenarios.
+
+Repositorio de pruebas del API: https://github.com/1ACC0238-2620-13984-Aplicaciones-Mov/qlic-backend-api/tree/develop/src/test/kotlin/com/wasd/qlic
+
+*Tabla 4.6. Pruebas unitarias del RESTful API en el Sprint 2.*
+
+| Bounded Context | Clase de prueba | Clase probada | Comportamiento verificado | User Story |
+|---|---|---|---|---|
+| Alerting | `AlertManagementCommandHandlerTest` | `AlertManagementCommandHandler` | Un umbral propio se aplica como `USER_DEFINED`; sin umbral propio se calcula +25 % sobre la línea base (`SYSTEM_CALCULATED`) | US17 |
+| Alerting | `AlertManagementCommandHandlerTest` | `NotificationPreference` | No se envía push cuando la urgencia es menor a la mínima configurada | US18 |
+| Alerting | `AlertManagementCommandHandlerTest` | `AlertManagementCommandHandler` | Solo los destinatarios habilitados reciben la alerta | US19 |
+| Alerting | `AlertManagementCommandHandlerTest` | `LeakAlert` | La confirmación cambia la alerta a `ACKNOWLEDGED` y guarda la acción realizada | US20 |
+| Subscriptions | `SubscriptionCommandHandlerTest` | `SubscriptionCommandHandler` | El pago confirmado activa el plan; el rechazado no lo activa y registra el motivo | US31 |
+| Subscriptions | `SubscriptionCommandHandlerTest` | `SubscriptionCommandHandler` | El periodo de prueba se otorga una sola vez y al vencer restringe las funciones pagadas | US32 |
+| Subscriptions | `SubscriptionCommandHandlerTest` | `Subscription` | El cambio de plan se programa para el siguiente periodo y la cancelación mantiene el acceso pagado | US33 |
+| Subscriptions | `SubscriptionCommandHandlerTest` | `SubscriptionCommandHandler` | El historial devuelve fecha, monto, plan y estado de cada pago | US34 |
+| IAM | `PasswordResetCommandHandlerTest` | `RequestPasswordResetCommandHandler`, `ConfirmPasswordResetCommandHandler` | El enlace tiene validez limitada y un solo uso; un correo no registrado recibe la misma respuesta; un enlace vencido se rechaza | US07 |
+| IAM | `SharedAccessCommandHandlerTest` | `InviteUserCommandHandler`, `AcceptInvitationCommandHandler`, `RevokeAuthorizedUserCommandHandler` | Solo el titular invita; el plan limita los usuarios; el invitado ingresa con `VIEWER`; tras revocar ya no puede ingresar | US08 |
+| IAM | `UpdateProfileCommandHandlerTest` | `UpdateProfileCommandHandler` | Los datos válidos se registran; un campo obligatorio vacío no registra cambios; solo el titular renombra el local | US09 |
+| Support | `SupportCommandHandlersTest` | `RegisterIncidentCommandHandler`, `RequestTechnicalVisitCommandHandler` | La incidencia nace en `PENDING`, exige un activo de la cuenta y se asocia a la alerta activa; la visita requiere un plan que la cubra y la asignación notifica la fecha | US35, US36, US37 |
+| Consumption | `ConsumptionAggregationServiceTest` | `ConsumptionAggregationService` | El consumo se separa dentro y fuera del horario, sin horario solo se informa el total y un horario que cruza la medianoche se atribuye al día correcto | US24 |
+
+*Tabla 4.7. Pruebas de integración del RESTful API en el Sprint 2.*
+
+| Clase de prueba | Escenario de aceptación verificado contra los endpoints | User Story |
+|---|---|---|
+| `AccountManagementIntegrationTest` | El token de restablecimiento define una nueva contraseña y no se puede reutilizar | US07 |
+| `AccountManagementIntegrationTest` | Un usuario invitado con `VIEWER` consulta los dispositivos pero recibe 403 al modificarlos | US08 |
+| `AccountManagementIntegrationTest` | El perfil se actualiza y un nombre vacío se rechaza con 400 | US09 |
+| `SupportIntegrationTest` | Los términos vigentes son públicos e indican su fecha de actualización | US38 |
+| `SupportIntegrationTest` | Se registra una incidencia, se solicita la visita, se asigna un técnico y se consulta su estado | US35, US36, US37 |
+| `ConsumptionReportIntegrationTest` | El reporte separa el consumo registrado mientras el local está cerrado | US24 |
+
+En la aplicación Android, las pruebas unitarias (`app/src/test`) verifican los repositorios contra respuestas simuladas del API y los ViewModels de cada pantalla, y las pruebas instrumentadas con Compose (`app/src/androidTest`) verifican la presentación de las vistas en un dispositivo.
+
+*Tabla 4.8. Pruebas de la aplicación Android en el Sprint 2.*
+
+| Tipo | Clase de prueba | Comportamiento verificado | User Stories |
+|---|---|---|---|
+| Unitaria | `ApiCallTest`, `AuthInterceptorTest` | El cliente envía el token Bearer y traduce los errores del API | US06, TS01 |
+| Instrumentada | `AuthScreenTest`, `AndroidKeystoreTokenCipherTest` | Formularios de registro e inicio de sesión y cifrado de la sesión | US05, US06 |
+| Unitaria e instrumentada | `DeviceRepositoryImplTest`, `DevicesViewModelTest`, `DevicesScreenTest` | Listado y registro de dispositivos y sus estados | US10, US11, US12 |
+| Unitaria e instrumentada | `AlertRepositoryImplTest`, `AlertsViewModelTest`, `AlertsScreenTest` | Listado de alertas y semántica de urgencia de cada tarjeta | US15, US16, US20 |
+| Unitaria e instrumentada | `SubscriptionRepositoryImplTest`, `SubscriptionViewModelTest`, `SubscriptionScreenTest` | Contratación, periodo de prueba, cambio de plan e historial de pagos | US31, US32, US33, US34 |
+| Unitaria e instrumentada | `DashboardViewModelTest`, `DashboardScreenTest`, `AccountScreenTest` | Métricas del dashboard y cierre de sesión | US06, US12 |
+| Unitaria | `ConsumptionViewModelTest`, `SupportViewModelTest`, `SharingViewModelTest` | Horario de actividad, registro de incidencias y acceso compartido | US24, US35, US08 |
+
+Al cierre del Sprint la suite del API se ejecutó con `gradlew clean build` sin fallos.
+
+![Ejecución de la suite de pruebas del Sprint 2](../images/sprint2/tests-backend.png)
+
+*Figura 4.11.* Resultado de la suite de pruebas del RESTful API al cierre del Sprint 2.
+
+*Tabla 4.9. Commits relacionados con testing en el Sprint 2.*
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| qlic-backend-api | `feature/alerting-management` | `32ed811` | feat(alerting): implement US17, US18, US19, and US20 with JUnit 5 unit tests | — | 2026-11-03 |
+| qlic-backend-api | `feature/subscriptions-context` | `0aede0a` | feat(subscriptions): implement US31, US32, US33, and US34 with JUnit 5 test suite | — | 2026-11-03 |
+| qlic-backend-api | `feature/iam-account-management` | `ab4d5ff` | test(iam): add unit and integration tests for US07, US08 and US09 | — | 2026-11-10 |
+| qlic-backend-api | `feature/support-incidents` | `491fe8a` | test(support): add unit and integration tests for US35, US36, US37 and US38 | — | 2026-11-10 |
+| qlic-backend-api | `feature/consumption-off-hours` | `b8d142f` | test(consumption): add aggregation and integration tests for US24 | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `0d2ef50` | feat(auth): integrate API and encrypted session storage | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `9c65c89` | feat(auth): add localized sign-in and registration flow | — | 2026-11-10 |
+| qlic-fronted-kotlin | `main` | `5cf28d8` | feat(network): add authenticated API client | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `476ff39` | feat(devices): add backend repository | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `8bdfc7f` | feat(devices): add native device management UI | — | 2026-11-11 |
+| qlic-fronted-kotlin | `main` | `6bce97d` | feat(alerts): add backend repository | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `2765d66` | feat(alerts): add native alert management UI | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `fafbe18` | test(alerts): verify urgency card semantics | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `761f2f0` | feat(subscriptions): add native billing flows | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `32827fb` | feat(dashboard): aggregate supported backend metrics | — | 2026-11-12 |
+| qlic-fronted-kotlin | `main` | `a961ea4` | feat(app): wire backend screens and account sign-out | — | 2026-11-12 |
+| qlic-fronted-kotlin | `feature/us24-us35-us08-app-screens` | `74d7f4b` | feat(app): add consumption, incident and shared-access screens (US24, US35, US08) | - Reports tab now shows the activity schedule form and the last 7 days of consumption inside and outside activity hours (US24). - Support screen registers incidents for a device and lists them (US35, US37). - New Share access screen invites users, accepts invitations and revokes access (US08). - English and Spanish strings, view model unit tests and navigation wiring. | 2026-11-12 |
+
+#### 4.2.2.6. Execution Evidence for Sprint Review
+
+Al cierre del Sprint 2 la aplicación Android de Qlic se conecta al RESTful API desplegado y permite recorrer los flujos principales del suscriptor: crear una cuenta e iniciar sesión, revisar el dashboard, registrar un dispositivo por código QR y asignarlo a un Water Point, consultar y confirmar alertas, configurar umbrales y destinatarios, gestionar el plan, registrar incidencias y compartir el acceso. La interfaz está disponible en inglés y español latinoamericano. La aplicación Flutter cuenta con su flujo de inicio de sesión y registro.
+
+*Tabla 4.10. Vistas implementadas en el Sprint 2.*
+
+| Producto | Vista implementada | User Stories | Evidencia |
+|---|---|---|---|
+| App Android | Registro e inicio de sesión | US05, US06 | Figura 4.12 |
+| App Android | Dashboard | US12 | Figura 4.13 |
+| App Android | Dispositivos y registro por código QR | US10, US11, US12 | Figura 4.14 |
+| App Android | Alertas, detalle y configuración | US15–US20 | Figura 4.15 |
+| App Android | Suscripción e historial de pagos | US31–US34 | Figura 4.16 |
+| App Android | Soporte e incidencias | US35, US37 | Figura 4.17 |
+| App Android | Acceso compartido | US08 | Figura 4.18 |
+
+![Inicio de sesión en la aplicación Android](../images/sprint2/app-login.png)
+
+*Figura 4.12.* Registro e inicio de sesión.
+
+![Dashboard de la aplicación Android](../images/sprint2/app-dashboard.png)
+
+*Figura 4.13.* Dashboard del suscriptor.
+
+![Dispositivos en la aplicación Android](../images/sprint2/app-devices.png)
+
+*Figura 4.14.* Dispositivos registrados y registro por código QR.
+
+![Alertas en la aplicación Android](../images/sprint2/app-alerts.png)
+
+*Figura 4.15.* Alertas de fuga y su configuración.
+
+![Suscripción en la aplicación Android](../images/sprint2/app-subscription.png)
+
+*Figura 4.16.* Plan contratado e historial de pagos.
+
+![Soporte en la aplicación Android](../images/sprint2/app-support.png)
+
+*Figura 4.17.* Registro y seguimiento de incidencias.
+
+![Acceso compartido en la aplicación Android](../images/sprint2/app-sharing.png)
+
+*Figura 4.18.* Invitación y revocación del acceso compartido.
+
+Video de navegación del Sprint 2: [COMPLETAR: enlace al video `upc-pre-202620-1acc0238-13984-wasd-productnavigation-av2.mp4`]
+
 #### 4.2.2.7. Services Documentation Evidence for Sprint Review
 
 En esta sección se presenta la documentación de los servicios RESTful implementados durante el Sprint 2. Al igual que en el Sprint 1, la especificación OpenAPI 3 se genera a partir del código fuente en Kotlin con springdoc-openapi y se publica mediante Swagger UI, por lo que se mantiene sincronizada con la implementación (OpenAPI Initiative, 2021; springdoc, s. f.). En este Sprint, el RESTful API pasa de tres a seis bounded contexts: se completan IAM (US07, US08 y US09), Alerting (US16 a US20) y Subscriptions (US31 a US34), y se incorporan Consumption Analytics (US24), la ingesta de lecturas de consumo en Device Monitoring y Support (US35 a US38). Los nuevos controllers de IAM, Consumption Analytics y Support documentan en Swagger UI el resumen, la descripción, los códigos de respuesta y valores de ejemplo de cada operación.
@@ -1181,6 +1473,73 @@ Content-Type: application/json
 | qlic-backend-api | `feature/consumption-off-hours` | `b8d142f` | test(consumption): add aggregation and integration tests for US24 | 2026-11-10 |
 | qlic-backend-api | `feature/render-postgresql` | `ea93052` | chore(deploy): add Render Blueprint with managed PostgreSQL and document Sprint 2 endpoints | 2026-11-10 |
 
+#### 4.2.2.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 2 el despliegue del RESTful API pasó de un servicio configurado manualmente a una definición declarativa en el repositorio. Se agregó el archivo `render.yaml` (Render Blueprint), que crea en un solo paso el servicio web a partir del `Dockerfile` multi-stage del proyecto y una base de datos PostgreSQL administrada, y conecta ambos mediante variables de entorno. Con ello la conexión a PostgreSQL deja de depender de una URL configurada a mano en el panel de Render: el perfil `prod` construye la URL JDBC a partir de las variables que inyecta el Blueprint y limita el pool de conexiones a lo que admite la instancia gratuita. El Landing Page se mantuvo publicado en GitHub Pages sin cambios.
+
+*Tabla 4.11. Configuración de despliegue del RESTful API en el Sprint 2.*
+
+| Elemento | Configuración |
+|---|---|
+| Proveedor | Render, región Oregon, plan gratuito |
+| Definición | `render.yaml` (Render Blueprint), commit `ea93052` en `feature/render-postgresql` |
+| Servicio web | `qlic-backend-api`, runtime Docker con el `Dockerfile` del repositorio |
+| Rama desplegada | `main`, con despliegue automático en cada integración (`autoDeploy: true`) |
+| Health check | `/v3/api-docs` |
+| Base de datos | PostgreSQL administrada `qlic-postgres` (base `qlic`) |
+| Perfil de Spring | `SPRING_PROFILES_ACTIVE=prod` |
+| Credenciales | `DB_HOST`, `DB_PORT`, `DB_NAME`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` se inyectan desde la base de datos; `JWT_SECRET` lo genera Render. Ningún secreto se guarda en el repositorio. |
+| URL pública | https://qlic-backend-api.onrender.com |
+| Documentación | https://qlic-backend-api.onrender.com/swagger-ui/index.html |
+
+Los pasos realizados fueron los siguientes:
+
+1. Se creó el archivo `render.yaml` con la base de datos y el servicio web, y se ajustó `application-prod.properties` para construir la URL JDBC desde `DB_HOST`, `DB_PORT` y `DB_NAME` y limitar el pool de conexiones a cinco.
+2. En Render se seleccionó **New → Blueprint** y el repositorio `qlic-backend-api`, lo que creó la base `qlic-postgres` y el servicio `qlic-backend-api`.
+3. Se verificó que el servicio iniciara con el perfil `prod`, que Hibernate creara las tablas en PostgreSQL y que el health check respondiera.
+4. Se comprobó desde Swagger UI y desde la aplicación Android que los endpoints del Sprint respondieran con datos persistidos.
+
+![Servicio y base de datos en Render](../images/sprint2/render-dashboard.png)
+
+*Figura 4.19.* Servicio web `qlic-backend-api` y base de datos `qlic-postgres` en el panel de Render.
+
+![Variables de entorno del servicio en Render](../images/sprint2/render-env.png)
+
+*Figura 4.20.* Variables de entorno del servicio, con los valores sensibles ocultos.
+
+La aplicación Android se compila desde Android Studio y apunta al API desplegado mediante el campo `API_BASE_URL` de `BuildConfig`. Su distribución a los participantes de las entrevistas mediante Firebase App Distribution se realiza en el Sprint 3.
+
+#### 4.2.2.9. Team Collaboration Insights during Sprint
+
+Durante el Sprint 2 el equipo trabajó en paralelo sobre cuatro repositorios, coordinado mediante Trello y WhatsApp, siguiendo la matriz LACX de la sección 4.2.2.2. Cada integrante lideró un producto o un conjunto de bounded contexts y colaboró en la revisión de los demás.
+
+*Tabla 4.12. Commits por integrante y repositorio en el Sprint 2 (2026-10-07 a 2026-11-12, sin commits de merge).*
+
+| Integrante | qlic-backend-api | qlic-fronted-kotlin | qlic-fronted-flutter | Informe | Total |
+|---|---:|---:|---:|---:|---:|
+| Avila Palacios, Aaron Alexander | 0 | 24 | 0 | 1 | 25 |
+| Briceño Llanos, Ayrton Omar | 2 | 0 | 0 | 4 | 6 |
+| Conde Huashuayo, Sebasthian Alex | 0 | 0 | 9 | 3 | 12 |
+| Condori Lozano, Alessandro Ramiro | 15 | 1 | 0 | 3 | 19 |
+| **Total** | **17** | **25** | **9** | **11** | **62** |
+
+![GitHub Insights del RESTful API](../images/sprint2/insights-backend.png)
+
+*Figura 4.21.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 2.
+
+![GitHub Insights de la aplicación Android](../images/sprint2/insights-kotlin.png)
+
+*Figura 4.22.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 2.
+
+![GitHub Insights de la aplicación Flutter](../images/sprint2/insights-flutter.png)
+
+*Figura 4.23.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 2.
+
+![GitHub Insights del informe](../images/sprint2/insights-report.png)
+
+*Figura 4.24.* Contribuciones al repositorio del informe durante el Sprint 2.
+
+**Interpretación.** Los analíticos muestran que cada producto tuvo un responsable principal: Aaron concentró el desarrollo de la aplicación Android, Sebasthian el de la aplicación Flutter, Alessandro los bounded contexts de gestión de la cuenta, soporte y consumo del API, y Ayrton los de alertas configurables y suscripciones, además de las evidencias de desarrollo y testing del informe. Todos los integrantes contribuyeron al informe. Los commits de Ayrton en el API son menos numerosos, pero cada uno incluye un bounded context completo con sus pruebas (US17–US20 y US31–US34). Como oportunidad de mejora, la mayor parte de la actividad se concentró en la última semana del Sprint (del 3 al 12 de noviembre) y la aplicación Android integró sus cambios directamente en `main`. Para el Sprint 3 el equipo acordó crear la rama `develop` en los repositorios de las aplicaciones, integrar mediante pull request y repartir la implementación de las aplicaciones entre más integrantes.
 
 ### 4.3. Validation Interviews
 
