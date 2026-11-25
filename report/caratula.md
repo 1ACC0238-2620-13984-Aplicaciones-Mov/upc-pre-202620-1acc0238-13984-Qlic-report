@@ -67,6 +67,7 @@
 | 3.3     | 2026-10-06  | Avila Palacios, Aaron Alexander | Incorporación de la captura de Contributors de GitHub como evidencia visual de la colaboración del equipo durante TB1. |
 | 3.4     | 2026-11-04  | Briceño Llanos, Ayrton Omar        | Implementación del 100% del API de Subscriptions (US31 a US34) y extensión del contexto Alerting (US17 a US20); redacción de las secciones 4.2.2.4 (Development Evidence for Sprint Review) y 4.2.2.5 (Testing Suite Evidence), actualización de Conclusiones (5.1), Bibliografía (5.2) e incorporación del aporte individual para ABET Student Outcome 7 (AV2).                                       |
 | 3.5     | 2026-11-10  | Condori Lozano, Alessandro Ramiro  | Implementación en el RESTful API de IAM restante (US07, US08 y US09), Consumption Analytics (US24) y Support (US35 a US38), con despliegue en Render mediante Blueprint y PostgreSQL; actualización de la sección 4.1 (Software Configuration Management), redacción de 4.2.2.7 (Services Documentation Evidence for Sprint Review), registro de los commits pendientes de 4.2.1.7, actualización de la carátula, del Registro de Versiones, de la tabla de contenidos, del Project Report Collaboration Insights (AV2), de los Anexos B, C y D, de la bibliografía y del aporte individual para ABET Student Outcome 7 (AV2). |
+| 3.6     | 2026-11-25  | Condori Lozano, Alessandro Ramiro  | Completado del Sprint 2: redacción de las secciones 4.2.2.1 (Sprint Planning 2), 4.2.2.2 (Aspect Leaders and Collaborators), 4.2.2.3 (Sprint Backlog 2), 4.2.2.4 (Development Evidence), 4.2.2.5 (Testing Suite Evidence), 4.2.2.6 (Execution Evidence), 4.2.2.8 (Software Deployment Evidence) y 4.2.2.9 (Team Collaboration Insights); reasignación de Sprints en el Product Backlog (2.4.3) según el avance real y actualización de la tabla de contenidos. |
 
 # Project Report Collaboration Insights
 
@@ -254,7 +255,15 @@ Para la entrega AV2, correspondiente al Sprint 2, el equipo mantuvo GitFlow en l
             - [4.2.1.8. Software Deployment Evidence for Sprint Review](#4218-software-deployment-evidence-for-sprint-review)
             - [4.2.1.9. Team Collaboration Insights during Sprint](#4219-team-collaboration-insights-during-sprint)
         - [4.2.2. Sprint 2](#422-sprint-2)
+            - [4.2.2.1. Sprint Planning 2](#4221-sprint-planning-2)
+            - [4.2.2.2. Aspect Leaders and Collaborators](#4222-aspect-leaders-and-collaborators)
+            - [4.2.2.3. Sprint Backlog 2](#4223-sprint-backlog-2)
+            - [4.2.2.4. Development Evidence for Sprint Review](#4224-development-evidence-for-sprint-review)
+            - [4.2.2.5. Testing Suite Evidence for Sprint Review](#4225-testing-suite-evidence-for-sprint-review)
+            - [4.2.2.6. Execution Evidence for Sprint Review](#4226-execution-evidence-for-sprint-review)
             - [4.2.2.7. Services Documentation Evidence for Sprint Review](#4227-services-documentation-evidence-for-sprint-review)
+            - [4.2.2.8. Software Deployment Evidence for Sprint Review](#4228-software-deployment-evidence-for-sprint-review)
+            - [4.2.2.9. Team Collaboration Insights during Sprint](#4229-team-collaboration-insights-during-sprint)
     - [4.3. Validation Interviews](#43-validation-interviews)
         - [4.3.1. Diseño de Entrevistas](#431-diseño-de-entrevistas)
         - [4.3.2. Registro de Entrevistas](#432-registro-de-entrevistas)
