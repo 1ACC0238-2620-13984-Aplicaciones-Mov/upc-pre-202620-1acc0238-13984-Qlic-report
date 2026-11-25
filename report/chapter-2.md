@@ -1033,42 +1033,44 @@ El Product Backlog reúne la totalidad de los requisitos especificados en la sec
 |       9 | US11          | Asignar un dispositivo a un Water Point               |                                3 |      1 |
 |      10 | US05          | Registrar una cuenta de suscriptor                    |                                3 |      1 |
 |      11 | US06          | Iniciar sesión en la aplicación móvil                 |                                2 |      1 |
-|      12 | US21          | Consultar el reporte de consumo del periodo           |                                5 |      2 |
-|      13 | US22          | Comparar el consumo entre periodos                    |                                5 |      2 |
-|      14 | US23          | Conocer el costo estimado del consumo                 |                                3 |      2 |
+|      12 | US21          | Consultar el reporte de consumo del periodo           |                                5 |      3 |
+|      13 | US22          | Comparar el consumo entre periodos                    |                                5 |      3 |
+|      14 | US23          | Conocer el costo estimado del consumo                 |                                3 |      3 |
 |      15 | US24          | Identificar consumo en horarios sin actividad         |                                5 |      2 |
 |      16 | US17          | Configurar el umbral de consumo                       |                                5 |      2 |
 |      17 | US18          | Limitar la frecuencia de las notificaciones           |                                3 |      2 |
 |      18 | US19          | Notificar la alerta a los usuarios autorizados        |                                3 |      2 |
 |      19 | US20          | Confirmar la atención de una alerta                   |                                3 |      2 |
-|      20 | US28          | Consultar el nivel del tanque de agua                 |                                3 |      2 |
-|      21 | US29          | Recibir aviso de nivel bajo en el tanque              |                                5 |      2 |
-|      22 | US13          | Organizar los dispositivos por local                  |                                3 |      2 |
+|      20 | US28          | Consultar el nivel del tanque de agua                 |                                3 |      3 |
+|      21 | US29          | Recibir aviso de nivel bajo en el tanque              |                                5 |      3 |
+|      22 | US13          | Organizar los dispositivos por local                  |                                3 |      3 |
 |      23 | US08          | Compartir el acceso con otro usuario                  |                                5 |      2 |
 |      24 | US35          | Registrar una incidencia                              |                                3 |      2 |
-|      25 | US31          | Contratar un plan de suscripción                      |                                5 |      3 |
-|      26 | US32          | Acceder a un periodo de prueba                        |                                3 |      3 |
-|      27 | US33          | Cambiar o cancelar el plan contratado                 |                                5 |      3 |
-|      28 | US34          | Consultar el historial de pagos                       |                                2 |      3 |
+|      25 | US31          | Contratar un plan de suscripción                      |                                5 |      2 |
+|      26 | US32          | Acceder a un periodo de prueba                        |                                3 |      2 |
+|      27 | US33          | Cambiar o cancelar el plan contratado                 |                                5 |      2 |
+|      28 | US34          | Consultar el historial de pagos                       |                                2 |      2 |
 |      29 | US30          | Conocer la predicción de reabastecimiento             |                                8 |      3 |
 |      30 | US25          | Recibir recomendaciones de ahorro                     |                                5 |      3 |
 |      31 | US26          | Compartir el reporte de consumo                       |                                3 |      3 |
-|      32 | US36          | Solicitar una visita técnica                          |                                5 |      3 |
-|      33 | US37          | Hacer seguimiento a una incidencia                    |                                3 |      3 |
+|      32 | US36          | Solicitar una visita técnica                          |                                5 |      2 |
+|      33 | US37          | Hacer seguimiento a una incidencia                    |                                3 |      2 |
 |      34 | US14          | Consultar el panel de monitoreo sin conexión          |                                5 |      3 |
 |      35 | US27          | Establecer un objetivo de sostenibilidad              |                                3 |      3 |
-|      36 | US07          | Recuperar el acceso a la cuenta                       |                                3 |      3 |
-|      37 | US09          | Actualizar los datos del perfil                       |                                2 |      3 |
-|      38 | US38          | Consultar los términos y condiciones del servicio     |                                2 |      3 |
+|      36 | US07          | Recuperar el acceso a la cuenta                       |                                3 |      2 |
+|      37 | US09          | Actualizar los datos del perfil                       |                                2 |      2 |
+|      38 | US38          | Consultar los términos y condiciones del servicio     |                                2 |      2 |
 
 **Resumen de la distribución**
 
-| Sprint | Cantidad de ítems | Story Points |
+| Sprint | User Stories | Story Points |
 |---|---:|---:|
-| Sprint 1 | 16 | 64 |
-| Sprint 2 | 16 | 63 |
-| Sprint 3 | 16 | 62 |
-| **Total** | **48** | **189** |
+| Sprint 1 | 11 | 40 |
+| Sprint 2 | 16 | 57 |
+| Sprint 3 | 11 | 48 |
+| **Total** | **38** | **145** |
+
+La asignación de Sprints refleja el avance real del equipo. En el Sprint 2 se adelantaron las historias de gestión de la cuenta (US07–US09), suscripciones (US31–US34) y soporte (US35–US38), que la aplicación móvil necesitaba para completar sus flujos, y se trasladaron al Sprint 3 las historias de reportes de consumo (US21–US23), tanques (US28 y US29) y organización por local (US13). Las Technical Stories y Spike Stories se atienden en el Sprint de las historias que habilitan: TS01 y TS08 en el Sprint 1; SP01, TS03, TS04 y TS07 en el Sprint 2; y SP02, TS05 y TS06 en el Sprint 3. TS02 se inicia en el Sprint 1 con el registro de dispositivos y se completa en el Sprint 3 con la gestión de Water Points y la actualización de dispositivos.
 
 ## 2.5. Strategic-Level Domain-Driven Design
 
