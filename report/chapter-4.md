@@ -1046,7 +1046,7 @@ Al cierre del Sprint la suite del API se ejecutó con `gradlew clean build` sin 
 
 #### 4.2.2.6. Execution Evidence for Sprint Review
 
-Al cierre del Sprint 2 la aplicación Android de Qlic se conecta al RESTful API desplegado y permite recorrer los flujos principales del suscriptor: crear una cuenta e iniciar sesión, revisar el dashboard, registrar un dispositivo por código QR y asignarlo a un Water Point, consultar y confirmar alertas, configurar umbrales y destinatarios, gestionar el plan, registrar incidencias y compartir el acceso. La interfaz está disponible en inglés y español latinoamericano. La aplicación Flutter cuenta con su flujo de inicio de sesión y registro.
+Al cierre del Sprint 2 la aplicación Android de Qlic se conecta al RESTful API desplegado y permite recorrer los flujos principales del suscriptor: crear una cuenta e iniciar sesión, revisar el dashboard, registrar un dispositivo por código QR y asignarlo a un Water Point, consultar y confirmar alertas, configurar umbrales y destinatarios, gestionar el plan, registrar incidencias y compartir el acceso. La interfaz está disponible en inglés y español latinoamericano. Las capturas se tomaron con la cuenta de demostración «Taller Azul Demo», con datos ficticios. La aplicación Flutter cuenta con su flujo de inicio de sesión y registro.
 
 *Tabla 4.10. Vistas implementadas en el Sprint 2.*
 
@@ -1475,37 +1475,37 @@ Content-Type: application/json
 
 #### 4.2.2.8. Software Deployment Evidence for Sprint Review
 
-En el Sprint 2 el despliegue del RESTful API pasó de un servicio configurado manualmente a una definición declarativa en el repositorio. Se agregó el archivo `render.yaml` (Render Blueprint), que crea en un solo paso el servicio web a partir del `Dockerfile` multi-stage del proyecto y una base de datos PostgreSQL administrada, y conecta ambos mediante variables de entorno. Con ello la conexión a PostgreSQL deja de depender de una URL configurada a mano en el panel de Render: el perfil `prod` construye la URL JDBC a partir de las variables que inyecta el Blueprint y limita el pool de conexiones a lo que admite la instancia gratuita. El Landing Page se mantuvo publicado en GitHub Pages sin cambios.
+En el Sprint 2 el RESTful API se desplegó en Render conectado a una base de datos PostgreSQL administrada, de modo que los datos registrados desde la aplicación móvil se conservan entre reinicios y nuevos despliegues. Ambos recursos se encuentran en el workspace de Render del equipo y se crearon en la región Oregon. Además, se agregó al repositorio el archivo `render.yaml` (Render Blueprint), que describe el servicio web y la base de datos con sus variables de entorno, para que el entorno pueda recrearse sin configuración manual. El Landing Page se mantuvo publicado en GitHub Pages sin cambios.
 
 *Tabla 4.11. Configuración de despliegue del RESTful API en el Sprint 2.*
 
 | Elemento | Configuración |
 |---|---|
-| Proveedor | Render, región Oregon, plan gratuito |
-| Definición | `render.yaml` (Render Blueprint), commit `ea93052` en `feature/render-postgresql` |
-| Servicio web | `qlic-backend-api`, runtime Docker con el `Dockerfile` del repositorio |
-| Rama desplegada | `main`, con despliegue automático en cada integración (`autoDeploy: true`) |
-| Health check | `/v3/api-docs` |
-| Base de datos | PostgreSQL administrada `qlic-postgres` (base `qlic`) |
-| Perfil de Spring | `SPRING_PROFILES_ACTIVE=prod` |
-| Credenciales | `DB_HOST`, `DB_PORT`, `DB_NAME`, `SPRING_DATASOURCE_USERNAME` y `SPRING_DATASOURCE_PASSWORD` se inyectan desde la base de datos; `JWT_SECRET` lo genera Render. Ningún secreto se guarda en el repositorio. |
+| Proveedor | Render, región Oregon |
+| Servicio web | `qlic-backend-api`, runtime Docker con el `Dockerfile` multi-stage del repositorio |
+| Rama desplegada | `main`, con despliegue automático en cada integración |
+| Base de datos | `qlic-postgres-db`, PostgreSQL 18 administrado por Render (base `qlic_postgres_db`, puerto 5432) |
+| Conexión | Hostname interno de Render; el servicio web accede a la base sin exponerla a internet |
+| Perfil de Spring | `SPRING_PROFILES_ACTIVE=prod`; Hibernate actualiza el esquema al iniciar |
+| Credenciales | Usuario, contraseña y URL de la base, y `JWT_SECRET`, se definen como variables de entorno del servicio. Ningún secreto se guarda en el repositorio. |
+| Infraestructura como código | `render.yaml` (Render Blueprint), commit `ea93052` en `feature/render-postgresql` |
 | URL pública | https://qlic-backend-api.onrender.com |
 | Documentación | https://qlic-backend-api.onrender.com/swagger-ui/index.html |
 
 Los pasos realizados fueron los siguientes:
 
-1. Se creó el archivo `render.yaml` con la base de datos y el servicio web, y se ajustó `application-prod.properties` para construir la URL JDBC desde `DB_HOST`, `DB_PORT` y `DB_NAME` y limitar el pool de conexiones a cinco.
-2. En Render se seleccionó **New → Blueprint** y el repositorio `qlic-backend-api`, lo que creó la base `qlic-postgres` y el servicio `qlic-backend-api`.
-3. Se verificó que el servicio iniciara con el perfil `prod`, que Hibernate creara las tablas en PostgreSQL y que el health check respondiera.
-4. Se comprobó desde Swagger UI y desde la aplicación Android que los endpoints del Sprint respondieran con datos persistidos.
+1. Se creó en Render la base de datos PostgreSQL `qlic-postgres-db` en la región Oregon.
+2. Se configuró el servicio web `qlic-backend-api` con el `Dockerfile` del repositorio y la rama `main`, y se registraron como variables de entorno los datos de conexión de la base y el secreto del token JWT.
+3. Se ajustó `application-prod.properties` para construir la URL JDBC desde `DB_HOST`, `DB_PORT` y `DB_NAME` y limitar el pool de conexiones a cinco, y se agregó el archivo `render.yaml` con esa misma configuración.
+4. Se verificó que el servicio iniciara con el perfil `prod`, que Hibernate creara las tablas en PostgreSQL y que los endpoints del Sprint respondieran desde Swagger UI y desde la aplicación Android con datos persistidos.
 
-![Servicio y base de datos en Render](../images/sprint2/render-dashboard.png)
+![Servicio web y base de datos en Render](../images/sprint2/render-dashboard.png)
 
-*Figura 4.19.* Servicio web `qlic-backend-api` y base de datos `qlic-postgres` en el panel de Render.
+*Figura 4.19.* Servicio web `qlic-backend-api` (Docker, Deployed) y base de datos `qlic-postgres-db` (PostgreSQL 18, Available) en el panel de Render.
 
-![Variables de entorno del servicio en Render](../images/sprint2/render-env.png)
+![Datos de conexión de la base PostgreSQL en Render](../images/sprint2/render-database.png)
 
-*Figura 4.20.* Variables de entorno del servicio, con los valores sensibles ocultos.
+*Figura 4.20.* Datos de conexión de la base `qlic-postgres-db`, con la contraseña y las URL de conexión ocultas.
 
 La aplicación Android se compila desde Android Studio y apunta al API desplegado mediante el campo `API_BASE_URL` de `BuildConfig`. Su distribución a los participantes de las entrevistas mediante Firebase App Distribution se realiza en el Sprint 3.
 
