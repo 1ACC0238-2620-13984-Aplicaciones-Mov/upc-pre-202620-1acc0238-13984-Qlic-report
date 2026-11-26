@@ -218,6 +218,7 @@ Para la entrega AV2, correspondiente al Sprint 2, el equipo mantuvo GitFlow en l
         - [2.6.4. Bounded Context: Subscriptions](#264-bounded-context-subscriptions)
         - [2.6.5. Bounded Context: IAM](#265-bounded-context-iam)
         - [2.6.6. Bounded Context: Support](#266-bounded-context-support)
+        - [2.6.7. Bounded Context: Notifications](#267-bounded-context-notifications)
 - [Capítulo III: Solution UI/UX Design](#capítulo-iii-solution-uiux-design)
     - [3.1. Product design](#31-product-design)
         - [3.1.1. Style Guidelines](#311-style-guidelines)

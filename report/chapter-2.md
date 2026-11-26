@@ -1504,7 +1504,7 @@ workspace "Qlic" "Gestión inteligente del agua con IoT" {
 
 ## 2.6. Tactical-Level Domain-Driven Design
 
-En esta sección el equipo presenta la perspectiva táctica del diseño de la solución Qlic. Para cada uno de los seis bounded contexts identificados en la sección 2.5 se detallan las clases que conforman sus cuatro capas, a manera de diccionario, explicando el propósito de cada una junto con sus atributos, métodos y relaciones. Se incluye además, por cada bounded context, el Component Diagram de C4 Model correspondiente a su container, el Class Diagram de UML del Domain Layer y el Database Diagram con los objetos de persistencia asociados.
+En esta sección el equipo presenta la perspectiva táctica del diseño de la solución Qlic. Para cada uno de los seis bounded contexts identificados en la sección 2.5, y para el contexto genérico Notifications incorporado durante la implementación, se detallan las clases que conforman sus cuatro capas, a manera de diccionario, explicando el propósito de cada una junto con sus atributos, métodos y relaciones. Se incluye además, por cada bounded context, el Component Diagram de C4 Model correspondiente a su container, el Class Diagram de UML del Domain Layer y el Database Diagram con los objetos de persistencia asociados.
 
 Los bounded contexts se presentan en el mismo orden de importancia adoptado en la sección 2.5.1.3, iniciando por los dos contextos core de la solución.
 
@@ -2877,6 +2877,213 @@ TechnicianRepository ..> Technician : administra >
 
 ---
 
+### 2.6.7. Bounded Context: Notifications
+
+Notifications entrega las notificaciones push en los celulares de los suscriptores. Durante la implementación del Sprint 3 el equipo separó esta responsabilidad del contexto Alerting, donde inicialmente se ubicaba como una Anticorruption Layer, porque además de las alertas de fuga debe avisar del nivel bajo de los tanques, y porque registrar los dispositivos, enviar los mensajes y auditar cada entrega es un problema propio que no forma parte de las reglas de detección de fugas. Es un contexto **genérico**: no contiene reglas del negocio del agua, reacciona a los eventos de dominio de Alerting y Device Monitoring y se integra con Firebase Cloud Messaging (FCM) mediante un gateway (TS06).
+
+#### 2.6.7.1. Domain Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `DeviceToken` | Aggregate Root | Token de registro de la aplicación móvil en un celular del suscriptor. Un mismo celular conserva un único token: registrarlo de nuevo lo asocia a la cuenta de la sesión y lo reactiva. Expone solo los últimos caracteres del token (`maskedToken`), porque es una credencial del dispositivo. |
+| `PushDelivery` | Entity | Registro de cada intento de envío: cuenta, token enmascarado, categoría, título, resultado, identificador del mensaje en el proveedor y código de error. |
+| `PushMessage` | Value Object | Contenido de una notificación: título, cuerpo, categoría y datos para que la aplicación abra la pantalla correspondiente (por ejemplo, el `alertId` o el `tankId`). |
+| `DevicePlatform` | Value Object (enum) | Plataforma del celular: `ANDROID`, `IOS` o `WEB`. |
+| `NotificationCategory` | Value Object (enum) | Motivo de la notificación: `LEAK_ALERT`, `TANK_LEVEL_LOW` o `TEST`. |
+| `PushDeliveryStatus` | Value Object (enum) | Resultado de un intento: `SENT` (el proveedor aceptó el mensaje), `INVALID_TOKEN` (el proveedor rechazó el token), `FAILED` (falla temporal) o `DISABLED` (el entorno no tiene credenciales de Firebase). |
+| `GatewayResult` | Value Object | Respuesta del proveedor a un envío: estado, identificador del mensaje y código de error. |
+| `PushNotificationGateway` | Interface (puerto) | Abstracción del proveedor de notificaciones push, implementada en la capa de infraestructura. |
+| `DeviceTokenRepository` | Repository (interfaz) | Persistencia y búsqueda de tokens por valor y por cuenta. |
+| `PushDeliveryRepository` | Repository (interfaz) | Persistencia de los intentos de envío y consulta de los más recientes por cuenta. |
+| `DeviceTokenNotFoundException` | Domain Exception | El token no está registrado en la cuenta de la sesión (404). |
+
+**Reglas de negocio implementadas en el dominio**
+
+- Un token pertenece a una sola cuenta a la vez; si otro usuario inicia sesión en el mismo celular, el token pasa a su cuenta.
+- Cuando el proveedor rechaza un token, este se marca como inactivo con su fecha de invalidación y deja de recibir mensajes (TS06, escenario 2).
+- Cada intento de envío queda registrado con su resultado, también cuando Firebase no está configurado (TS06, escenario 1).
+- El token completo nunca se devuelve en las respuestas del API.
+
+#### 2.6.7.2. Interface Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `NotificationController` | Controller | Expone `POST`, `GET` y `DELETE /api/v1/notifications/device-tokens` para registrar, listar y dar de baja el celular de la sesión; `POST /api/v1/notifications/test` para enviar una notificación de prueba; y `GET /api/v1/notifications/deliveries` para consultar los últimos intentos de envío. |
+| `RegisterDeviceTokenResource` | Resource | Representación de entrada del token y la plataforma del celular. |
+| `DeviceTokenResource` | Resource | Representación de salida de un token registrado, con el token enmascarado y su estado. |
+| `PushDeliveryResource` | Resource | Representación de salida de un intento de envío. |
+
+#### 2.6.7.3. Application Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `PushNotificationService` | Application Service | Registra y da de baja tokens, y envía un mensaje a todos los celulares activos de una cuenta y a los destinatarios autorizados de la alerta. Cada envío se ejecuta en una transacción propia, invalida los tokens rechazados y registra el resultado en `PushDelivery`. |
+| `NotificationEventListeners` | Event Handler | Escucha `LeakAlertRaisedEvent` (Alerting) y `TankLevelLowEvent` (Device Monitoring) después de que su transacción se confirma, arma el mensaje en el idioma configurado y solicita el envío. Una falla del envío no revierte la alerta ni la lectura que la originó. |
+
+#### 2.6.7.4. Infrastructure Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `FirebasePushNotificationGateway` | Adapter | Implementa `PushNotificationGateway` con el SDK Firebase Admin y traduce las respuestas de FCM a `PushDeliveryStatus`. |
+| `DisabledPushNotificationGateway` | Adapter | Implementación que se usa cuando el entorno no tiene credenciales de Firebase; registra los envíos como `DISABLED` sin interrumpir el servicio. |
+| `PushGatewayConfiguration` | Configuration | Elige el gateway según la variable `FIREBASE_CREDENTIALS_BASE64`, que contiene la clave de la cuenta de servicio de Firebase codificada en base64. |
+| `JpaDeviceTokenRepositoryImpl` | Repository Impl | Implementa `DeviceTokenRepository` mediante Spring Data JPA. |
+| `JpaPushDeliveryRepositoryImpl` | Repository Impl | Implementa `PushDeliveryRepository` mediante Spring Data JPA. |
+| `DeviceTokenEntity`, `PushDeliveryEntity` | Persistence Entity | Representaciones de persistencia del token y del intento de envío. |
+
+#### 2.6.7.5. Bounded Context Software Architecture Component Level Diagrams
+
+| Componente | Responsabilidad | Se comunica con |
+|---|---|---|
+| Notification Controller | Recibe las solicitudes de las aplicaciones móviles para registrar su token y consultar los envíos. | Push Notification Service |
+| Notification Event Listeners | Reaccionan a los eventos de alerta de fuga y de nivel bajo de tanque. | Push Notification Service |
+| Push Notification Service | Coordina el envío a los celulares de la cuenta y el registro de cada intento. | Repositorios, Push Gateway |
+| Push Gateway | Traduce el mensaje al formato del proveedor y entrega su respuesta. | Firebase Cloud Messaging (HTTPS) |
+| Repositorios | Guardan tokens e intentos de envío. | Base de datos PostgreSQL (JDBC) |
+
+```plantuml
+@startuml Notifications Components
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+Container(app, "Mobile App", "Kotlin / Flutter")
+System_Ext(fcm, "Firebase Cloud Messaging", "Proveedor de notificaciones push")
+ContainerDb(db, "Base de datos relacional", "PostgreSQL")
+Container_Boundary(api, "RESTful API - Notifications") {
+  Component(ctrl, "Notification Controller", "Spring MVC")
+  Component(listeners, "Notification Event Listeners", "Spring Events")
+  Component(service, "Push Notification Service", "Application Service")
+  Component(gateway, "Push Gateway", "Firebase Admin SDK")
+  Component(repos, "Token and Delivery Repositories", "Spring Data JPA")
+}
+Rel(app, ctrl, "Registra su token y consulta envíos", "HTTPS/JSON")
+Rel(listeners, service, "Solicita el envío")
+Rel(ctrl, service, "Usa")
+Rel(service, repos, "Lee y escribe")
+Rel(service, gateway, "Envía el mensaje")
+Rel(gateway, fcm, "Entrega la notificación", "HTTPS")
+Rel(repos, db, "Persiste", "JDBC")
+@enduml
+```
+
+El componente de eventos permite que Alerting y Device Monitoring publiquen lo ocurrido sin conocer cómo se entregan las notificaciones; el gateway aísla al resto del sistema del proveedor, de modo que cambiar FCM por otro servicio solo afecta a la capa de infraestructura.
+
+#### 2.6.7.6. Bounded Context Software Architecture Code Level Diagrams
+
+##### 2.6.7.6.1. Bounded Context Domain Layer Class Diagrams
+
+```plantuml
+@startuml Notifications Domain Layer
+
+enum DevicePlatform { ANDROID \n IOS \n WEB }
+enum NotificationCategory { LEAK_ALERT \n TANK_LEVEL_LOW \n TEST }
+enum PushDeliveryStatus { SENT \n INVALID_TOKEN \n FAILED \n DISABLED }
+
+class DeviceToken <<Aggregate Root>> {
+  - id: UUID
+  - accountId: UUID
+  - token: String
+  - platform: DevicePlatform
+  - active: Boolean
+  - registeredAt: Instant
+  - lastSentAt: Instant
+  - invalidatedAt: Instant
+  + register(accountId: UUID, platform: DevicePlatform)
+  + markSent()
+  + invalidate()
+  + maskedToken(): String
+}
+
+class PushDelivery <<Entity>> {
+  - id: UUID
+  - accountId: UUID
+  - deviceTokenId: UUID
+  - maskedToken: String
+  - category: NotificationCategory
+  - title: String
+  - status: PushDeliveryStatus
+  - providerMessageId: String
+  - errorCode: String
+  - attemptedAt: Instant
+}
+
+class PushMessage <<Value Object>> {
+  - title: String
+  - body: String
+  - category: NotificationCategory
+  - data: Map<String, String>
+}
+
+class GatewayResult <<Value Object>> {
+  - status: PushDeliveryStatus
+  - providerMessageId: String
+  - errorCode: String
+}
+
+interface PushNotificationGateway {
+  + send(token: String, message: PushMessage): GatewayResult
+}
+interface DeviceTokenRepository {
+  + save(deviceToken: DeviceToken): DeviceToken
+  + findByToken(token: String): DeviceToken
+  + findByAccountId(accountId: UUID): List<DeviceToken>
+  + delete(deviceToken: DeviceToken)
+}
+interface PushDeliveryRepository {
+  + save(delivery: PushDelivery): PushDelivery
+  + findRecentByAccountId(accountId: UUID, limit: Int): List<PushDelivery>
+}
+
+DeviceToken --> DevicePlatform
+PushDelivery --> NotificationCategory
+PushDelivery --> PushDeliveryStatus
+PushDelivery "0..*" --> "0..1" DeviceToken : se envió a >
+PushMessage --> NotificationCategory
+PushNotificationGateway ..> PushMessage : envía >
+PushNotificationGateway ..> GatewayResult : devuelve >
+DeviceTokenRepository ..> DeviceToken : administra >
+PushDeliveryRepository ..> PushDelivery : administra >
+
+@enduml
+```
+
+##### 2.6.7.6.2. Bounded Context Database Design Diagram
+
+| Tabla | Columnas principales | Constraints |
+|---|---|---|
+| `device_tokens` | `id` (PK), `account_id`, `token`, `platform`, `active`, `registered_at`, `last_sent_at`, `invalidated_at` | PK sobre `id` · `token` único · índice `idx_device_tokens_account` sobre `account_id` |
+| `push_deliveries` | `id` (PK), `account_id`, `device_token_id`, `masked_token`, `category`, `title`, `status`, `provider_message_id`, `error_code`, `attempted_at` | PK sobre `id` · índice `idx_push_deliveries_account` sobre (`account_id`, `attempted_at`) · `device_token_id` conserva la referencia aunque el token se elimine |
+
+```plantuml
+@startuml Notifications Database
+entity device_tokens {
+  * id : uuid <<PK>>
+  --
+  * account_id : uuid
+  * token : varchar <<UNIQUE>>
+  * platform : varchar(10)
+  * active : boolean
+  * registered_at : timestamp
+  last_sent_at : timestamp
+  invalidated_at : timestamp
+}
+entity push_deliveries {
+  * id : uuid <<PK>>
+  --
+  * account_id : uuid
+  device_token_id : uuid
+  * masked_token : varchar(16)
+  * category : varchar
+  * title : varchar
+  * status : varchar
+  provider_message_id : varchar(200)
+  error_code : varchar(80)
+  * attempted_at : timestamp
+}
+device_tokens ||..o{ push_deliveries
+@enduml
+```
+
+---
+
 ### Resumen de la sección 2.6
 
 | Bounded Context | Clasificación | Agregados | Clases de dominio | Endpoints expuestos | Tablas |
@@ -2887,5 +3094,6 @@ TechnicianRepository ..> Technician : administra >
 | Subscriptions | Supporting | 2 | 20 | 5 controladores + 1 consumidor | 4 |
 | IAM | Generic | 1 | 19 | 5 controladores | 5 |
 | Support | Supporting | 1 | 17 | 3 controladores | 3 |
+| Notifications | Generic | 1 | 11 | 1 controlador + 2 consumidores de eventos | 2 |
 
-La distribución evidencia la concentración de complejidad de dominio en los dos contextos core, conforme a lo establecido en el Candidate Context Discovery de la sección 2.5.1.1. En total, el modelo táctico comprende 8 agregados, 116 clases de dominio y 27 tablas de persistencia distribuidas en los seis bounded contexts.
+La distribución evidencia la concentración de complejidad de dominio en los dos contextos core, conforme a lo establecido en el Candidate Context Discovery de la sección 2.5.1.1. En total, el modelo táctico comprende 9 agregados, 127 clases de dominio y 29 tablas de persistencia distribuidas en los siete bounded contexts. Notifications se incorporó durante el Sprint 3 al separar el envío de notificaciones push del contexto Alerting.
