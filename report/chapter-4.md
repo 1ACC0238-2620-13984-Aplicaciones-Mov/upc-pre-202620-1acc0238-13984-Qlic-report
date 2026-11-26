@@ -861,7 +861,7 @@ Los aspectos del Sprint 2 corresponden a los bounded contexts que se ampliaron e
 
 El objetivo del Sprint 2 es que el suscriptor pueda gestionar desde la aplicación Android sus alertas, su plan, el acceso compartido y sus incidencias contra el API desplegado. Las historias se descompusieron en tareas de 4 a 8 horas, asignadas según la matriz LACX de la sección 4.2.2.2. El tablero de Trello del Sprint registra las tareas en las listas `To Do`, `In Progress`, `To Review` y `Done`; al cierre del Sprint todas se encuentran en `Done`.
 
-Tablero de Trello del Sprint 2: [COMPLETAR: URL pública del tablero]
+Tablero de Trello del Sprint 2: https://trello.com/b/wttqMjUJ/grupo-03-dipos-moviles
 
 ![Tablero de Trello del Sprint 2](../images/sprint2/trello-sprint2.png)
 
