@@ -70,6 +70,7 @@
 | 3.6     | 2026-11-25  | Condori Lozano, Alessandro Ramiro  | Completado del Sprint 2: redacción de las secciones 4.2.2.1 (Sprint Planning 2), 4.2.2.2 (Aspect Leaders and Collaborators), 4.2.2.3 (Sprint Backlog 2), 4.2.2.4 (Development Evidence), 4.2.2.5 (Testing Suite Evidence), 4.2.2.6 (Execution Evidence), 4.2.2.8 (Software Deployment Evidence) y 4.2.2.9 (Team Collaboration Insights); reasignación de Sprints en el Product Backlog (2.4.3) según el avance real y actualización de la tabla de contenidos. |
 | 3.7     | 2026-11-26  | Condori Lozano, Alessandro Ramiro  | Registro de las acciones AV2 del Student Outcome correspondientes a las aplicaciones Android y Flutter (con autorización de sus autores); incorporación de las secciones 5.1.2 a 5.1.4 (Video App Validation, About-the-Product y About-the-Team) y del Glosario (5.2), con la renumeración del Capítulo V; videos TB2 en el Anexo B; corrección de la tecnología del RESTful API (Kotlin) y de los servicios de despliegue en 2.5.3; incorporación del bounded context Notifications (2.6.7). |
 | 3.8     | 2026-11-26  | Condori Lozano, Alessandro Ramiro  | Corrección del Sprint 1: alcance real del Sprint Planning 1 (Landing Page y RESTful API, 40 Story Points) y Sprint Goal; Sprint Backlog 1 con las tareas del backend y estados finales; tabla de commits en 4.2.1.4; traslado al Sprint 2 de la evidencia y las pruebas de US17–US20 y US31–US34; despliegue del RESTful API en 4.2.1.8; reescritura de 4.2.1.9 con los commits por integrante; renumeración de tablas y figuras del Capítulo IV. |
+| 3.9     | 2026-11-26  | Condori Lozano, Alessandro Ramiro  | Incorporación de la estructura del Sprint 3 (4.2.3) en el Capítulo IV y en la tabla de contenidos; redacción de las secciones 4.2.3.7 (Services Documentation Evidence, con los 39 endpoints nuevos o ampliados del Sprint y las mejoras de seguridad y documentación) y 4.2.3.8 (Software Deployment Evidence, con las releases v1.1.0 a v1.4.0). |
 
 # Project Report Collaboration Insights
 
@@ -267,6 +268,16 @@ Para la entrega AV2, correspondiente al Sprint 2, el equipo mantuvo GitFlow en l
             - [4.2.2.7. Services Documentation Evidence for Sprint Review](#4227-services-documentation-evidence-for-sprint-review)
             - [4.2.2.8. Software Deployment Evidence for Sprint Review](#4228-software-deployment-evidence-for-sprint-review)
             - [4.2.2.9. Team Collaboration Insights during Sprint](#4229-team-collaboration-insights-during-sprint)
+        - [4.2.3. Sprint 3](#423-sprint-3)
+            - [4.2.3.1. Sprint Planning 3](#4231-sprint-planning-3)
+            - [4.2.3.2. Aspect Leaders and Collaborators](#4232-aspect-leaders-and-collaborators)
+            - [4.2.3.3. Sprint Backlog 3](#4233-sprint-backlog-3)
+            - [4.2.3.4. Development Evidence for Sprint Review](#4234-development-evidence-for-sprint-review)
+            - [4.2.3.5. Testing Suite Evidence for Sprint Review](#4235-testing-suite-evidence-for-sprint-review)
+            - [4.2.3.6. Execution Evidence for Sprint Review](#4236-execution-evidence-for-sprint-review)
+            - [4.2.3.7. Services Documentation Evidence for Sprint Review](#4237-services-documentation-evidence-for-sprint-review)
+            - [4.2.3.8. Software Deployment Evidence for Sprint Review](#4238-software-deployment-evidence-for-sprint-review)
+            - [4.2.3.9. Team Collaboration Insights during Sprint](#4239-team-collaboration-insights-during-sprint)
     - [4.3. Validation Interviews](#43-validation-interviews)
         - [4.3.1. Diseño de Entrevistas](#431-diseño-de-entrevistas)
         - [4.3.2. Registro de Entrevistas](#432-registro-de-entrevistas)

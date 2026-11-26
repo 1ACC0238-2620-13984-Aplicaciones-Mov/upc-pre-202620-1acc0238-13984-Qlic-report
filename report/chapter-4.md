@@ -1600,6 +1600,164 @@ Durante el Sprint 2 el equipo trabajó en paralelo sobre cuatro repositorios, co
 
 **Interpretación.** Los analíticos muestran que cada producto tuvo un responsable principal: Aaron concentró el desarrollo de la aplicación Android, Sebasthian el de la aplicación Flutter, Alessandro los bounded contexts de gestión de la cuenta, soporte y consumo del API, y Ayrton los de alertas configurables y suscripciones, además de las evidencias de desarrollo y testing del informe. Todos los integrantes contribuyeron al informe. Los commits de Ayrton en el API son menos numerosos, pero cada uno incluye un bounded context completo con sus pruebas (US17–US20 y US31–US34). Como oportunidad de mejora, la mayor parte de la actividad se concentró en la última semana del Sprint (del 3 al 12 de noviembre) y la aplicación Android integró sus cambios directamente en `main`. Para el Sprint 3 el equipo acordó crear la rama `develop` en los repositorios de las aplicaciones, integrar mediante pull request y repartir la implementación de las aplicaciones entre más integrantes.
 
+### 4.2.3. Sprint 3
+
+#### 4.2.3.1. Sprint Planning 3
+
+#### 4.2.3.2. Aspect Leaders and Collaborators
+
+#### 4.2.3.3. Sprint Backlog 3
+
+#### 4.2.3.4. Development Evidence for Sprint Review
+
+#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+#### 4.2.3.6. Execution Evidence for Sprint Review
+
+#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+
+En el Sprint 3 el RESTful API completó el alcance del Product Backlog. Se agregaron los recursos de locales, Water Points, panel de monitoreo, reportes de consumo, tanques, notificaciones push y catálogo de planes, y se ampliaron los de dispositivos, lecturas e incidencias. La especificación OpenAPI 3 se sigue generando desde el código fuente con springdoc-openapi y se publica en Swagger UI. La versión desplegada al cierre del Sprint es la **v1.4.0**, con **82 operaciones** organizadas en 21 grupos.
+
+En este Sprint se aplicaron además tres mejoras transversales a la documentación y a la seguridad:
+
+1. **Cuenta tomada del token.** Ningún endpoint recibe el identificador de la cuenta en la solicitud: el API lo obtiene del token de acceso y responde 404 cuando un recurso pertenece a otra cuenta. Con ello se corrigió el riesgo de que un suscriptor consultara o modificara datos ajenos enviando otro `accountId`, presente en los endpoints de dispositivos, alertas y suscripciones de los Sprints anteriores.
+2. **Descripción y ejemplos en todas las operaciones.** Cada una de las 82 operaciones tiene un resumen y una descripción con sus reglas, y los campos de las solicitudes y respuestas tienen valores de ejemplo realistas. Las respuestas de error 400, 403, 404 y 409 incluyen un ejemplo en formato Problem Details (RFC 9457) con el código y el mensaje que devuelve el API. Una prueba automatizada verifica que ninguna operación quede sin descripción.
+3. **Catálogo público.** Los endpoints de planes, términos y autenticación no requieren token; el resto exige `Authorization: Bearer <token>`, y las operaciones de escritura se rechazan con 403 para los usuarios invitados con permiso `VIEWER`.
+
+**Acceso a la documentación**
+
+| Recurso | URL |
+|---|---|
+| Swagger UI (entorno desplegado) | https://qlic-backend-api.onrender.com/swagger-ui/index.html |
+| Especificación OpenAPI en JSON | https://qlic-backend-api.onrender.com/v3/api-docs |
+| Repositorio del RESTful API | https://github.com/1ACC0238-2620-13984-Aplicaciones-Mov/qlic-backend-api |
+
+**Endpoints documentados en el Sprint 3**
+
+| Sección | Acción implementada | Verbo HTTP | Sintaxis de llamada | Parámetros | Respuestas | Historia |
+|---|---|---|---|---|---|---|
+| Locations | Registrar un local de la cuenta | POST | `/api/v1/locations` | Body: `name`, `address` (opcional) | `201` local creado · `400` nombre vacío | US13 |
+| Locations | Listar los locales con su número de Water Points | GET | `/api/v1/locations` | — | `200` relación de locales | US13 |
+| Locations | Consultar un local | GET | `/api/v1/locations/{locationId}` | Path: `locationId` | `200` local · `404` local de otra cuenta | US13 |
+| Locations | Cambiar el nombre o la dirección de un local | PUT | `/api/v1/locations/{locationId}` | Path: `locationId` · Body: `name`, `address` | `200` local actualizado · `404` | US13 |
+| Locations | Eliminar un local sin Water Points ni tanques | DELETE | `/api/v1/locations/{locationId}` | Path: `locationId` | `204` eliminado · `409` el local aún tiene Water Points o tanques | US13 |
+| Water Points | Registrar un Water Point en un local | POST | `/api/v1/water-points` | Body: `locationId`, `name`, `type` (`KITCHEN`, `BATHROOM`, `LAUNDRY`, `GARDEN`, `TANK_INLET`, `MAIN_LINE`, `PRODUCTION` u `OTHER` por defecto) | `201` creado · `404` local inexistente · `409` límite de Water Points del plan alcanzado | US13 |
+| Water Points | Listar los Water Points, opcionalmente de un local | GET | `/api/v1/water-points` | Query: `locationId` (opcional) | `200` relación con su local y número de dispositivos | US13 |
+| Water Points | Consultar un Water Point | GET | `/api/v1/water-points/{waterPointId}` | Path: `waterPointId` | `200` · `404` | US13 |
+| Water Points | Cambiar el nombre, el tipo o el local de un Water Point | PUT | `/api/v1/water-points/{waterPointId}` | Path: `waterPointId` · Body: `locationId`, `name`, `type` | `200` actualizado · `404` | US13 |
+| Water Points | Eliminar un Water Point sin dispositivos | DELETE | `/api/v1/water-points/{waterPointId}` | Path: `waterPointId` | `204` eliminado · `409` tiene dispositivos asignados | US13 |
+| Devices | Listar los dispositivos, opcionalmente de un local | GET | `/api/v1/devices` | Query: `locationId` (opcional) | `200` dispositivos con su estado efectivo (`OFFLINE` tras 60 minutos sin reportar) | US12, US13 |
+| Devices | Consultar un dispositivo | GET | `/api/v1/devices/{id}` | Path: `id` | `200` · `404` dispositivo de otra cuenta | US12 |
+| Devices | Cambiar el nombre y el Water Point de un dispositivo | PUT | `/api/v1/devices/{id}` | Path: `id` · Body: `name` (hasta 60 caracteres), `waterPointId` (`null` lo desasigna) | `200` actualizado · `400` nombre demasiado largo · `404` | TS02 |
+| Devices | Desvincular un dispositivo de la cuenta | DELETE | `/api/v1/devices/{id}` | Path: `id` | `204` desvinculado; sus lecturas se conservan · `404` | TS02 |
+| Consumption Readings | Registrar una lectura con caudal, presión y batería | POST | `/api/v1/consumption-readings` | Body: `deviceId`, `volumeLiters`, `flowRateLitersPerMinute`, `pressureBar`, `batteryPercentage` (0–100) (opcionales los tres últimos) | `201` lectura registrada · `400` valores fuera de rango | TS03, US12 |
+| Consumption Readings | Consultar el historial de lecturas de un periodo | GET | `/api/v1/consumption-readings` | Query: `from`, `to` (hasta 92 días), `locationId`, `waterPointId` (opcionales) | `200` lecturas del periodo · `400` periodo inválido | US13 |
+| Monitoring Dashboard | Consultar el panel de monitoreo | GET | `/api/v1/monitoring/dashboard` | Query: `locationId` (opcional) · Header: `If-None-Match` (opcional) | `200` consumo de hoy y del mes, caudal, presión, estado de los dispositivos y telemetría por Water Point, con `ETag` y `Last-Modified` · `304` la copia guardada por la aplicación sigue vigente | US12, US13, US14 |
+| Consumption Analytics | Reporte de consumo de un periodo | GET | `/api/v1/consumption/reports/period` | Query: `from`, `to` | `200` total, consumo por Water Point, costo estimado, recomendaciones de ahorro y avance de la meta del mes | US21, US23, US25, US27 |
+| Consumption Analytics | Comparar el consumo con el periodo anterior | GET | `/api/v1/consumption/reports/comparison` | Query: `from`, `to` | `200` variación porcentual y tendencia (`INCREASED`, `DECREASED` o `STABLE` dentro de ±5 %) | US22 |
+| Consumption Analytics | Resumen del reporte para compartir | GET | `/api/v1/consumption/reports/period/share` | Query: `from`, `to` | `200` título y texto listos para el menú de compartir del celular | US26 |
+| Consumption Analytics | Consultar la tarifa aplicada al costo estimado | GET | `/api/v1/consumption/tariff` | — | `200` categoría y precio por metro cúbico | US23 |
+| Consumption Analytics | Definir la categoría del servicio y un precio propio | PUT | `/api/v1/consumption/tariff` | Body: `category` (`DOMESTIC` o `COMMERCIAL`), `customPricePerCubicMeter` (opcional) | `200` tarifa actualizada · `400` precio inválido | US23 |
+| Consumption Analytics | Definir la meta de reducción de un mes | PUT | `/api/v1/consumption/goals/{month}` | Path: `month` (`yyyy-MM`) · Body: `reductionPercentage` (1 a 90 % respecto del mes anterior) | `200` meta registrada · `400` porcentaje fuera de rango · `409` no hay consumo del mes anterior como referencia | US27 |
+| Consumption Analytics | Consultar el avance de la meta de un mes | GET | `/api/v1/consumption/goals/{month}` | Path: `month` | `200` consumo acumulado, porcentaje y estado · `404` sin meta para el mes | US27 |
+| Water Tanks | Registrar un tanque en un local | POST | `/api/v1/tanks` | Body: `locationId`, `name`, `capacityLiters`, `criticalLevelPercentage` (20 por defecto), `deviceId` (opcional) | `201` tanque creado · `404` local o dispositivo inexistente | US28 |
+| Water Tanks | Listar los tanques con su nivel actual | GET | `/api/v1/tanks` | Query: `locationId` (opcional) | `200` tanques con nivel, litros disponibles y estado | US28 |
+| Water Tanks | Consultar un tanque y su predicción de reabastecimiento | GET | `/api/v1/tanks/{tankId}` | Path: `tankId` | `200` tanque con la fecha estimada en que llegará al nivel crítico | US28, US30 |
+| Water Tanks | Actualizar los datos de un tanque | PUT | `/api/v1/tanks/{tankId}` | Path: `tankId` · Body: igual al registro | `200` actualizado · `404` | US28 |
+| Water Tanks | Eliminar un tanque y su historial | DELETE | `/api/v1/tanks/{tankId}` | Path: `tankId` | `204` eliminado · `404` | US28 |
+| Water Tanks | Registrar el nivel reportado por el dispositivo del tanque | POST | `/api/v1/tanks/{tankId}/levels` | Path: `tankId` · Body: `levelPercentage` (0–100), `recordedAt` (opcional) | `201` nivel registrado; si baja del nivel crítico se publica la alerta y se envía la notificación push · `404` | US28, US29 |
+| Water Tanks | Consultar el historial de niveles | GET | `/api/v1/tanks/{tankId}/levels` | Path: `tankId` · Query: `from`, `to` (hasta 92 días) | `200` niveles del periodo · `400` periodo inválido | US28 |
+| Push Notifications | Registrar el celular para recibir notificaciones | POST | `/api/v1/notifications/device-tokens` | Body: `token` (FCM), `platform` (`ANDROID`, `IOS` o `WEB`) | `201` celular registrado; si ya existía, pasa a la cuenta de la sesión | TS06 |
+| Push Notifications | Listar los celulares registrados de la cuenta | GET | `/api/v1/notifications/device-tokens` | — | `200` tokens enmascarados con su estado | TS06 |
+| Push Notifications | Dar de baja un celular (cierre de sesión) | DELETE | `/api/v1/notifications/device-tokens` | Query: `token` | `204` dado de baja · `404` token de otra cuenta | TS06 |
+| Push Notifications | Enviar una notificación de prueba | POST | `/api/v1/notifications/test` | — | `200` resultado de cada envío | TS06 |
+| Push Notifications | Consultar los últimos intentos de envío | GET | `/api/v1/notifications/deliveries` | — | `200` envíos con su resultado (`SENT`, `INVALID_TOKEN`, `FAILED` o `DISABLED`) | TS06 |
+| Plans | Listar el catálogo de planes (público) | GET | `/api/v1/plans` | Query: `segment` (`HOME` o `BUSINESS`), `includeTrial` (opcionales) | `200` planes ordenados por precio con sus límites | TS07, US31 |
+| Plans | Consultar un plan (público) | GET | `/api/v1/plans/{plan}` | Path: `plan` | `200` plan · `400` código de plan inexistente | TS07 |
+| Incidents | Consultar el historial de estados de una incidencia | GET | `/api/v1/incidents/{incidentId}/history` | Path: `incidentId` | `200` cambios de estado con su fecha y detalle · `404` | US37 |
+
+**Evidencia de ejecución en Swagger UI**
+
+Las siguientes capturas muestran la documentación publicada y la ejecución de los endpoints principales del Sprint con una cuenta de prueba.
+
+![Swagger UI de la versión v1.4.0](../images/sprint3/swagger-overview.png)
+
+*Figura 4.22.* Swagger UI del RESTful API en la versión v1.4.0, con los grupos de endpoints del Sprint 3.
+
+![Ejecución del panel de monitoreo en Swagger UI](../images/sprint3/swagger-dashboard.png)
+
+*Figura 4.23.* Respuesta de `GET /api/v1/monitoring/dashboard` con el consumo, el caudal, la presión y el estado de los dispositivos.
+
+![Ejecución del reporte del periodo en Swagger UI](../images/sprint3/swagger-report.png)
+
+*Figura 4.24.* Respuesta de `GET /api/v1/consumption/reports/period` con el consumo por Water Point, el costo estimado y las recomendaciones de ahorro.
+
+![Ejecución del detalle de un tanque en Swagger UI](../images/sprint3/swagger-tank.png)
+
+*Figura 4.25.* Respuesta de `GET /api/v1/tanks/{tankId}` con el nivel actual y la predicción de reabastecimiento.
+
+![Ejemplo de error documentado en Swagger UI](../images/sprint3/swagger-error-example.png)
+
+*Figura 4.26.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
+
+**Commits relacionados con la documentación de servicios**
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+|---|---|---|---|---|
+| qlic-backend-api | `feature/water-points` | `8db62c0` | feat(monitoring): add locations and Water Points catalog with plan limit (US13) | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `4a6e8e9` | feat(monitoring): add monitoring dashboard with flow, pressure and device status | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `3f721f4` | feat(consumption): add period report, comparison, cost, recommendations, sharing and goals (US21-US23, US25-US27) | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `43916cf` | feat(monitoring): add water tanks with level, low level alert and replenishment prediction (US28-US30) | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `ee5381d` | feat(notifications): send push notifications with Firebase Cloud Messaging (TS06) | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `66cce63` | feat(subscriptions): add public plan catalog with prices and limits (TS07) | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `caa8f63` | feat(monitoring): update device name and Water Point with PUT /devices/{id} (TS02) | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `372b63d` | feat(support): record and expose the status history of incidents (US37) | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `3df534e` | feat(monitoring): support offline dashboard copy with ETag and Last-Modified (US14) | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `44154d1` | docs(api): add field examples and Problem Details error responses to the OpenAPI document | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `75f17d3` | docs(api): describe every operation with its rules, parameters and responses | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | 2026-11-25 |
+
+#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+
+En el Sprint 3 el RESTful API se publicó mediante releases de GitFlow. Cada release se integró en `main` con un merge `--no-ff` y su tag de versión, y Render la desplegó automáticamente sobre el mismo servicio y la misma base PostgreSQL del Sprint 2 (sección 4.2.2.8). Hibernate actualizó el esquema de la base al iniciar cada versión, creando las tablas nuevas sin perder los datos existentes. La versión publicada se verifica en el campo `info.version` de la especificación OpenAPI y en el título de Swagger UI.
+
+*Releases del RESTful API publicadas en el Sprint 3.*
+
+| Versión | Fecha | Tipo | Contenido |
+|---|---|---|---|
+| v1.1.0 | 2026-11-24 | Release | Publicación en producción de los endpoints del Sprint 2: gestión de la cuenta, soporte, consumo fuera de horario y Blueprint de Render. |
+| v1.2.0 | 2026-11-24 | Release | La cuenta se obtiene del token en dispositivos, alertas y suscripciones, con verificación de pertenencia y pruebas de aislamiento entre cuentas. |
+| v1.2.1 | 2026-11-24 | Hotfix | Versión del API actualizada en la configuración y en Swagger UI. |
+| v1.3.0 | 2026-11-25 | Release | Locales y Water Points, panel de monitoreo con caudal y presión, reportes de consumo, tanques y notificaciones push. |
+| v1.3.1 | 2026-11-25 | Hotfix | Versión actualizada y limpieza del repositorio. |
+| v1.4.0 | 2026-11-25 | Release | Catálogo público de planes, actualización de dispositivos, historial de incidencias, panel sin conexión con `ETag` y documentación completa de las 82 operaciones. |
+
+Los pasos de cada release fueron los siguientes:
+
+1. Se integró la rama `feature/*` en `develop` con un merge `--no-ff`, después de ejecutar `gradlew clean build` con todas las pruebas aprobadas.
+2. Se creó la rama `release/vX.Y.Z` desde `develop` y se actualizó la versión en `build.gradle.kts` y en la configuración de OpenAPI.
+3. Se integró la release en `main` con un merge `--no-ff`, se creó el tag anotado `vX.Y.Z` y se subieron `main` y el tag.
+4. Render detectó el cambio en `main`, construyó la imagen Docker y reemplazó el servicio sin interrumpir la base de datos.
+5. Se integró la release de vuelta en `develop` y se eliminó la rama `release/*`.
+6. Se verificó en `/v3/api-docs` la versión publicada y la presencia de los endpoints nuevos.
+
+Para las notificaciones push, el servicio lee la clave de la cuenta de servicio de Firebase desde la variable de entorno `FIREBASE_CREDENTIALS_BASE64` (codificada en base64), definida en Render y nunca guardada en el repositorio. Si la variable no está configurada, el API continúa funcionando y registra los envíos con el estado `DISABLED`.
+
+![Releases y tags del RESTful API en GitHub](../images/sprint3/github-tags.png)
+
+*Figura 4.27.* Tags de versión del repositorio `qlic-backend-api`.
+
+![Último despliegue en Render](../images/sprint3/render-deploys.png)
+
+*Figura 4.28.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.4.0.
+
+![Versión publicada en Swagger UI](../images/sprint3/swagger-version.png)
+
+*Figura 4.29.* Swagger UI mostrando la versión v1.4.0 del RESTful API.
+
+#### 4.2.3.9. Team Collaboration Insights during Sprint
+
+
 ### 4.3. Validation Interviews
 
 En esta sección se registran las sesiones de validación realizadas con representantes de los segmentos objetivo, quienes interactúan con el Landing Page y con la aplicación móvil de Qlic para cumplir los User Goals definidos en el capítulo 3. El propósito es comprobar, con evidencia de uso real, si el producto permite completar las tareas principales sin ayuda y detectar problemas de usabilidad, arquitectura de información y diseño inclusivo antes de la entrega final.
