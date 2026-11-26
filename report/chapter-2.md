@@ -1388,7 +1388,7 @@ El Container Diagram descompone el sistema Qlic en sus unidades desplegables, id
 | Landing Page | HTML5, CSS3 y JavaScript (sitio estático) | Presenta el modelo de negocio, la propuesta de valor, los planes y los videos About-the-Product y About-the-Team; incluye el llamado a la acción hacia la descarga de la aplicación. |
 | Mobile App (nativa) | Kotlin sobre Android | Experiencia nativa del suscriptor: panel de monitoreo, registro de dispositivos por QR, alertas, reportes y gestión de la suscripción. |
 | Mobile App (multiplataforma) | Flutter con Dart | Versión multiplataforma de la experiencia del suscriptor, que consume los mismos servicios RESTful. |
-| RESTful API | Spring Boot con Java | Expone los endpoints de todos los bounded contexts, aplica las reglas de negocio, autentica mediante token y coordina la integración con los servicios externos. |
+| RESTful API | Spring Boot con Kotlin sobre la JVM (Java 24), Spring Security y Spring Data JPA | Expone los endpoints de todos los bounded contexts, aplica las reglas de negocio, autentica mediante token y coordina la integración con los servicios externos. |
 | Base de datos relacional | PostgreSQL | Persiste cuentas, dispositivos, Water Points, lecturas, alertas, reportes, suscripciones e incidencias. |
 | Almacenamiento local del dispositivo | Almacenamiento nativo de la plataforma móvil | Conserva la última información sincronizada para permitir la consulta del panel de monitoreo sin conexión. |
 
@@ -1400,7 +1400,7 @@ El Container Diagram descompone el sistema Qlic en sus unidades desplegables, id
 | Mobile App (multiplataforma) | RESTful API | HTTPS/JSON con token de acceso en el encabezado de autorización. |
 | Dispositivos IoT | RESTful API | HTTPS/JSON hacia el endpoint de ingesta de lecturas. |
 | RESTful API | Base de datos relacional | JDBC sobre conexión cifrada. |
-| RESTful API | Proveedor de notificaciones push | HTTPS/JSON a través de la Anticorruption Layer del contexto Alerting. |
+| RESTful API | Proveedor de notificaciones push | HTTPS/JSON hacia Firebase Cloud Messaging, a través del gateway del contexto Notifications, que reacciona a los eventos de Alerting y Device Monitoring. |
 | RESTful API | Pasarela de pagos | HTTPS/JSON a través de la Anticorruption Layer del contexto Subscriptions. |
 | Mobile App | Almacenamiento local | API de almacenamiento de la plataforma. |
 | Landing Page | Visitante | HTTPS, contenido estático servido desde el proveedor de hosting. |
@@ -1422,6 +1422,8 @@ El Deployment Diagram muestra cómo los containers descritos se distribuyen sobr
 | Proveedor de nube (servicio de base de datos) | Producción | Base de datos relacional |
 | Infraestructura del suscriptor | Local u hogar | Dispositivos IoT instalados en los Water Points |
 | Infraestructura de terceros | Producción | Proveedor de notificaciones push y pasarela de pagos |
+
+En la implementación, estos nodos corresponden a los siguientes servicios: el Landing Page se publica en GitHub Pages; el RESTful API se ejecuta como servicio Docker en Render (región Oregon) y la base de datos relacional es una instancia PostgreSQL administrada por Render; las aplicaciones Android se distribuyen a los usuarios de prueba mediante Firebase App Distribution; y el proveedor de notificaciones push es Firebase Cloud Messaging. El detalle de cada despliegue se presenta en las secciones Software Deployment Evidence de cada Sprint (4.2.x.8).
 
 **Explicación del diagrama.** El despliegue distingue tres ámbitos de responsabilidad: la infraestructura del suscriptor, donde residen los sensores; la infraestructura gestionada por WASD en el proveedor de nube, donde se ejecutan el API y la base de datos; y la infraestructura de terceros, sobre la que el equipo no tiene control y cuya sustitución se previó mediante las Anticorruption Layers definidas en el diseño estratégico. Las aplicaciones móviles se distribuyen mediante Firebase App Distribution durante la etapa de validación, conforme a lo establecido para el alcance del proyecto.
 
@@ -1446,7 +1448,7 @@ workspace "Qlic" "Gestión inteligente del agua con IoT" {
             landing = container "Landing Page" "Presenta el modelo de negocio y los planes." "HTML5, CSS3, JavaScript"
             appNativa = container "Mobile App (nativa)" "Experiencia nativa del suscriptor." "Kotlin / Android"
             appMultiplataforma = container "Mobile App (multiplataforma)" "Versión multiplataforma de la experiencia del suscriptor." "Flutter / Dart"
-            api = container "RESTful API" "Expone los endpoints del dominio y aplica las reglas de negocio." "Spring Boot / Java"
+            api = container "RESTful API" "Expone los endpoints del dominio y aplica las reglas de negocio." "Spring Boot / Kotlin"
             db = container "Base de datos relacional" "Persiste cuentas, dispositivos, lecturas, alertas y suscripciones." "PostgreSQL" "Database"
         }
 
