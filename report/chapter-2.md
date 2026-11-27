@@ -1565,7 +1565,8 @@ Alerting constituye el núcleo diferenciador de la solución. Su responsabilidad
 
 **Reglas de negocio implementadas en el dominio**
 
-- Una alerta se genera únicamente cuando la desviación se sostiene durante el periodo mínimo definido; las lecturas aisladas no la producen.
+- Una alerta se genera únicamente cuando la desviación se sostiene durante el periodo mínimo definido; las lecturas aisladas no la producen. En la implementación, el caudal es sostenido cuando dos lecturas consecutivas del mismo Water Point, registradas con menos de 30 minutos de diferencia, superan el umbral.
+- Cada lectura registrada se evalúa automáticamente al recibirse el evento `ConsumptionReadingRegisteredEvent`; una alerta activa solo se notifica de nuevo cuando su urgencia aumenta.
 - Ante ausencia de umbral definido por el suscriptor, `ConsumptionThreshold` se construye a partir de la línea base provista por `ConsumptionBaselineProvider`.
 - Una anomalía sobre un Water Point con alerta activa invoca `escalate` en lugar de crear una nueva instancia.
 - Una alerta en estado `ACKNOWLEDGED` cuya anomalía reaparece genera una nueva instancia enlazada mediante `linkTo`.
@@ -1595,6 +1596,8 @@ Alerting constituye el núcleo diferenciador de la solución. Su responsabilidad
 | `ConfigureThresholdCommandHandler` | Command Handler | Valida el valor recibido, registra el umbral con origen `USER_DEFINED` y lo persiste. |
 | `GetAlertsByAccountQuery` | Query | Solicita las alertas de una cuenta, con filtros de estado y periodo. |
 | `GetAlertsByAccountQueryHandler` | Query Handler | Recupera las alertas verificando que pertenezcan a la cuenta del solicitante. |
+| `LeakDetectionService` | Application Service | Calcula el umbral efectivo del Water Point, invoca `EvaluateConsumptionReadingCommandHandler` y, si la urgencia alcanza la mínima configurada, publica el evento que dispara la notificación push. Lo usan la evaluación manual y la evaluación automática de lecturas. |
+| `ConsumptionReadingRegisteredEventHandler` | Event Handler | Implementa `ConsumptionReadingConsumer`: tras confirmarse cada lectura, evalúa su caudal en una transacción propia, de modo que una falla de la evaluación nunca rechaza la lectura. |
 | `LeakAlertGeneratedEventHandler` | Event Handler | Reacciona a la generación de una alerta: determina los destinatarios habilitados y solicita el envío de la notificación a través de `NotificationGateway`. |
 | `IncidentResolvedEventHandler` | Event Handler | Reacciona a la resolución de una incidencia cerrando la alerta que la originó. |
 
@@ -2001,7 +2004,8 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 | `WaterTank` | Entity | Depósito de almacenamiento cuyo nivel es monitoreado por un dispositivo. |
 | `ConsumptionReading` | Entity | Lectura registrada por un dispositivo en un momento determinado. |
 | `Location` | Aggregate Root | Local u hogar del suscriptor que agrupa Water Points y declara su horario de actividad. |
-| `DeviceStatus` | Value Object (enum) | Estado operativo del dispositivo: `ACTIVE`, `DISCONNECTED`, `UNASSIGNED`. |
+| `DeviceStatus` | Value Object (enum) | Estado operativo del dispositivo: `ACTIVE`, `DISCONNECTED`, `UNASSIGNED`. En la implementación se representa con `ONLINE`, `OFFLINE`, `LOW_BATTERY` y `CALIBRATING`; la falta de Water Point se indica con `waterPointId` nulo. |
+| `SimulationScenario` | Value Object (enum) | Escenario del modo demostración de un dispositivo: `NORMAL` (perfil de consumo diario) o `LEAK` (caudal continuo sobre el umbral). Permite validar la solución con usuarios sin medidores físicos. |
 | `DeviceSerial` | Value Object | Identificador único del dispositivo, codificado en su código QR. |
 | `Volume` | Value Object | Cantidad de agua con su unidad de medida. |
 | `TankLevel` | Value Object | Nivel de un tanque expresado en porcentaje de su capacidad. |
@@ -2023,7 +2027,8 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 
 - Un `IoTDevice` se asocia a un único `WaterPoint` a la vez; la reasignación libera la anterior.
 - Un dispositivo no puede vincularse a más de una cuenta, condición validada por `DeviceRegistrationService`.
-- Un dispositivo que no reporta lecturas durante el periodo límite transiciona a `DISCONNECTED` y publica `DeviceDisconnectedEvent`.
+- Un dispositivo que no reporta lecturas durante el periodo límite (60 minutos) transiciona a `DISCONNECTED` (`OFFLINE`) y publica `DeviceDisconnectedEvent` una sola vez por desconexión; su siguiente lectura lo devuelve a `ONLINE`.
+- Solo un dispositivo asignado a un Water Point puede activar el modo demostración, porque las lecturas simuladas se registran por el mismo flujo que las reales.
 - La cantidad de dispositivos registrables está determinada por el plan vigente, consultado mediante `PlanEntitlementProvider`.
 
 #### 2.6.3.2. Interface Layer
@@ -2056,7 +2061,9 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 | `GetDashboardQueryHandler` | Query Handler | Recupera dispositivos, últimas lecturas y estados, filtrando por local cuando se indica. |
 | `GetReadingsByPeriodQuery` | Query | Solicita las lecturas de un periodo, consumida por Consumption Analytics. |
 | `GetReadingsByPeriodQueryHandler` | Query Handler | Recupera las lecturas agregadas por Water Point para el periodo solicitado. |
-| `DeviceHealthCheckEventHandler` | Event Handler | Evalúa periódicamente el estado de conexión de los dispositivos y publica `DeviceDisconnectedEvent` cuando corresponde. |
+| `DeviceHealthCheckEventHandler` | Event Handler | Evalúa periódicamente el estado de conexión de los dispositivos y publica `DeviceDisconnectedEvent` cuando corresponde. Implementado como el servicio programado `DeviceConnectivityMonitor`, que se ejecuta cada 5 minutos. |
+| `ConfigureDeviceSimulationCommand` | Command | Solicita activar el modo demostración de un dispositivo con un escenario, o desactivarlo. |
+| `MeterSimulator` | Application Service | Servicio programado que, a intervalos regulares, registra una lectura por cada dispositivo en modo demostración mediante `RegisterReadingCommandHandler`, de modo que el panel, los reportes, la detección de fugas y las notificaciones se comportan como con un medidor real. |
 | `TankLevelEvaluationEventHandler` | Event Handler | Evalúa el nivel reportado por los tanques y publica `TankLevelLowEvent` al alcanzarse el valor crítico. |
 
 #### 2.6.3.4. Infrastructure Layer
@@ -2514,6 +2521,8 @@ IAM administra la identidad de los suscriptores y el acceso compartido a una mis
 | `ConfirmPasswordResetCommandHandler` | Command Handler | Valida la vigencia del token, actualiza la contraseña y lo invalida. |
 | `InviteUserCommand` | Command | Solicita invitar a una persona a acceder a una cuenta. |
 | `InviteUserCommandHandler` | Command Handler | Consulta el límite del plan, registra la invitación y dispara su notificación. |
+| `SwitchAccountCommand` | Command | Solicita abrir una sesión sobre una cuenta a la que el usuario tiene acceso, propia o compartida, sin volver a ingresar la contraseña. |
+| `SwitchAccountCommandHandler` | Command Handler | Verifica que el usuario sea el titular de la cuenta o un usuario autorizado y emite un token con el permiso correspondiente (`OWNER`, `OPERATOR` o `VIEWER`). |
 | `UpdateProfileCommand` | Command | Solicita actualizar los datos del perfil. |
 | `UpdateProfileCommandHandler` | Command Handler | Valida los datos obligatorios y persiste los cambios. |
 | `VerifyPermissionQuery` | Query | Solicita verificar si un usuario cuenta con un permiso sobre una cuenta. |
@@ -2889,7 +2898,7 @@ Notifications entrega las notificaciones push en los celulares de los suscriptor
 | `PushDelivery` | Entity | Registro de cada intento de envío: cuenta, token enmascarado, categoría, título, resultado, identificador del mensaje en el proveedor y código de error. |
 | `PushMessage` | Value Object | Contenido de una notificación: título, cuerpo, categoría y datos para que la aplicación abra la pantalla correspondiente (por ejemplo, el `alertId` o el `tankId`). |
 | `DevicePlatform` | Value Object (enum) | Plataforma del celular: `ANDROID`, `IOS` o `WEB`. |
-| `NotificationCategory` | Value Object (enum) | Motivo de la notificación: `LEAK_ALERT`, `TANK_LEVEL_LOW` o `TEST`. |
+| `NotificationCategory` | Value Object (enum) | Motivo de la notificación: `LEAK_ALERT`, `TANK_LEVEL_LOW`, `DEVICE_OFFLINE` o `TEST`. |
 | `PushDeliveryStatus` | Value Object (enum) | Resultado de un intento: `SENT` (el proveedor aceptó el mensaje), `INVALID_TOKEN` (el proveedor rechazó el token), `FAILED` (falla temporal) o `DISABLED` (el entorno no tiene credenciales de Firebase). |
 | `GatewayResult` | Value Object | Respuesta del proveedor a un envío: estado, identificador del mensaje y código de error. |
 | `PushNotificationGateway` | Interface (puerto) | Abstracción del proveedor de notificaciones push, implementada en la capa de infraestructura. |
@@ -2918,7 +2927,7 @@ Notifications entrega las notificaciones push en los celulares de los suscriptor
 | Clase | Categoría | Propósito |
 |---|---|---|
 | `PushNotificationService` | Application Service | Registra y da de baja tokens, y envía un mensaje a todos los celulares activos de una cuenta y a los destinatarios autorizados de la alerta. Cada envío se ejecuta en una transacción propia, invalida los tokens rechazados y registra el resultado en `PushDelivery`. |
-| `NotificationEventListeners` | Event Handler | Escucha `LeakAlertRaisedEvent` (Alerting) y `TankLevelLowEvent` (Device Monitoring) después de que su transacción se confirma, arma el mensaje en el idioma configurado y solicita el envío. Una falla del envío no revierte la alerta ni la lectura que la originó. |
+| `NotificationEventListeners` | Event Handler | Escucha `LeakAlertRaisedEvent` (Alerting), `TankLevelLowEvent` y `DeviceDisconnectedEvent` (Device Monitoring) después de que su transacción se confirma, arma el mensaje en el idioma configurado y solicita el envío. Una falla del envío no revierte la alerta ni la lectura que la originó. |
 
 #### 2.6.7.4. Infrastructure Layer
 

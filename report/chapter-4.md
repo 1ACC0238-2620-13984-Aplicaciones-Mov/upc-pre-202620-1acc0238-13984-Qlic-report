@@ -1608,21 +1608,174 @@ Durante el Sprint 2 el equipo trabajó en paralelo sobre cuatro repositorios, co
 
 #### 4.2.3.3. Sprint Backlog 3
 
+El objetivo del Sprint 3 es completar el alcance del Product Backlog y llevar Qlic a una demostración de punta a punta: el medidor reporta, el API detecta la fuga y la notificación llega a los celulares de las personas de la cuenta, que la atienden desde la aplicación. Las historias se descompusieron en tareas de 3 a 8 horas. El tablero de Trello registra las tareas en las listas `To Do`, `In Progress`, `To Review` y `Done`.
+
+Tablero de Trello del Sprint 3: https://trello.com/b/wttqMjUJ/grupo-03-dipos-moviles
+
+![Tablero de Trello del Sprint 3](../images/sprint3/trello-sprint3.png)
+
+*Figura 4.22.* Tablero de Trello del Sprint 3.
+
+*Tabla 4.15. Sprint Backlog 3.*
+
+| Sprint # | User Story Id | User Story Title | Work-Item / Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+|---:|---|---|---|---|---|---:|---|---|
+| 3 | US13 | Organizar los dispositivos por local | T3-01 | Locales y Water Points | Registrar locales y Water Points con el límite del plan y filtrar dispositivos y lecturas por local | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US12, US14 | Panel de monitoreo | T3-02 | Panel de monitoreo | Consolidar el consumo del día y del mes, el caudal, la presión y el estado de los dispositivos por Water Point | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US14 | Consultar el panel de monitoreo sin conexión | T3-03 | Panel sin conexión | Responder con `ETag` y `Last-Modified` y devolver 304 cuando la copia de la aplicación sigue vigente | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US21–US23 | Reportes de consumo | T3-04 | Reporte, comparación y costo | Calcular el consumo del periodo por Water Point, la variación frente al periodo anterior y el costo estimado según la tarifa | 8 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US25–US27 | Recomendaciones, compartir y metas | T3-05 | Recomendaciones y metas | Generar recomendaciones de ahorro sobre la línea base, el texto para compartir y el avance de la meta mensual | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US28–US30 | Tanques de agua | T3-06 | Tanques y predicción | Registrar tanques y niveles, publicar `TankLevelLowEvent` al cruzar el nivel crítico y predecir el reabastecimiento | 8 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | SP02, TS06 | Notificaciones push | T3-07 | Firebase Cloud Messaging | Registrar los celulares, enviar las notificaciones de alertas y tanques y registrar cada intento de envío | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | TS07 | Endpoints de planes | T3-08 | Catálogo público de planes | Publicar los planes con su precio, segmento y límites sin requerir token | 3 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | TS02 | Gestión de dispositivos | T3-09 | Actualización de dispositivos | Renombrar, reasignar y desasignar dispositivos con `PUT /devices/{id}` | 3 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US37 | Hacer seguimiento a una incidencia | T3-10 | Historial de incidencias | Registrar cada cambio de estado de la incidencia con su fecha y detalle | 3 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | TS01 | Seguridad del API | T3-11 | Cuenta tomada del token | Obtener la cuenta desde el token en todos los endpoints y verificar la pertenencia de cada recurso | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | TS05 | Documentación del API | T3-12 | OpenAPI completo | Describir las operaciones con ejemplos de solicitudes y de errores Problem Details y verificarlo con una prueba | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US15 | Recibir una alerta de posible fuga | T3-13 | Detección automática de fugas | Evaluar cada lectura registrada contra el umbral del Water Point y generar la alerta ante un caudal sostenido | 6 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US15, TS06 | Validación sin medidores físicos | T3-14 | Modo demostración | Generar lecturas simuladas `NORMAL` o `LEAK` por el mismo flujo de ingesta que un medidor real | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US12, TS06 | Estado de los dispositivos | T3-15 | Aviso de medidor desconectado | Marcar `OFFLINE` los dispositivos sin lecturas por 60 minutos y notificar una sola vez por desconexión | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US08 | Compartir el acceso con otro usuario | T3-16 | Sesión del miembro | Listar las cuentas compartidas al iniciar sesión y abrir una sesión sobre ellas sin repetir la contraseña | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | — | Integración con las aplicaciones | T3-17 | Errores uniformes y guía | Responder 401 y 409 en Problem Details, fijar la zona horaria de Lima y publicar la guía de integración móvil | 5 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | — | Despliegue | T3-18 | Releases v1.1.0 a v1.5.0 | Publicar cada versión con GitFlow, tag y despliegue automático en Render | 4 | Condori Lozano, Alessandro Ramiro | Done |
+| 3 | US05, US06, US10, US11, US13 | Instalación del servicio | T3-19 | Flujo de instalación en Android | Guiar el registro del local, del Water Point y del medidor leído por QR en la aplicación Kotlin | 8 | Avila Palacios, Aaron Alexander | In Progress |
+| 3 | US15, US16, US29, TS06 | Notificaciones en Android | T3-20 | Push en Android | Registrar el token FCM y abrir la alerta, el tanque o el medidor desde la notificación | 6 | Avila Palacios, Aaron Alexander | In Progress |
+| 3 | US21–US23, US28–US30 | Reportes y tanques en Android | T3-21 | Pantallas de reportes y tanques | Mostrar el reporte del periodo, la comparación, el costo y el nivel y la predicción de los tanques | 8 | Avila Palacios, Aaron Alexander | In Progress |
+| 3 | US08 | Acceso compartido en Android | T3-22 | Miembros y modo demostración | Invitar y revocar miembros y activar el modo demostración de un medidor | 6 | Avila Palacios, Aaron Alexander | In Progress |
+| 3 | US05, US06, US08 | Sesión en Flutter | T3-23 | Cuentas y permisos en Flutter | Abrir la sesión de la cuenta correspondiente y adaptar las pantallas al permiso del usuario | 6 | Conde Huashuayo, Sebasthian Alex | In Progress |
+| 3 | US12, US14 | Panel en Flutter | T3-24 | Dashboard sin conexión | Mostrar el panel con la copia guardada y la revalidación con `If-None-Match` | 6 | Conde Huashuayo, Sebasthian Alex | In Progress |
+| 3 | US15, US16, US20, TS06 | Alertas en Flutter | T3-25 | Alertas y push en Flutter | Listar y atender alertas y recibir las notificaciones push | 8 | Conde Huashuayo, Sebasthian Alex | In Progress |
+| 3 | US21, US28 | Consumo en Flutter | T3-26 | Consumo y tanques en Flutter | Mostrar el consumo del periodo y el nivel de los tanques | 6 | Conde Huashuayo, Sebasthian Alex | In Progress |
+| 3 | — | Testing | T3-27 | Acceptance tests en Gherkin | Escribir los escenarios `.feature` de las historias del Sprint y su matriz de trazabilidad | 6 | Briceño Llanos, Ayrton Omar | In Progress |
+| 3 | — | Validación | T3-28 | Sesiones de validación | Ejecutar las entrevistas de validación con el flujo de demostración y registrar sus resultados | 6 | Briceño Llanos, Ayrton Omar / Conde Huashuayo, Sebasthian Alex | In Progress |
+| 3 | — | Comunicación | T3-29 | Landing Page con videos | Incrustar los videos About-the-Product y About-the-Team en el Landing Page | 4 | Avila Palacios, Aaron Alexander | In Progress |
+| 3 | — | Comunicación | T3-30 | Videos y presentación | Producir los videos About-the-Product y About-the-Team y la presentación final | 8 | Conde Huashuayo, Sebasthian Alex / Briceño Llanos, Ayrton Omar | In Progress |
+
 #### 4.2.3.4. Development Evidence for Sprint Review
 
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
+
+En el Sprint 3 la suite del RESTful API se amplió con las pruebas de los nuevos bounded contexts y recursos, y se incorporaron los **acceptance tests en Gherkin**, ejecutados con Cucumber como parte de la misma tarea de pruebas. Las pruebas unitarias ejercitan los command handlers, servicios y agregados con dobles de prueba en memoria; las de integración levantan el contexto de Spring Boot con H2 y recorren los endpoints con MockMvc y el token JWT; y los archivos `.feature` expresan en español los criterios Dado/Cuando/Entonces de las historias, con Step Definitions en Kotlin que usan las mismas reglas de dominio que el API.
+
+Repositorio de pruebas del API: https://github.com/1ACC0238-2620-13984-Aplicaciones-Mov/qlic-backend-api/tree/develop/src/test
+
+*Tabla 4.16. Pruebas unitarias del RESTful API en el Sprint 3.*
+
+| Bounded Context | Clase de prueba | Clase probada | Comportamiento verificado | User Story |
+|---|---|---|---|---|
+| Device Monitoring | `WaterPointCommandHandlerTest` | `WaterPointCommandHandler`, `LocationCommandHandler` | Un Water Point se registra en un local de la cuenta; el plan limita su número; no se elimina un local con Water Points ni un Water Point con dispositivos | US13 |
+| Device Monitoring | `MonitoringDashboardQueryHandlerTest` | `MonitoringDashboardQueryHandler` | El panel consolida el consumo del día y del mes, la telemetría y el estado de los dispositivos, también filtrado por local | US12, US13 |
+| Device Monitoring | `DeviceCommandHandlerTest` | `DeviceCommandHandler` | Un dispositivo se renombra, se reasigna o se desasigna; uno de otra cuenta o un nombre de más de 60 caracteres se rechaza | TS02, US13 |
+| Device Monitoring | `WaterTankCommandHandlerTest` | `WaterTankCommandHandler`, `ReplenishmentPredictionService` | El nivel se conserva con los litros disponibles; cruzar el nivel crítico publica `TankLevelLowEvent` una sola vez; se predice el reabastecimiento con historial suficiente | US28, US29, US30 |
+| Device Monitoring | `DeviceConnectivityMonitorTest` | `DeviceConnectivityMonitor` | Un dispositivo sin lecturas por más de 60 minutos pasa a `OFFLINE` y se notifica una sola vez; uno reciente no cambia; una nueva lectura lo vuelve a `ONLINE` | US12, TS06 |
+| Device Monitoring | `ConsumptionReadingFlowTest` | `ConsumptionReading`, `MeterSimulator` | El caudal por hora usa el caudal reportado o el volumen desde la lectura anterior; el escenario `NORMAL` queda bajo el umbral por defecto y `LEAK` sobre él a cualquier hora | US15 |
+| Consumption Analytics | `ReportServicesTest` | Servicios de reportes | El costo aplica la tarifa por metro cúbico; la variación se expresa en volumen y porcentaje; sin historial no hay comparación ni recomendación; la meta se cumple al cerrar el mes bajo el objetivo | US22, US23, US25, US27 |
+| Notifications | `PushNotificationServiceTest` | `PushNotificationService` | El proveedor acepta el mensaje y el envío se registra; un token rechazado deja de usarse; los destinatarios reciben la alerta sin duplicados | TS06, US19 |
+| Support | `IncidentStatusHistoryTest` | `Incident` | La incidencia inicia su historial en `PENDING`; la visita, el técnico y la resolución se registran en orden; una transición inválida se rechaza | US37 |
+| Subscriptions | `SubscriptionCommandHandlerTest` | `SubscriptionCommandHandler` | El periodo de prueba se otorga una sola vez y el segundo intento responde con el código `subscriptions.trial.already-used` | US32 |
+
+*Tabla 4.17. Pruebas de integración del RESTful API en el Sprint 3.*
+
+| Clase de prueba | Escenario de aceptación verificado contra los endpoints | User Story |
+|---|---|---|
+| `AccountIsolationIntegrationTest` | Otra cuenta no ve, asigna ni vuelve a registrar los dispositivos del titular, ni modifica sus destinatarios de alertas ni su suscripción | TS01 |
+| `WaterPointIntegrationTest` | Los dispositivos y lecturas de un local se devuelven por separado; un Water Point no puede ser leído ni asignado por otra cuenta | US13 |
+| `MonitoringDashboardIntegrationTest` | Una lectura con caudal, presión y batería se refleja en el panel y en el estado del dispositivo; con `If-None-Match` vigente el API responde 304 | US12, US14 |
+| `ConsumptionAnalyticsIntegrationTest` | El reporte del periodo, la comparación, el costo, las recomendaciones, el texto para compartir y la meta se calculan a partir de las lecturas | US21–US23, US25–US27 |
+| `WaterTankIntegrationTest` | Nivel del tanque, alerta única de nivel bajo y predicción de reabastecimiento; otra cuenta no puede leer el tanque | US28–US30 |
+| `NotificationIntegrationTest` | Un celular registrado recibe la notificación de prueba y la alerta de nivel bajo de un tanque | TS06, US29 |
+| `PlanIntegrationTest` | El catálogo de planes es público, se ordena por precio y se filtra por segmento; un plan inexistente responde 400 | TS07 |
+| `SupportIntegrationTest` | Se registra una incidencia, se solicita la visita, se asigna un técnico y se consulta su historial de estados | US35–US37 |
+| `LeakAutoDetectionIntegrationTest` | Un pico aislado se ignora y un caudal sostenido sobre el umbral genera una sola alerta crítica; un medidor en modo `LEAK` termina en una alerta; sin Water Point responde 409 | US15 |
+| `MemberSessionIntegrationTest` | El miembro invitado ve la cuenta en `sharedAccounts`, abre una sesión sobre ella con su permiso y no puede modificarla; una persona ajena recibe 403; sin token o con un token inválido el API responde 401 en Problem Details | US08, TS01 |
+| `OpenApiDocumentationIntegrationTest` | Todas las operaciones tienen resumen y descripción, las solicitudes y errores tienen ejemplos y las operaciones de creación documentan 201 | TS05 |
+
+**Acceptance tests en Gherkin**
+
+Los escenarios se encuentran en `src/test/resources/features` y sus Step Definitions en `src/test/kotlin/com/wasd/qlic/acceptance`. La clase `AcceptanceFeaturesTest` ejecuta Cucumber durante `gradlew test`, de modo que un escenario fallido detiene el build, y genera el reporte HTML `build/reports/cucumber/qlic-acceptance.html`.
+
+*Tabla 4.18. Acceptance tests en Gherkin del Sprint 3.*
+
+| User Story | Archivo | Escenario | Datos verificados |
+|---|---|---|---|
+| US15 | `deteccion_automatica_de_fugas.feature` | Un pico aislado no genera alerta | Sin lectura previa reciente, 360 L/h no generan alerta |
+| US15 | `deteccion_automatica_de_fugas.feature` | Un caudal sostenido dentro del umbral no genera alerta | Lectura anterior de 100 L/h y actual de 110 L/h con umbral de 125 L/h |
+| US15, US16 | `deteccion_automatica_de_fugas.feature` | Un caudal sostenido sobre el umbral genera una alerta según el exceso (esquema con 3 ejemplos) | 140 L/h → `INFORMATIONAL`, 170 L/h → `MODERATE`, 360 L/h → `CRITICAL` |
+| US12, TS06 | `medidor_desconectado.feature` | Un medidor sin reportar por más de 60 minutos se marca desconectado y se avisa una sola vez | Tras 90 minutos queda `OFFLINE` y una segunda revisión no repite el aviso |
+| US12 | `medidor_desconectado.feature` | Un medidor que reportó hace poco sigue conectado | Tras 10 minutos sigue `ONLINE` sin avisos |
+
+Ejemplo del archivo `deteccion_automatica_de_fugas.feature`:
+
+```gherkin
+# language: es
+Característica: Detección automática de fugas (US15)
+  Como titular de un hogar o de un negocio
+  Quiero que Qlic evalúe cada lectura que envía mi medidor
+  Para enterarme de una fuga sin tener que revisar la aplicación
+
+  Antecedentes:
+    Dado un punto de agua con un umbral de 125 litros por hora
+
+  Esquema del escenario: Un caudal sostenido sobre el umbral genera una alerta según el exceso
+    Dado que la lectura anterior reportó <caudal> litros por hora
+    Cuando el medidor reporta un caudal de <caudal> litros por hora
+    Entonces se genera una alerta con urgencia "<urgencia>"
+
+    Ejemplos:
+      | caudal | urgencia      |
+      | 140    | INFORMATIONAL |
+      | 170    | MODERATE      |
+      | 360    | CRITICAL      |
+```
+
+Al cierre del Sprint la suite del API se ejecutó con `gradlew clean test` sin fallos.
+
+![Ejecución de la suite de pruebas del Sprint 3](../images/sprint3/tests-backend.png)
+
+*Figura 4.23.* Resultado de la suite de pruebas del RESTful API al cierre del Sprint 3.
+
+![Reporte de Cucumber de los acceptance tests](../images/sprint3/cucumber-report.png)
+
+*Figura 4.24.* Reporte HTML de Cucumber con los escenarios en Gherkin aprobados.
+
+*Tabla 4.19. Commits relacionados con testing en el Sprint 3.*
+
+| Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
+|---|---|---|---|---|
+| qlic-backend-api | `feature/account-id-from-token` | `a9f520b` | fix(monitoring): take the account from the access token and verify device ownership (US10-US12) | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `d2b46d3` | fix(subscriptions): take the account from the access token and verify ownership (US31-US34) | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `05fc5b7` | test(security): verify account isolation and update integration tests to token-based accounts | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `515d4c0` | test(monitoring): cover Water Points, plan limit and readings by location (US13) | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `ef28f46` | test(monitoring): cover dashboard consolidation, telemetry validation and device status | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `37a24f6` | test(consumption): cover reports, comparison, recommendations, tariff and goals | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `64ee394` | test(monitoring): cover tank level, low level alert and replenishment prediction | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `5904da0` | test(notifications): cover delivery record, invalid token and push flow from domain events | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `968058c` | test(subscriptions): cover public plan catalog, filters and unknown plan | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `524f2a1` | test(monitoring): cover device rename, reassignment and unassignment | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `8dc5414` | test(support): cover incident status history in domain and REST | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `adc46a3` | test(monitoring): cover dashboard revalidation with If-None-Match | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | 2026-11-25 |
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
-En el Sprint 3 el RESTful API completó el alcance del Product Backlog. Se agregaron los recursos de locales, Water Points, panel de monitoreo, reportes de consumo, tanques, notificaciones push y catálogo de planes, y se ampliaron los de dispositivos, lecturas e incidencias. La especificación OpenAPI 3 se sigue generando desde el código fuente con springdoc-openapi y se publica en Swagger UI. La versión desplegada al cierre del Sprint es la **v1.4.0**, con **82 operaciones** organizadas en 21 grupos.
+En el Sprint 3 el RESTful API completó el alcance del Product Backlog. Se agregaron los recursos de locales, Water Points, panel de monitoreo, reportes de consumo, tanques, notificaciones push y catálogo de planes, y se ampliaron los de dispositivos, lecturas e incidencias. La especificación OpenAPI 3 se sigue generando desde el código fuente con springdoc-openapi y se publica en Swagger UI. La versión desplegada al cierre del Sprint es la **v1.5.0**, con **84 operaciones** organizadas en 21 grupos.
 
-En este Sprint se aplicaron además tres mejoras transversales a la documentación y a la seguridad:
+En este Sprint se aplicaron además cinco mejoras transversales a la documentación, a la seguridad y a la integración con las aplicaciones:
 
 1. **Cuenta tomada del token.** Ningún endpoint recibe el identificador de la cuenta en la solicitud: el API lo obtiene del token de acceso y responde 404 cuando un recurso pertenece a otra cuenta. Con ello se corrigió el riesgo de que un suscriptor consultara o modificara datos ajenos enviando otro `accountId`, presente en los endpoints de dispositivos, alertas y suscripciones de los Sprints anteriores.
-2. **Descripción y ejemplos en todas las operaciones.** Cada una de las 82 operaciones tiene un resumen y una descripción con sus reglas, y los campos de las solicitudes y respuestas tienen valores de ejemplo realistas. Las respuestas de error 400, 403, 404 y 409 incluyen un ejemplo en formato Problem Details (RFC 9457) con el código y el mensaje que devuelve el API. Una prueba automatizada verifica que ninguna operación quede sin descripción.
+2. **Descripción y ejemplos en todas las operaciones.** Cada una de las 84 operaciones tiene un resumen y una descripción con sus reglas, y los campos de las solicitudes y respuestas tienen valores de ejemplo realistas. Las respuestas de error 400, 403, 404 y 409 incluyen un ejemplo en formato Problem Details (RFC 9457) con el código y el mensaje que devuelve el API. Una prueba automatizada verifica que ninguna operación quede sin descripción.
 3. **Catálogo público.** Los endpoints de planes, términos y autenticación no requieren token; el resto exige `Authorization: Bearer <token>`, y las operaciones de escritura se rechazan con 403 para los usuarios invitados con permiso `VIEWER`.
+4. **Errores uniformes.** Todas las respuestas de error, incluidas las de 401 por token ausente o vencido (`iam.token.required` e `iam.token.invalid`), usan Problem Details con un campo `code` estable, que las aplicaciones usan para decidir la navegación, y un `detail` ya traducido según `Accept-Language`. Las operaciones de creación documentan su respuesta 201.
+5. **Guía de integración móvil.** El repositorio incluye `docs/frontend-integration.md`, que explica a los equipos de Kotlin y Flutter los flujos de sesión del titular y del miembro, los permisos de cada tipo de usuario, los códigos de error, el contenido de las notificaciones push, el panel sin conexión y el modo demostración.
+
+**Comportamiento automático incorporado en la v1.5.0**
+
+- **Detección automática de fugas (US15).** Cada lectura registrada en `POST /api/v1/consumption-readings` publica `ConsumptionReadingRegisteredEvent`, y Alerting la evalúa contra el umbral del Water Point sin que la aplicación tenga que llamar a `POST /api/v1/alerts/evaluations`. Dos lecturas consecutivas sobre el umbral en 30 minutos generan o escalan la alerta y envían la notificación push.
+- **Modo demostración.** `PUT /api/v1/devices/{id}/simulation` hace que el API registre lecturas simuladas del dispositivo cada dos minutos, por el mismo flujo de un medidor real. Con el escenario `LEAK`, la alerta crítica y la notificación llegan en unos cuatro minutos; así se valida la solución con usuarios sin hardware.
+- **Aviso de medidor desconectado.** Cada cinco minutos el API marca `OFFLINE` los dispositivos que llevan 60 minutos sin reportar y envía una notificación por cada desconexión.
+- **Sesión del miembro (US08).** El inicio de sesión devuelve las cuentas compartidas con el usuario en `sharedAccounts`, y `POST /api/v1/accounts/{accountId}/sessions` emite un token sobre una de ellas sin volver a pedir la contraseña.
 
 **Acceso a la documentación**
 
@@ -1649,8 +1802,9 @@ En este Sprint se aplicaron además tres mejoras transversales a la documentaci�
 | Devices | Listar los dispositivos, opcionalmente de un local | GET | `/api/v1/devices` | Query: `locationId` (opcional) | `200` dispositivos con su estado efectivo (`OFFLINE` tras 60 minutos sin reportar) | US12, US13 |
 | Devices | Consultar un dispositivo | GET | `/api/v1/devices/{id}` | Path: `id` | `200` · `404` dispositivo de otra cuenta | US12 |
 | Devices | Cambiar el nombre y el Water Point de un dispositivo | PUT | `/api/v1/devices/{id}` | Path: `id` · Body: `name` (hasta 60 caracteres), `waterPointId` (`null` lo desasigna) | `200` actualizado · `400` nombre demasiado largo · `404` | TS02 |
+| Devices | Activar o desactivar el modo demostración de un dispositivo | PUT | `/api/v1/devices/{id}/simulation` | Path: `id` · Body: `enabled`, `scenario` (`NORMAL` o `LEAK`) | `200` dispositivo con `simulationScenario` · `404` · `409` el dispositivo no tiene Water Point | US15, TS06 |
 | Devices | Desvincular un dispositivo de la cuenta | DELETE | `/api/v1/devices/{id}` | Path: `id` | `204` desvinculado; sus lecturas se conservan · `404` | TS02 |
-| Consumption Readings | Registrar una lectura con caudal, presión y batería | POST | `/api/v1/consumption-readings` | Body: `deviceId`, `volumeLiters`, `flowRateLitersPerMinute`, `pressureBar`, `batteryPercentage` (0–100) (opcionales los tres últimos) | `201` lectura registrada · `400` valores fuera de rango | TS03, US12 |
+| Consumption Readings | Registrar una lectura con caudal, presión y batería | POST | `/api/v1/consumption-readings` | Body: `deviceId`, `volumeLiters`, `flowRateLitersPerMinute`, `pressureBar`, `batteryPercentage` (0–100) (opcionales los tres últimos) | `201` lectura registrada; la lectura se evalúa automáticamente y puede generar una alerta de fuga · `400` valores fuera de rango | TS03, US12, US15 |
 | Consumption Readings | Consultar el historial de lecturas de un periodo | GET | `/api/v1/consumption-readings` | Query: `from`, `to` (hasta 92 días), `locationId`, `waterPointId` (opcionales) | `200` lecturas del periodo · `400` periodo inválido | US13 |
 | Monitoring Dashboard | Consultar el panel de monitoreo | GET | `/api/v1/monitoring/dashboard` | Query: `locationId` (opcional) · Header: `If-None-Match` (opcional) | `200` consumo de hoy y del mes, caudal, presión, estado de los dispositivos y telemetría por Water Point, con `ETag` y `Last-Modified` · `304` la copia guardada por la aplicación sigue vigente | US12, US13, US14 |
 | Consumption Analytics | Reporte de consumo de un periodo | GET | `/api/v1/consumption/reports/period` | Query: `from`, `to` | `200` total, consumo por Water Point, costo estimado, recomendaciones de ahorro y avance de la meta del mes | US21, US23, US25, US27 |
@@ -1672,6 +1826,8 @@ En este Sprint se aplicaron además tres mejoras transversales a la documentaci�
 | Push Notifications | Dar de baja un celular (cierre de sesión) | DELETE | `/api/v1/notifications/device-tokens` | Query: `token` | `204` dado de baja · `404` token de otra cuenta | TS06 |
 | Push Notifications | Enviar una notificación de prueba | POST | `/api/v1/notifications/test` | — | `200` resultado de cada envío | TS06 |
 | Push Notifications | Consultar los últimos intentos de envío | GET | `/api/v1/notifications/deliveries` | — | `200` envíos con su resultado (`SENT`, `INVALID_TOKEN`, `FAILED` o `DISABLED`) | TS06 |
+| Authentication | Iniciar sesión e informar las cuentas compartidas | POST | `/api/v1/authentication/sign-in` | Body: `email`, `password`, `accountId` (opcional) | `200` token, permiso y `sharedAccounts` · `401` credenciales inválidas | US06, US08 |
+| Accounts | Abrir una sesión sobre una cuenta propia o compartida | POST | `/api/v1/accounts/{accountId}/sessions` | Path: `accountId` | `200` token con el permiso del usuario en esa cuenta · `403` la cuenta no está compartida con el usuario | US08 |
 | Plans | Listar el catálogo de planes (público) | GET | `/api/v1/plans` | Query: `segment` (`HOME` o `BUSINESS`), `includeTrial` (opcionales) | `200` planes ordenados por precio con sus límites | TS07, US31 |
 | Plans | Consultar un plan (público) | GET | `/api/v1/plans/{plan}` | Path: `plan` | `200` plan · `400` código de plan inexistente | TS07 |
 | Incidents | Consultar el historial de estados de una incidencia | GET | `/api/v1/incidents/{incidentId}/history` | Path: `incidentId` | `200` cambios de estado con su fecha y detalle · `404` | US37 |
@@ -1680,25 +1836,41 @@ En este Sprint se aplicaron además tres mejoras transversales a la documentaci�
 
 Las siguientes capturas muestran la documentación publicada y la ejecución de los endpoints principales del Sprint con una cuenta de prueba.
 
-![Swagger UI de la versión v1.4.0](../images/sprint3/swagger-overview.png)
+![Swagger UI de la versión v1.5.0](../images/sprint3/swagger-overview.png)
 
-*Figura 4.22.* Swagger UI del RESTful API en la versión v1.4.0, con los grupos de endpoints del Sprint 3.
+*Figura 4.25.* Swagger UI del RESTful API en la versión v1.5.0, con los grupos de endpoints del Sprint 3.
 
 ![Ejecución del panel de monitoreo en Swagger UI](../images/sprint3/swagger-dashboard.png)
 
-*Figura 4.23.* Respuesta de `GET /api/v1/monitoring/dashboard` con el consumo, el caudal, la presión y el estado de los dispositivos.
+*Figura 4.26.* Respuesta de `GET /api/v1/monitoring/dashboard` con el consumo, el caudal, la presión y el estado de los dispositivos.
 
 ![Ejecución del reporte del periodo en Swagger UI](../images/sprint3/swagger-report.png)
 
-*Figura 4.24.* Respuesta de `GET /api/v1/consumption/reports/period` con el consumo por Water Point, el costo estimado y las recomendaciones de ahorro.
+*Figura 4.27.* Respuesta de `GET /api/v1/consumption/reports/period` con el consumo por Water Point, el costo estimado y las recomendaciones de ahorro.
 
 ![Ejecución del detalle de un tanque en Swagger UI](../images/sprint3/swagger-tank.png)
 
-*Figura 4.25.* Respuesta de `GET /api/v1/tanks/{tankId}` con el nivel actual y la predicción de reabastecimiento.
+*Figura 4.28.* Respuesta de `GET /api/v1/tanks/{tankId}` con el nivel actual y la predicción de reabastecimiento.
+
+![Historial de lecturas en Swagger UI](../images/sprint3/swagger-readings.png)
+
+*Figura 4.29.* Respuesta de `GET /api/v1/consumption-readings` con las lecturas del periodo, su caudal y su presión.
+
+![Registro de una lectura en Swagger UI](../images/sprint3/swagger-reading-post.png)
+
+*Figura 4.30.* Registro de una lectura con `POST /api/v1/consumption-readings` y su respuesta 201.
+
+![Activación del modo demostración en Swagger UI](../images/sprint3/swagger-simulation.png)
+
+*Figura 4.31.* Respuesta de `PUT /api/v1/devices/{id}/simulation` con el escenario `LEAK` activado.
+
+![Sesión del miembro sobre la cuenta compartida en Swagger UI](../images/sprint3/swagger-session.png)
+
+*Figura 4.32.* Respuesta de `POST /api/v1/accounts/{accountId}/sessions` con el token y el permiso del miembro.
 
 ![Ejemplo de error documentado en Swagger UI](../images/sprint3/swagger-error-example.png)
 
-*Figura 4.26.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
+*Figura 4.33.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
 
 **Commits relacionados con la documentación de servicios**
 
@@ -1731,6 +1903,7 @@ En el Sprint 3 el RESTful API se publicó mediante releases de GitFlow. Cada rel
 | v1.3.0 | 2026-11-25 | Release | Locales y Water Points, panel de monitoreo con caudal y presión, reportes de consumo, tanques y notificaciones push. |
 | v1.3.1 | 2026-11-25 | Hotfix | Versión actualizada y limpieza del repositorio. |
 | v1.4.0 | 2026-11-25 | Release | Catálogo público de planes, actualización de dispositivos, historial de incidencias, panel sin conexión con `ETag` y documentación completa de las 82 operaciones. |
+| v1.5.0 | 2026-11-26 | Release | Detección automática de fugas en cada lectura, modo demostración de los medidores, aviso de medidor desconectado, sesión del miembro sobre la cuenta compartida, errores 401 en Problem Details, zona horaria de Lima, acceptance tests con Cucumber y guía de integración móvil. |
 
 Los pasos de cada release fueron los siguientes:
 
@@ -1743,17 +1916,30 @@ Los pasos de cada release fueron los siguientes:
 
 Para las notificaciones push, el servicio lee la clave de la cuenta de servicio de Firebase desde la variable de entorno `FIREBASE_CREDENTIALS_BASE64` (codificada en base64), definida en Render y nunca guardada en el repositorio. Si la variable no está configurada, el API continúa funcionando y registra los envíos con el estado `DISABLED`.
 
+La v1.5.0 incorporó tareas programadas y una zona horaria explícita. Sus valores por defecto ya son los adecuados para producción, por lo que no fue necesario definirlas en Render; se documentan porque permiten ajustar el comportamiento sin cambiar el código.
+
+*Tabla 4.20. Variables de entorno incorporadas en la v1.5.0.*
+
+| Variable | Valor por defecto | Efecto |
+|---|---|---|
+| `QLIC_TIMEZONE` | `America/Lima` | Zona horaria de las fechas sin desfase y del "hoy" del panel y de los reportes. |
+| `QLIC_SCHEDULING_ENABLED` | `true` | Activa el simulador de medidores y la revisión de conexión de los dispositivos. |
+| `QLIC_SIMULATOR_INTERVAL_MS` | `120000` | Intervalo entre lecturas simuladas (2 minutos). |
+| `QLIC_CONNECTIVITY_CHECK_INTERVAL_MS` | `300000` | Intervalo de la revisión de dispositivos desconectados (5 minutos). |
+
+Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había creado en PostgreSQL para la categoría de las notificaciones, porque `ddl-auto=update` no actualiza esas restricciones y rechazaría la nueva categoría `DEVICE_OFFLINE`.
+
 ![Releases y tags del RESTful API en GitHub](../images/sprint3/github-tags.png)
 
-*Figura 4.27.* Tags de versión del repositorio `qlic-backend-api`.
+*Figura 4.34.* Tags de versión del repositorio `qlic-backend-api`.
 
 ![Último despliegue en Render](../images/sprint3/render-deploys.png)
 
-*Figura 4.28.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.4.0.
+*Figura 4.35.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
 
 ![Versión publicada en Swagger UI](../images/sprint3/swagger-version.png)
 
-*Figura 4.29.* Swagger UI mostrando la versión v1.4.0 del RESTful API.
+*Figura 4.36.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
