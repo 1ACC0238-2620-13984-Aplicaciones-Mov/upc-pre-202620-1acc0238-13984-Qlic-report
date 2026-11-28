@@ -1653,13 +1653,79 @@ Tablero de Trello del Sprint 3: https://trello.com/b/wttqMjUJ/grupo-03-dipos-mov
 
 #### 4.2.3.4. Development Evidence for Sprint Review
 
+En el Sprint 3 se trabajó sobre cuatro repositorios de producto. En el **RESTful API** (`qlic-backend-api`) se completó el alcance del Product Backlog: la cuenta pasó a tomarse del token en todos los endpoints (TS01), se incorporaron los locales y Water Points (US13), el panel de monitoreo con caudal, presión y modo sin conexión (US12, US14), los reportes de consumo con comparación, costo, recomendaciones y metas (US21–US23, US25–US27), los tanques con alerta de nivel bajo y predicción de reabastecimiento (US28–US30), las notificaciones push con Firebase Cloud Messaging (TS06), el catálogo público de planes (TS07) y el historial de incidencias (US37). La release v1.5.0 añadió la detección automática de fugas en cada lectura, el modo demostración de los medidores, el aviso de medidor desconectado y la sesión del miembro sobre la cuenta compartida. En la **aplicación Android** (`qlic-fronted-kotlin`) se integraron los endpoints del Sprint 3, los flujos de la cuenta y el acceso compartido, los reportes de consumo y el inventario de tanques, con la identidad visual de Qlic. En la **aplicación Flutter** (`qlic-fronted-flutter`) se construyeron la navegación inferior, el inicio, el perfil y las pantallas de alertas y dispositivos conectadas al API. En el **Landing Page** (`qlic-landing-page`) se conectó el formulario de contacto a Formspree, se mostraron los planes del API y las fotos del equipo, y se mejoraron la navegación móvil y la accesibilidad por teclado.
+
+*Tabla 4.16. Commits de implementación del Sprint 3.*
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| qlic-backend-api | `feature/account-id-from-token` | `657c749` | feat(shared): add i18n messages for resources not found in the account of the session | — | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `a9f520b` | fix(monitoring): take the account from the access token and verify device ownership (US10-US12) | — | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `054af3a` | fix(alerting): take the account from the access token in every alert endpoint (US15-US20) | — | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `d2b46d3` | fix(subscriptions): take the account from the access token and verify ownership (US31-US34) | — | 2026-11-24 |
+| qlic-backend-api | `feature/account-id-from-token` | `05fc5b7` | test(security): verify account isolation and update integration tests to token-based accounts | — | 2026-11-24 |
+| qlic-backend-api | `hotfix/v1.2.1` | `7a61041` | chore(release): bump API version to v1.2.1 | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `8db62c0` | feat(monitoring): add locations and Water Points catalog with plan limit (US13) | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `515d4c0` | test(monitoring): cover Water Points, plan limit and readings by location (US13) | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `4a6e8e9` | feat(monitoring): add monitoring dashboard with flow, pressure and device status | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `ef28f46` | test(monitoring): cover dashboard consolidation, telemetry validation and device status | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `3f721f4` | feat(consumption): add period report, comparison, cost, recommendations, sharing and goals (US21-US23, US25-US27) | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `37a24f6` | test(consumption): cover reports, comparison, recommendations, tariff and goals | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `43916cf` | feat(monitoring): add water tanks with level, low level alert and replenishment prediction (US28-US30) | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `64ee394` | test(monitoring): cover tank level, low level alert and replenishment prediction | — | 2026-11-24 |
+| qlic-backend-api | `feature/water-points` | `ee5381d` | feat(notifications): send push notifications with Firebase Cloud Messaging (TS06) | — | 2026-11-25 |
+| qlic-backend-api | `feature/water-points` | `5904da0` | test(notifications): cover delivery record, invalid token and push flow from domain events | — | 2026-11-25 |
+| qlic-backend-api | `release/v1.3.0` | `b893990` | chore(release): bump version to v1.3.0 | — | 2026-11-25 |
+| qlic-backend-api | `hotfix/v1.3.1` | `93e254a` | chore(release): bump version to v1.3.1 and stop tracking patch files | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `66cce63` | feat(subscriptions): add public plan catalog with prices and limits (TS07) | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `968058c` | test(subscriptions): cover public plan catalog, filters and unknown plan | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `caa8f63` | feat(monitoring): update device name and Water Point with PUT /devices/{id} (TS02) | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `524f2a1` | test(monitoring): cover device rename, reassignment and unassignment | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `372b63d` | feat(support): record and expose the status history of incidents (US37) | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `8dc5414` | test(support): cover incident status history in domain and REST | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `3df534e` | feat(monitoring): support offline dashboard copy with ETag and Last-Modified (US14) | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `adc46a3` | test(monitoring): cover dashboard revalidation with If-None-Match | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `44154d1` | docs(api): add field examples and Problem Details error responses to the OpenAPI document | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `75f17d3` | docs(api): describe every operation with its rules, parameters and responses | — | 2026-11-25 |
+| qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | — | 2026-11-25 |
+| qlic-backend-api | `release/v1.4.0` | `4bf2c1e` | chore(release): bump version to v1.4.0 | — | 2026-11-25 |
+| qlic-backend-api | `feature/sprint3-experience` | `60b1b87` | feat(alerting): evaluate every registered reading for leaks automatically | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `17c9c48` | feat(monitoring): add meter simulator and push when a device goes offline | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ebee47d` | feat(iam): open sessions over shared accounts for the member app | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ec97b35` | docs(api): document the 201 responses of the creation endpoints | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `3260f3f` | test(acceptance): run Gherkin features with Cucumber in the test task | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `c21b02f` | fix(api): answer 401 and the repeated trial in Problem Details format | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `5d95264` | chore(deploy): run the API in the Lima time zone | — | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ddbba99` | docs: add the integration guide for the mobile applications | — | 2026-11-26 |
+| qlic-backend-api | `release/v1.5.0` | `b072154` | chore(release): bump version to v1.5.0 | — | 2026-11-26 |
+| qlic-fronted-kotlin | `develop` | `31efddb` | feat(ui): add Qlic branding and native welcome screen | — | 2026-11-25 |
+| qlic-fronted-kotlin | `develop` | `c4a36f1` | feat(monitoring): add consumption reports and tank inventory | — | 2026-11-25 |
+| qlic-fronted-kotlin | `develop` | `8057653` | feat(app): integrate Sprint 3 backend and account workflows | — | 2026-11-25 |
+| qlic-fronted-kotlin | `develop` | `182f3c1` | test(app): cover live account and shared access flows | — | 2026-11-25 |
+| qlic-fronted-kotlin | `develop` | `79d8283` | docs(android): document API integration and local verification | — | 2026-11-25 |
+| qlic-fronted-flutter | `develop` | `05b2a90` | feat(l10n): añade textos de navegación, alertas y dispositivos | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `103b635` | feat(alerting): añade modelo y API de alertas | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `39cd86d` | feat(alerting): añade controlador y pantalla de alertas | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `3db3cd6` | feat(monitoring): añade modelo y API de dispositivos | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `2b76f4e` | feat(monitoring): añade controlador y pantalla de dispositivos | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `90ea1b8` | feat(home): añade pantalla de inicio, perfil y navegación inferior | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `8ec8bc7` | feat(app): conecta sesión, alertas y dispositivos con la navegación | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `23dce7b` | test: ajusta el test de ejemplo | — | 2026-11-17 |
+| qlic-fronted-flutter | `develop` | `70508cf` | chore: actualiza archivos generados de plugins | — | 2026-11-17 |
+| qlic-landing-page | `main` | `4abf0c5` | feat(landing): connect contact form to Formspree | — | 2026-11-26 |
+| qlic-landing-page | `main` | `74e6591` | feat(landing): improve hero and mobile navigation | — | 2026-11-26 |
+| qlic-landing-page | `main` | `5aef6c1` | fix(pages): include LFS images in the deployment | — | 2026-11-26 |
+| qlic-landing-page | `main` | `d737116` | feat(landing): show API plans and include selection in contact | — | 2026-11-26 |
+| qlic-landing-page | `main` | `a728071` | feat(landing): improve keyboard access and social previews | — | 2026-11-26 |
+| qlic-landing-page | `main` | `0d8da49` | feat(landing): display Qlic team portraits | — | 2026-11-26 |
+
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
 En el Sprint 3 la suite del RESTful API se amplió con las pruebas de los nuevos bounded contexts y recursos, y se incorporaron los **acceptance tests en Gherkin**, ejecutados con Cucumber como parte de la misma tarea de pruebas. Las pruebas unitarias ejercitan los command handlers, servicios y agregados con dobles de prueba en memoria; las de integración levantan el contexto de Spring Boot con H2 y recorren los endpoints con MockMvc y el token JWT; y los archivos `.feature` expresan en español los criterios Dado/Cuando/Entonces de las historias, con Step Definitions en Kotlin que usan las mismas reglas de dominio que el API.
 
 Repositorio de pruebas del API: https://github.com/1ACC0238-2620-13984-Aplicaciones-Mov/qlic-backend-api/tree/develop/src/test
 
-*Tabla 4.16. Pruebas unitarias del RESTful API en el Sprint 3.*
+*Tabla 4.17. Pruebas unitarias del RESTful API en el Sprint 3.*
 
 | Bounded Context | Clase de prueba | Clase probada | Comportamiento verificado | User Story |
 |---|---|---|---|---|
@@ -1674,7 +1740,7 @@ Repositorio de pruebas del API: https://github.com/1ACC0238-2620-13984-Aplicacio
 | Support | `IncidentStatusHistoryTest` | `Incident` | La incidencia inicia su historial en `PENDING`; la visita, el técnico y la resolución se registran en orden; una transición inválida se rechaza | US37 |
 | Subscriptions | `SubscriptionCommandHandlerTest` | `SubscriptionCommandHandler` | El periodo de prueba se otorga una sola vez y el segundo intento responde con el código `subscriptions.trial.already-used` | US32 |
 
-*Tabla 4.17. Pruebas de integración del RESTful API en el Sprint 3.*
+*Tabla 4.18. Pruebas de integración del RESTful API en el Sprint 3.*
 
 | Clase de prueba | Escenario de aceptación verificado contra los endpoints | User Story |
 |---|---|---|
@@ -1694,7 +1760,7 @@ Repositorio de pruebas del API: https://github.com/1ACC0238-2620-13984-Aplicacio
 
 Los escenarios se encuentran en `src/test/resources/features` y sus Step Definitions en `src/test/kotlin/com/wasd/qlic/acceptance`. La clase `AcceptanceFeaturesTest` ejecuta Cucumber durante `gradlew test`, de modo que un escenario fallido detiene el build, y genera el reporte HTML `build/reports/cucumber/qlic-acceptance.html`.
 
-*Tabla 4.18. Acceptance tests en Gherkin del Sprint 3.*
+*Tabla 4.19. Acceptance tests en Gherkin del Sprint 3.*
 
 | User Story | Archivo | Escenario | Datos verificados |
 |---|---|---|---|
@@ -1738,7 +1804,7 @@ Al cierre del Sprint la suite del API se ejecutó con `gradlew clean test` sin f
 
 *Figura 4.24.* Reporte HTML de Cucumber con los escenarios en Gherkin aprobados.
 
-*Tabla 4.19. Commits relacionados con testing en el Sprint 3.*
+*Tabla 4.20. Commits relacionados con testing en el Sprint 3.*
 
 | Repository | Branch | Commit Id | Commit Message | Committed on (Date) |
 |---|---|---|---|---|
@@ -1755,6 +1821,9 @@ Al cierre del Sprint la suite del API se ejecutó con `gradlew clean test` sin f
 | qlic-backend-api | `feature/api-completion` | `8dc5414` | test(support): cover incident status history in domain and REST | 2026-11-25 |
 | qlic-backend-api | `feature/api-completion` | `adc46a3` | test(monitoring): cover dashboard revalidation with If-None-Match | 2026-11-25 |
 | qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | 2026-11-25 |
+| qlic-backend-api | `feature/sprint3-experience` | `3260f3f` | test(acceptance): run Gherkin features with Cucumber in the test task | 2026-11-26 |
+| qlic-fronted-kotlin | `develop` | `182f3c1` | test(app): cover live account and shared access flows | 2026-11-25 |
+| qlic-fronted-flutter | `develop` | `23dce7b` | test: ajusta el test de ejemplo | 2026-11-17 |
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
@@ -1888,6 +1957,12 @@ Las siguientes capturas muestran la documentación publicada y la ejecución de 
 | qlic-backend-api | `feature/api-completion` | `44154d1` | docs(api): add field examples and Problem Details error responses to the OpenAPI document | 2026-11-25 |
 | qlic-backend-api | `feature/api-completion` | `75f17d3` | docs(api): describe every operation with its rules, parameters and responses | 2026-11-25 |
 | qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | 2026-11-25 |
+| qlic-backend-api | `feature/sprint3-experience` | `60b1b87` | feat(alerting): evaluate every registered reading for leaks automatically | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `17c9c48` | feat(monitoring): add meter simulator and push when a device goes offline | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ebee47d` | feat(iam): open sessions over shared accounts for the member app | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ec97b35` | docs(api): document the 201 responses of the creation endpoints | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `c21b02f` | fix(api): answer 401 and the repeated trial in Problem Details format | 2026-11-26 |
+| qlic-backend-api | `feature/sprint3-experience` | `ddbba99` | docs: add the integration guide for the mobile applications | 2026-11-26 |
 
 #### 4.2.3.8. Software Deployment Evidence for Sprint Review
 
@@ -1903,7 +1978,7 @@ En el Sprint 3 el RESTful API se publicó mediante releases de GitFlow. Cada rel
 | v1.3.0 | 2026-11-25 | Release | Locales y Water Points, panel de monitoreo con caudal y presión, reportes de consumo, tanques y notificaciones push. |
 | v1.3.1 | 2026-11-25 | Hotfix | Versión actualizada y limpieza del repositorio. |
 | v1.4.0 | 2026-11-25 | Release | Catálogo público de planes, actualización de dispositivos, historial de incidencias, panel sin conexión con `ETag` y documentación completa de las 82 operaciones. |
-| v1.5.0 | 2026-11-26 | Release | Detección automática de fugas en cada lectura, modo demostración de los medidores, aviso de medidor desconectado, sesión del miembro sobre la cuenta compartida, errores 401 en Problem Details, zona horaria de Lima, acceptance tests con Cucumber y guía de integración móvil. |
+| v1.5.0 | 2026-11-27 | Release | Detección automática de fugas en cada lectura, modo demostración de los medidores, aviso de medidor desconectado, sesión del miembro sobre la cuenta compartida, errores 401 en Problem Details, zona horaria de Lima, acceptance tests con Cucumber y guía de integración móvil. |
 
 Los pasos de cada release fueron los siguientes:
 
@@ -1918,7 +1993,7 @@ Para las notificaciones push, el servicio lee la clave de la cuenta de servicio 
 
 La v1.5.0 incorporó tareas programadas y una zona horaria explícita. Sus valores por defecto ya son los adecuados para producción, por lo que no fue necesario definirlas en Render; se documentan porque permiten ajustar el comportamiento sin cambiar el código.
 
-*Tabla 4.20. Variables de entorno incorporadas en la v1.5.0.*
+*Tabla 4.21. Variables de entorno incorporadas en la v1.5.0.*
 
 | Variable | Valor por defecto | Efecto |
 |---|---|---|
@@ -1943,6 +2018,39 @@ Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había cread
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
+Durante el Sprint 3 el equipo trabajó en paralelo sobre cinco repositorios, coordinado mediante Trello y WhatsApp. A diferencia del Sprint 2, las aplicaciones Android y Flutter integraron su trabajo en la rama `develop`, y el RESTful API publicó cada incremento como release o hotfix siguiendo GitFlow (v1.1.0 a v1.5.0), lo que permitió que las aplicaciones consumieran siempre una versión estable desplegada en Render.
+
+*Tabla 4.22. Commits por integrante y repositorio en el Sprint 3 (2026-11-13 a 2026-11-27, sin commits de merge).*
+
+| Integrante | qlic-backend-api | qlic-fronted-kotlin | qlic-fronted-flutter | qlic-landing-page | Informe | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| Avila Palacios, Aaron Alexander | 0 | 5 | 0 | 6 | 0 | 11 |
+| Briceño Llanos, Ayrton Omar | 0 | 0 | 0 | 0 | 1 | 1 |
+| Conde Huashuayo, Sebasthian Alex | 0 | 0 | 9 | 0 | 0 | 9 |
+| Condori Lozano, Alessandro Ramiro | 39 | 0 | 0 | 0 | 17 | 56 |
+| **Total** | **39** | **5** | **9** | **6** | **18** | **77** |
+
+![GitHub Insights del RESTful API en el Sprint 3](../images/sprint3/insights-backend.png)
+
+*Figura 4.37.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
+
+![GitHub Insights de la aplicación Android en el Sprint 3](../images/sprint3/insights-kotlin.png)
+
+*Figura 4.38.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
+
+![GitHub Insights de la aplicación Flutter en el Sprint 3](../images/sprint3/insights-flutter.png)
+
+*Figura 4.39.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
+
+![GitHub Insights del Landing Page en el Sprint 3](../images/sprint3/insights-landing.png)
+
+*Figura 4.40.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
+
+![GitHub Insights del informe en el Sprint 3](../images/sprint3/insights-report.png)
+
+*Figura 4.41.* Contribuciones al repositorio del informe durante el Sprint 3.
+
+**Interpretación.** Cada producto mantuvo un responsable principal. Alessandro completó los bounded contexts restantes del RESTful API, sus releases y la mayor parte de la documentación del informe. Aaron integró el API del Sprint 3 en la aplicación Android y renovó el Landing Page. Sebasthian construyó la navegación y las pantallas de alertas y dispositivos de la aplicación Flutter, y Ayrton documentó la validación con el segmento de hogares. El número de commits del API es mayor porque cada funcionalidad se registró en un commit de implementación y otro de pruebas, y cada versión en un commit de release. Como en el Sprint 2, la actividad se concentró en los últimos días del periodo, del 24 al 27 de noviembre. Como oportunidad de mejora, la aplicación Flutter no registró cambios después del 17 de noviembre. Por eso, la integración de las funcionalidades de la v1.5.0 (sesión del miembro, notificaciones push y panel sin conexión) en las dos aplicaciones queda como prioridad para el cierre del Sprint.
 
 ### 4.3. Validation Interviews
 
