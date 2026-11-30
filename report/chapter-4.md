@@ -1657,67 +1657,67 @@ En el Sprint 3 se trabajó sobre cuatro repositorios de producto. En el **RESTfu
 
 *Tabla 4.16. Commits de implementación del Sprint 3.*
 
-| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
-|---|---|---|---|---|---|
-| qlic-backend-api | `feature/account-id-from-token` | `657c749` | feat(shared): add i18n messages for resources not found in the account of the session | — | 2026-11-24 |
-| qlic-backend-api | `feature/account-id-from-token` | `a9f520b` | fix(monitoring): take the account from the access token and verify device ownership (US10-US12) | — | 2026-11-24 |
-| qlic-backend-api | `feature/account-id-from-token` | `054af3a` | fix(alerting): take the account from the access token in every alert endpoint (US15-US20) | — | 2026-11-24 |
-| qlic-backend-api | `feature/account-id-from-token` | `d2b46d3` | fix(subscriptions): take the account from the access token and verify ownership (US31-US34) | — | 2026-11-24 |
-| qlic-backend-api | `feature/account-id-from-token` | `05fc5b7` | test(security): verify account isolation and update integration tests to token-based accounts | — | 2026-11-24 |
-| qlic-backend-api | `hotfix/v1.2.1` | `7a61041` | chore(release): bump API version to v1.2.1 | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `8db62c0` | feat(monitoring): add locations and Water Points catalog with plan limit (US13) | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `515d4c0` | test(monitoring): cover Water Points, plan limit and readings by location (US13) | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `4a6e8e9` | feat(monitoring): add monitoring dashboard with flow, pressure and device status | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `ef28f46` | test(monitoring): cover dashboard consolidation, telemetry validation and device status | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `3f721f4` | feat(consumption): add period report, comparison, cost, recommendations, sharing and goals (US21-US23, US25-US27) | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `37a24f6` | test(consumption): cover reports, comparison, recommendations, tariff and goals | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `43916cf` | feat(monitoring): add water tanks with level, low level alert and replenishment prediction (US28-US30) | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `64ee394` | test(monitoring): cover tank level, low level alert and replenishment prediction | — | 2026-11-24 |
-| qlic-backend-api | `feature/water-points` | `ee5381d` | feat(notifications): send push notifications with Firebase Cloud Messaging (TS06) | — | 2026-11-25 |
-| qlic-backend-api | `feature/water-points` | `5904da0` | test(notifications): cover delivery record, invalid token and push flow from domain events | — | 2026-11-25 |
-| qlic-backend-api | `release/v1.3.0` | `b893990` | chore(release): bump version to v1.3.0 | — | 2026-11-25 |
-| qlic-backend-api | `hotfix/v1.3.1` | `93e254a` | chore(release): bump version to v1.3.1 and stop tracking patch files | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `66cce63` | feat(subscriptions): add public plan catalog with prices and limits (TS07) | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `968058c` | test(subscriptions): cover public plan catalog, filters and unknown plan | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `caa8f63` | feat(monitoring): update device name and Water Point with PUT /devices/{id} (TS02) | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `524f2a1` | test(monitoring): cover device rename, reassignment and unassignment | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `372b63d` | feat(support): record and expose the status history of incidents (US37) | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `8dc5414` | test(support): cover incident status history in domain and REST | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `3df534e` | feat(monitoring): support offline dashboard copy with ETag and Last-Modified (US14) | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `adc46a3` | test(monitoring): cover dashboard revalidation with If-None-Match | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `44154d1` | docs(api): add field examples and Problem Details error responses to the OpenAPI document | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `75f17d3` | docs(api): describe every operation with its rules, parameters and responses | — | 2026-11-25 |
-| qlic-backend-api | `feature/api-completion` | `b73fedf` | test(api): verify operation descriptions and request and error examples | — | 2026-11-25 |
-| qlic-backend-api | `release/v1.4.0` | `4bf2c1e` | chore(release): bump version to v1.4.0 | — | 2026-11-25 |
-| qlic-backend-api | `feature/sprint3-experience` | `60b1b87` | feat(alerting): evaluate every registered reading for leaks automatically | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `17c9c48` | feat(monitoring): add meter simulator and push when a device goes offline | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `ebee47d` | feat(iam): open sessions over shared accounts for the member app | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `ec97b35` | docs(api): document the 201 responses of the creation endpoints | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `3260f3f` | test(acceptance): run Gherkin features with Cucumber in the test task | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `c21b02f` | fix(api): answer 401 and the repeated trial in Problem Details format | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `5d95264` | chore(deploy): run the API in the Lima time zone | — | 2026-11-26 |
-| qlic-backend-api | `feature/sprint3-experience` | `ddbba99` | docs: add the integration guide for the mobile applications | — | 2026-11-26 |
-| qlic-backend-api | `release/v1.5.0` | `b072154` | chore(release): bump version to v1.5.0 | — | 2026-11-26 |
-| qlic-fronted-kotlin | `develop` | `31efddb` | feat(ui): add Qlic branding and native welcome screen | — | 2026-11-25 |
-| qlic-fronted-kotlin | `develop` | `c4a36f1` | feat(monitoring): add consumption reports and tank inventory | — | 2026-11-25 |
-| qlic-fronted-kotlin | `develop` | `8057653` | feat(app): integrate Sprint 3 backend and account workflows | — | 2026-11-25 |
-| qlic-fronted-kotlin | `develop` | `182f3c1` | test(app): cover live account and shared access flows | — | 2026-11-25 |
-| qlic-fronted-kotlin | `develop` | `79d8283` | docs(android): document API integration and local verification | — | 2026-11-25 |
-| qlic-fronted-flutter | `develop` | `05b2a90` | feat(l10n): añade textos de navegación, alertas y dispositivos | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `103b635` | feat(alerting): añade modelo y API de alertas | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `39cd86d` | feat(alerting): añade controlador y pantalla de alertas | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `3db3cd6` | feat(monitoring): añade modelo y API de dispositivos | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `2b76f4e` | feat(monitoring): añade controlador y pantalla de dispositivos | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `90ea1b8` | feat(home): añade pantalla de inicio, perfil y navegación inferior | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `8ec8bc7` | feat(app): conecta sesión, alertas y dispositivos con la navegación | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `23dce7b` | test: ajusta el test de ejemplo | — | 2026-11-17 |
-| qlic-fronted-flutter | `develop` | `70508cf` | chore: actualiza archivos generados de plugins | — | 2026-11-17 |
-| qlic-landing-page | `main` | `4abf0c5` | feat(landing): connect contact form to Formspree | — | 2026-11-26 |
-| qlic-landing-page | `main` | `74e6591` | feat(landing): improve hero and mobile navigation | — | 2026-11-26 |
-| qlic-landing-page | `main` | `5aef6c1` | fix(pages): include LFS images in the deployment | — | 2026-11-26 |
-| qlic-landing-page | `main` | `d737116` | feat(landing): show API plans and include selection in contact | — | 2026-11-26 |
-| qlic-landing-page | `main` | `a728071` | feat(landing): improve keyboard access and social previews | — | 2026-11-26 |
-| qlic-landing-page | `main` | `0d8da49` | feat(landing): display Qlic team portraits | — | 2026-11-26 |
+| Repository           | Branch                          | Commit Id | Commit Message                                                                                                    | Commit Message Body | Committed on (Date) |
+|----------------------|---------------------------------|-----------|-------------------------------------------------------------------------------------------------------------------|---------------------|---------------------|
+| qlic-backend-api     | `feature/account-id-from-token` | `657c749` | feat(shared): add i18n messages for resources not found in the account of the session                             | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/account-id-from-token` | `a9f520b` | fix(monitoring): take the account from the access token and verify device ownership (US10-US12)                   | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/account-id-from-token` | `054af3a` | fix(alerting): take the account from the access token in every alert endpoint (US15-US20)                         | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/account-id-from-token` | `d2b46d3` | fix(subscriptions): take the account from the access token and verify ownership (US31-US34)                       | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/account-id-from-token` | `05fc5b7` | test(security): verify account isolation and update integration tests to token-based accounts                     | —                   | 2026-11-24          |
+| qlic-backend-api     | `hotfix/v1.2.1`                 | `7a61041` | chore(release): bump API version to v1.2.1                                                                        | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `8db62c0` | feat(monitoring): add locations and Water Points catalog with plan limit (US13)                                   | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `515d4c0` | test(monitoring): cover Water Points, plan limit and readings by location (US13)                                  | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `4a6e8e9` | feat(monitoring): add monitoring dashboard with flow, pressure and device status                                  | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `ef28f46` | test(monitoring): cover dashboard consolidation, telemetry validation and device status                           | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `3f721f4` | feat(consumption): add period report, comparison, cost, recommendations, sharing and goals (US21-US23, US25-US27) | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `37a24f6` | test(consumption): cover reports, comparison, recommendations, tariff and goals                                   | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `43916cf` | feat(monitoring): add water tanks with level, low level alert and replenishment prediction (US28-US30)            | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `64ee394` | test(monitoring): cover tank level, low level alert and replenishment prediction                                  | —                   | 2026-11-24          |
+| qlic-backend-api     | `feature/water-points`          | `ee5381d` | feat(notifications): send push notifications with Firebase Cloud Messaging (TS06)                                 | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/water-points`          | `5904da0` | test(notifications): cover delivery record, invalid token and push flow from domain events                        | —                   | 2026-11-25          |
+| qlic-backend-api     | `release/v1.3.0`                | `b893990` | chore(release): bump version to v1.3.0                                                                            | —                   | 2026-11-25          |
+| qlic-backend-api     | `hotfix/v1.3.1`                 | `93e254a` | chore(release): bump version to v1.3.1 and stop tracking patch files                                              | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `66cce63` | feat(subscriptions): add public plan catalog with prices and limits (TS07)                                        | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `968058c` | test(subscriptions): cover public plan catalog, filters and unknown plan                                          | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `caa8f63` | feat(monitoring): update device name and Water Point with PUT /devices/{id} (TS02)                                | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `524f2a1` | test(monitoring): cover device rename, reassignment and unassignment                                              | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `372b63d` | feat(support): record and expose the status history of incidents (US37)                                           | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `8dc5414` | test(support): cover incident status history in domain and REST                                                   | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `3df534e` | feat(monitoring): support offline dashboard copy with ETag and Last-Modified (US14)                               | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `adc46a3` | test(monitoring): cover dashboard revalidation with If-None-Match                                                 | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `44154d1` | docs(api): add field examples and Problem Details error responses to the OpenAPI document                         | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `75f17d3` | docs(api): describe every operation with its rules, parameters and responses                                      | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/api-completion`        | `b73fedf` | test(api): verify operation descriptions and request and error examples                                           | —                   | 2026-11-25          |
+| qlic-backend-api     | `release/v1.4.0`                | `4bf2c1e` | chore(release): bump version to v1.4.0                                                                            | —                   | 2026-11-25          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `60b1b87` | feat(alerting): evaluate every registered reading for leaks automatically                                         | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `17c9c48` | feat(monitoring): add meter simulator and push when a device goes offline                                         | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `ebee47d` | feat(iam): open sessions over shared accounts for the member app                                                  | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `ec97b35` | docs(api): document the 201 responses of the creation endpoints                                                   | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `3260f3f` | test(acceptance): run Gherkin features with Cucumber in the test task                                             | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `c21b02f` | fix(api): answer 401 and the repeated trial in Problem Details format                                             | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `5d95264` | chore(deploy): run the API in the Lima time zone                                                                  | —                   | 2026-11-26          |
+| qlic-backend-api     | `feature/sprint3-experience`    | `ddbba99` | docs: add the integration guide for the mobile applications                                                       | —                   | 2026-11-26          |
+| qlic-backend-api     | `release/v1.5.0`                | `b072154` | chore(release): bump version to v1.5.0                                                                            | —                   | 2026-11-26          |
+| qlic-fronted-kotlin  | `develop`                       | `31efddb` | feat(ui): add Qlic branding and native welcome screen                                                             | —                   | 2026-11-25          |
+| qlic-fronted-kotlin  | `develop`                       | `c4a36f1` | feat(monitoring): add consumption reports and tank inventory                                                      | —                   | 2026-11-25          |
+| qlic-fronted-kotlin  | `develop`                       | `8057653` | feat(app): integrate Sprint 3 backend and account workflows                                                       | —                   | 2026-11-25          |
+| qlic-fronted-kotlin  | `develop`                       | `182f3c1` | test(app): cover live account and shared access flows                                                             | —                   | 2026-11-25          |
+| qlic-fronted-kotlin  | `develop`                       | `79d8283` | docs(android): document API integration and local verification                                                    | —                   | 2026-11-25          |
+| qlic-fronted-flutter | `develop`                       | `05b2a90` | feat(l10n): añade textos de navegación, alertas y dispositivos                                                    | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `103b635` | feat(alerting): añade modelo y API de alertas                                                                     | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `39cd86d` | feat(alerting): añade controlador y pantalla de alertas                                                           | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `3db3cd6` | feat(monitoring): añade modelo y API de dispositivos                                                              | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `2b76f4e` | feat(monitoring): añade controlador y pantalla de dispositivos                                                    | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `90ea1b8` | feat(home): añade pantalla de inicio, perfil y navegación inferior                                                | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `8ec8bc7` | feat(app): conecta sesión, alertas y dispositivos con la navegación                                               | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `23dce7b` | test: ajusta el test de ejemplo                                                                                   | —                   | 2026-11-17          |
+| qlic-fronted-flutter | `develop`                       | `70508cf` | chore: actualiza archivos generados de plugins                                                                    | —                   | 2026-11-17          |
+| qlic-landing-page    | `main`                          | `4abf0c5` | feat(landing): connect contact form to Formspree                                                                  | —                   | 2026-11-26          |
+| qlic-landing-page    | `main`                          | `74e6591` | feat(landing): improve hero and mobile navigation                                                                 | —                   | 2026-11-26          |
+| qlic-landing-page    | `main`                          | `5aef6c1` | fix(pages): include LFS images in the deployment                                                                  | —                   | 2026-11-26          |
+| qlic-landing-page    | `main`                          | `d737116` | feat(landing): show API plans and include selection in contact                                                    | —                   | 2026-11-26          |
+| qlic-landing-page    | `main`                          | `a728071` | feat(landing): improve keyboard access and social previews                                                        | —                   | 2026-11-26          |
+| qlic-landing-page    | `main`                          | `0d8da49` | feat(landing): display Qlic team portraits                                                                        | —                   | 2026-11-26          |
 
 #### 4.2.3.5. Testing Suite Evidence for Sprint Review
 
@@ -1796,13 +1796,14 @@ Característica: Detección automática de fugas (US15)
 
 Al cierre del Sprint la suite del API se ejecutó con `gradlew clean test` sin fallos.
 
-![Ejecución de la suite de pruebas del Sprint 3](../images/sprint3/tests-backend.png)
 
 *Figura 4.23.* Resultado de la suite de pruebas del RESTful API al cierre del Sprint 3.
 
-![Reporte de Cucumber de los acceptance tests](../images/sprint3/cucumber-report.png)
+![pruebas unitarias.png](../images/sprint3/pruebas%20unitarias.png)
 
 *Figura 4.24.* Reporte HTML de Cucumber con los escenarios en Gherkin aprobados.
+
+![Build.png](../images/sprint3/Build.png)
 
 *Tabla 4.20. Commits relacionados con testing en el Sprint 3.*
 
@@ -2008,7 +2009,7 @@ Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había cread
 
 *Figura 4.34.* Tags de versión del repositorio `qlic-backend-api`.
 
-![Último despliegue en Render](../images/sprint3/render-deploys.png)
+![ultimo-deploy-render.png](../images/sprint3/ultimo-deploy-render.png)
 
 *Figura 4.35.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
 
