@@ -1665,7 +1665,9 @@ Cada liderazgo se vincula con sus tareas asignadas en el Sprint Backlog 3 (secci
 
 El objetivo del Sprint 3 es completar el alcance del Product Backlog y llevar Qlic a una demostración de punta a punta: el medidor reporta, el API detecta la fuga y la notificación llega a los celulares de las personas de la cuenta, que la atienden desde la aplicación. Las historias se descompusieron en tareas de 3 a 8 horas. El tablero de Trello registra las tareas en las listas `To Do`, `In Progress`, `To Review` y `Done`.
 
-Tablero de Trello del Sprint 3: https://trello.com/invite/b/6b0e290dbdb574bc8944f376/ATTIc8b83c5272a61442426ae36aa7be4cc0118CE417/sprint-3-qlic
+Tablero de Trello vigente del Sprint 3: https://trello.com/b/820hIWGe/sprint-backlog-3
+
+El tablero contiene las 30 tareas del Sprint 3, organizadas en las listas *To Do*, *In Progress*, *To Review* y *Done*. Al momento de la actualización, 18 tareas se encuentran en *Done* y 12 en *In Progress*, de acuerdo con el avance registrado en la planificación.
 
 *Figura 4.22.* Tablero de Trello del Sprint 3.
 
