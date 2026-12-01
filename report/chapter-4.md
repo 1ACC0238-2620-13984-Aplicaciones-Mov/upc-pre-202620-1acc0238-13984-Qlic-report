@@ -2058,17 +2058,9 @@ Las siguientes capturas muestran la documentación publicada y la ejecución de 
 
 *Figura 4.37.* Registro de una lectura con `POST /api/v1/consumption-readings` y su respuesta 201.
 
-![Activación del modo demostración en Swagger UI](../images/sprint3/swagger-simulation.png)
-
-*Figura 4.38.* Respuesta de `PUT /api/v1/devices/{id}/simulation` con el escenario `LEAK` activado.
-
-![Sesión del miembro sobre la cuenta compartida en Swagger UI](../images/sprint3/swagger-session.png)
-
-*Figura 4.39.* Respuesta de `POST /api/v1/accounts/{accountId}/sessions` con el token y el permiso del miembro.
-
 ![Ejemplo de error documentado en Swagger UI](../images/sprint3/swagger-error-example.png)
 
-*Figura 4.40.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
+*Figura 4.38.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
 
 **Commits relacionados con la documentación de servicios**
 
@@ -2135,19 +2127,19 @@ Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había cread
 
 ![Releases y tags del RESTful API en GitHub](../images/sprint3/github-tags.png)
 
-*Figura 4.41.* Tags de versión del repositorio `qlic-backend-api`.
+*Figura 4.39.* Tags de versión del repositorio `qlic-backend-api`.
 
 ![ultimo-deploy-render.png](../images/sprint3/ultimo-deploy-render.png)
 
-*Figura 4.42.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
+*Figura 4.40.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
 
 ![Versión publicada en Swagger UI](../images/sprint3/swagger-version.png)
 
-*Figura 4.43.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
+*Figura 4.41.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
 
 ![Instalación de Qlic desde Firebase App Distribution](../images/sprint3/firebase-app-distribution-installation.jpeg)
 
-*Figura 4.44.* Instalación de la aplicación Android Qlic distribuida mediante Firebase App Distribution en un dispositivo físico.
+*Figura 4.42.* Instalación de la aplicación Android Qlic distribuida mediante Firebase App Distribution en un dispositivo físico.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -2158,30 +2150,30 @@ Durante el Sprint 3 el equipo trabajó en paralelo sobre cinco repositorios, coo
 | Integrante | qlic-backend-api | qlic-fronted-kotlin | qlic-fronted-flutter | qlic-landing-page | Informe | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | Avila Palacios, Aaron Alexander | 0 | 14 | 0 | 10 | 7 | 31 |
-| Briceño Llanos, Ayrton Omar | 1 | 0 | 0 | 0 | 5 | 6 |
+| Briceño Llanos, Ayrton Omar | 1 | 0 | 0 | 0 | 7 | 8 |
 | Conde Huashuayo, Sebasthian Alex | 0 | 0 | 28 | 0 | 0 | 28 |
-| Condori Lozano, Alessandro Ramiro | 39 | 0 | 0 | 0 | 18 | 57 |
-| **Total** | **40** | **14** | **28** | **10** | **30** | **122** |
+| Condori Lozano, Alessandro Ramiro | 39 | 0 | 0 | 0 | 21 | 60 |
+| **Total** | **40** | **14** | **28** | **10** | **35** | **127** |
 
 ![GitHub Insights del RESTful API en el Sprint 3](../images/sprint3/insights-backend.png)
 
-*Figura 4.45.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
+*Figura 4.43.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Android en el Sprint 3](../images/sprint3/insights-kotlin.png)
 
-*Figura 4.46.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
+*Figura 4.44.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Flutter en el Sprint 3](../images/sprint3/insights-flutter.png)
 
-*Figura 4.47.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
+*Figura 4.45.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
 
 ![GitHub Insights del Landing Page en el Sprint 3](../images/sprint3/insights-landing.png)
 
-*Figura 4.48.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
+*Figura 4.46.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
 
 ![GitHub Insights del informe en el Sprint 3](../images/sprint3/insights-report.png)
 
-*Figura 4.49.* Contribuciones al repositorio del informe durante el Sprint 3.
+*Figura 4.47.* Contribuciones al repositorio del informe durante el Sprint 3.
 
 **Interpretación.** Cada producto mantuvo un responsable principal. Alessandro completó los bounded contexts restantes del RESTful API, sus releases y la mayor parte de la documentación técnica del informe. Aaron integró el API en la aplicación Android, alineó sus sesiones con los roles del API y renovó el Landing Page con el video About-the-Product. Sebasthian amplió la aplicación Flutter con el registro de dispositivos, la atención de alertas, los reportes y los términos y condiciones. Ayrton incorporó los escenarios Gherkin con sus step definitions al RESTful API y documentó el Sprint Planning, la matriz de responsabilidades y la validación con el segmento de hogares. El número de commits del API es mayor porque cada funcionalidad se registró en un commit de implementación y otro de pruebas, y cada versión en un commit de release. Las gráficas muestran que la actividad se concentró en la semana del Sprint (24 al 30 de noviembre), con un primer bloque de trabajo en la aplicación Flutter durante la semana del 16 de noviembre. Como oportunidad de mejora, el equipo identificó que distribuir la integración de las aplicaciones a lo largo del Sprint, en lugar de concentrarla en los últimos días, habría dejado más tiempo para las sesiones de validación con usuarios.
 
