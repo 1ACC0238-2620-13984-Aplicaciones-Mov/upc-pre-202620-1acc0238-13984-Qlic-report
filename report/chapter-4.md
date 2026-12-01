@@ -2277,6 +2277,18 @@ Los problemas se clasifican según tres grupos de criterios: heurísticas de usa
 | Captura del video             | ![entrevista validacion1.png](../images/interviews/entrevista%20validacion1.png)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | Resumen                       | El entrevistado, perteneciente al segmento Hogares y familias, indicó que actualmente solo detecta anomalías de consumo al recibir una facturación elevada de Sedapal o al evidenciar humedad en las paredes. Tras revisar la propuesta en el Landing Page, comprendió el propósito del servicio e identificó el plan Hogar Básico como el adecuado para su vivienda. Asimismo, valoró positivamente la simplicidad del registro de sensores mediante código QR, la organización visual del Dashboard y la utilidad de recibir notificaciones push inmediatas con recomendaciones de cierre para actuar a tiempo cuando se encuentra fuera de casa. Calificó la facilidad de uso e intuición de la aplicación con 7/7 y confirmó su disposición a contratar el servicio, señalando como único factor previo a evaluar el costo de instalación del sensor |
 
+| Campo | Registro |
+|---|---|
+| Nombre y apellidos | Dick Isuiza |
+| Edad | 26 |
+| Distrito | San Juan de Lurigancho |
+| Segmento | Hogares y familias |
+| Fecha | 1 de diciembre de 2026 |
+| Inicio y duración en el video | 00:00 - DURACION_DEL_VIDEO |
+| Enlace del video | https://youtu.be/OZZ3BLNWCSU |
+| Captura del video | ![Entrevista de validación con Dick Isuiza](../images/interviews/entrevista-validacion-dick.png) |
+| Resumen | El entrevistado, del segmento Hogares y familias, también participó en el Needfinding, lo que permitió contrastar sus necesidades declaradas con su reacción frente a Qlic. Confirmó que controla el agua solo con el monto del recibo y recordó la fuga silenciosa en el tanque del inodoro, que tardó un fin de semana en ubicar. En la consulta del consumo, pidió verlo en la pantalla principal, comparado con meses anteriores y expresado en soles. Frente a la alerta de fuga, valoró que indique el lugar del problema y señaló que, además, debería mostrar desde cuándo se detecta, qué tan urgente es y cuánto dinero se pierde si no se atiende. Destacó la conversión del consumo a dinero para organizar el presupuesto familiar y comprobar si agrupar las lavadas le genera ahorro. Consideró necesario que las alertas también lleguen a su esposa y, al final, lo propuso como mejora, aunque la aplicación ya lo permite mediante la invitación de miembros, por lo que la opción no le resultó visible. Pidió información simple, sin datos técnicos, y un historial del consumo diario y mensual. Afirmó que usaría Qlic en su hogar con un plan básico, y que pasaría al avanzado si muestra el gasto diario; sus dudas son el precio y la precisión de las alertas. |
+
 #### 4.3.3. Evaluaciones según heurísticas
 
 **UX Heuristics & Principles Evaluation**
