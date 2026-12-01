@@ -73,10 +73,11 @@
 | 3.9     | 2026-11-26  | Condori Lozano, Alessandro Ramiro  | Incorporación de la estructura del Sprint 3 (4.2.3) en el Capítulo IV y en la tabla de contenidos; redacción de las secciones 4.2.3.7 (Services Documentation Evidence, con los 39 endpoints nuevos o ampliados del Sprint y las mejoras de seguridad y documentación) y 4.2.3.8 (Software Deployment Evidence, con las releases v1.1.0 a v1.4.0). |
 | 3.10    | 2026-11-26  | Condori Lozano, Alessandro Ramiro  | Redacción del Sprint Backlog 3 (4.2.3.3) y de la evidencia de testing del Sprint 3 (4.2.3.5) con las pruebas unitarias, de integración y los acceptance tests en Gherkin ejecutados con Cucumber; actualización de 4.2.3.7 y 4.2.3.8 a la release v1.5.0 (detección automática de fugas, modo demostración, aviso de medidor desconectado, sesión del miembro y errores uniformes); incorporación de estos elementos en los bounded contexts Alerting, Device Monitoring, IAM y Notifications (2.6); renumeración de las figuras del Sprint 3. |
 | 3.11    | 2026-11-27  | Condori Lozano, Alessandro Ramiro  | Redacción de 4.2.3.4 (Development Evidence for Sprint Review) con los commits del Sprint 3 en el RESTful API, las aplicaciones Android y Flutter y el Landing Page, y de 4.2.3.9 (Team Collaboration Insights) con los commits por integrante y repositorio; incorporación de los commits de la release v1.5.0 en las tablas de testing y de servicios y de su fecha de publicación; renumeración de tablas y figuras del Sprint 3. |
-| 4.0     | 2026-11-30  | Briceño Llanos, Ayrton Omar       | Incorporación de evidencia móvil en 4.2.3.4 (Kotlin y Flutter), actualización de 4.2.3.5 con la matriz de pruebas de aceptación Gherkin/Cucumber, capturas de ejecución (`gradlew clean test` y reporte HTML) y registro del aporte individual en el Student Outcome 7 (TB2). |[cite: 15, 16, 25, 36]
+| 4.0     | 2026-11-30  | Briceño Llanos, Ayrton Omar       | Incorporación de evidencia móvil en 4.2.3.4 (Kotlin y Flutter), actualización de 4.2.3.5 con la matriz de pruebas de aceptación Gherkin/Cucumber, capturas de ejecución (`gradlew clean test` y reporte HTML) y registro del aporte individual en el Student Outcome 7 (TB2). |
 | 4.1     | 2026-12-01  | Avila Palacios, Aaron Alexander   | Desarrollo e integración de la aplicación móvil nativa en Kotlin para el Sprint 3 (dashboard, ubicaciones y puntos de agua, dispositivos, alertas, reportes, tanques, planes, perfil, recuperación de contraseña, términos y distribución de pruebas); mejora del Landing Page (formulario de contacto, contenido, accesibilidad, SEO, videos y despliegue); actualización del enlace al tablero vigente del Sprint 3 e incorporación de los aportes AV2 y TB2 de Aaron Avila en el Student Outcome 7. |
 | 4.2     | 2026-12-01  | Condori Lozano, Alessandro Ramiro  | Consolidación de la carátula de las ramas `feature/caratula` y `feature/chapter-4`: registro de versiones único, tabla de Student Outcome con los aportes de cada integrante y aporte TB2 propio, y sección TB2 del Project Report Collaboration Insights. Actualización del Sprint 3 al periodo del 24 al 30 de noviembre: commits del 13 de noviembre al 1 de diciembre en 4.2.3.4, 4.2.3.5 y 4.2.3.9, imágenes de GitHub Insights por repositorio y renumeración de tablas y figuras. Reescritura de las conclusiones y recomendaciones (5.1.1) frente al Problem Statement, los assumptions, las hipótesis y sus criterios de éxito. |
 | 4.3     | 2026-12-01  | Condori Lozano, Alessandro Ramiro  | Registro de la entrevista de validación de Dick Isuiza (4.3.2); evaluación según heurísticas con cuatro problemas, su severidad y recomendaciones (4.3.3); corrección de la muestra y de la hipótesis contrastada en 4.3.1 y del número de entrevistas de Needfinding en 2.2.1; traslado de los videos About-the-Product y About-the-Team a 5.1.3 y 5.1.4; registro de la validación en 5.1.2; ajuste de las conclusiones y recomendaciones con los resultados de la validación; enlaces de los videos en el Anexo B; regeneración del README integrado. |
+| 4.4     | 2026-12-01  | Condori Lozano, Alessandro Ramiro  | Incorporación de las capturas de GitHub Insights del Project Report (AV2 y TB2) y del RESTful API (AV2) en Project Report Collaboration Insights y de la captura del informe en 4.2.3.9; actualización de la Tabla 4.22 con el conteo de commits del informe que muestran las capturas; depuración de las capturas de Swagger UI en 4.2.3.7 y renumeración de las figuras siguientes; regeneración del README integrado y publicación del PDF de la entrega TB2 en `output/pdf`. |
 
 # Project Report Collaboration Insights
 
@@ -6207,17 +6208,9 @@ Las siguientes capturas muestran la documentación publicada y la ejecución de 
 
 *Figura 4.37.* Registro de una lectura con `POST /api/v1/consumption-readings` y su respuesta 201.
 
-![Activación del modo demostración en Swagger UI](images/sprint3/swagger-simulation.png)
-
-*Figura 4.38.* Respuesta de `PUT /api/v1/devices/{id}/simulation` con el escenario `LEAK` activado.
-
-![Sesión del miembro sobre la cuenta compartida en Swagger UI](images/sprint3/swagger-session.png)
-
-*Figura 4.39.* Respuesta de `POST /api/v1/accounts/{accountId}/sessions` con el token y el permiso del miembro.
-
 ![Ejemplo de error documentado en Swagger UI](images/sprint3/swagger-error-example.png)
 
-*Figura 4.40.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
+*Figura 4.38.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
 
 **Commits relacionados con la documentación de servicios**
 
@@ -6284,19 +6277,19 @@ Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había cread
 
 ![Releases y tags del RESTful API en GitHub](images/sprint3/github-tags.png)
 
-*Figura 4.41.* Tags de versión del repositorio `qlic-backend-api`.
+*Figura 4.39.* Tags de versión del repositorio `qlic-backend-api`.
 
 ![ultimo-deploy-render.png](images/sprint3/ultimo-deploy-render.png)
 
-*Figura 4.42.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
+*Figura 4.40.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
 
 ![Versión publicada en Swagger UI](images/sprint3/swagger-version.png)
 
-*Figura 4.43.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
+*Figura 4.41.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
 
 ![Instalación de Qlic desde Firebase App Distribution](images/sprint3/firebase-app-distribution-installation.jpeg)
 
-*Figura 4.44.* Instalación de la aplicación Android Qlic distribuida mediante Firebase App Distribution en un dispositivo físico.
+*Figura 4.42.* Instalación de la aplicación Android Qlic distribuida mediante Firebase App Distribution en un dispositivo físico.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -6307,30 +6300,30 @@ Durante el Sprint 3 el equipo trabajó en paralelo sobre cinco repositorios, coo
 | Integrante | qlic-backend-api | qlic-fronted-kotlin | qlic-fronted-flutter | qlic-landing-page | Informe | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | Avila Palacios, Aaron Alexander | 0 | 14 | 0 | 10 | 7 | 31 |
-| Briceño Llanos, Ayrton Omar | 1 | 0 | 0 | 0 | 5 | 6 |
+| Briceño Llanos, Ayrton Omar | 1 | 0 | 0 | 0 | 7 | 8 |
 | Conde Huashuayo, Sebasthian Alex | 0 | 0 | 28 | 0 | 0 | 28 |
-| Condori Lozano, Alessandro Ramiro | 39 | 0 | 0 | 0 | 18 | 57 |
-| **Total** | **40** | **14** | **28** | **10** | **30** | **122** |
+| Condori Lozano, Alessandro Ramiro | 39 | 0 | 0 | 0 | 21 | 60 |
+| **Total** | **40** | **14** | **28** | **10** | **35** | **127** |
 
 ![GitHub Insights del RESTful API en el Sprint 3](images/sprint3/insights-backend.png)
 
-*Figura 4.45.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
+*Figura 4.43.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Android en el Sprint 3](images/sprint3/insights-kotlin.png)
 
-*Figura 4.46.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
+*Figura 4.44.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Flutter en el Sprint 3](images/sprint3/insights-flutter.png)
 
-*Figura 4.47.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
+*Figura 4.45.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
 
 ![GitHub Insights del Landing Page en el Sprint 3](images/sprint3/insights-landing.png)
 
-*Figura 4.48.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
+*Figura 4.46.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
 
 ![GitHub Insights del informe en el Sprint 3](images/sprint3/insights-report.png)
 
-*Figura 4.49.* Contribuciones al repositorio del informe durante el Sprint 3.
+*Figura 4.47.* Contribuciones al repositorio del informe durante el Sprint 3.
 
 **Interpretación.** Cada producto mantuvo un responsable principal. Alessandro completó los bounded contexts restantes del RESTful API, sus releases y la mayor parte de la documentación técnica del informe. Aaron integró el API en la aplicación Android, alineó sus sesiones con los roles del API y renovó el Landing Page con el video About-the-Product. Sebasthian amplió la aplicación Flutter con el registro de dispositivos, la atención de alertas, los reportes y los términos y condiciones. Ayrton incorporó los escenarios Gherkin con sus step definitions al RESTful API y documentó el Sprint Planning, la matriz de responsabilidades y la validación con el segmento de hogares. El número de commits del API es mayor porque cada funcionalidad se registró en un commit de implementación y otro de pruebas, y cada versión en un commit de release. Las gráficas muestran que la actividad se concentró en la semana del Sprint (24 al 30 de noviembre), con un primer bloque de trabajo en la aplicación Flutter durante la semana del 16 de noviembre. Como oportunidad de mejora, el equipo identificó que distribuir la integración de las aplicaciones a lo largo del Sprint, en lugar de concentrarla en los últimos días, habría dejado más tiempo para las sesiones de validación con usuarios.
 
