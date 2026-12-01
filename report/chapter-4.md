@@ -2195,10 +2195,10 @@ En esta sección se registran las sesiones de validación realizadas con represe
 
 ##### Participantes y muestra
 
-| Segmento | Perfil de participación | Sesiones en esta entrega | Sesiones previstas hasta el TB2 | Modalidad |
+| Segmento | Perfil de participación | Sesiones registradas | Sesiones requeridas | Modalidad |
 |---|---|---:|---:|---|
-| **PYMES y comercios locales** | Propietario, administrador o responsable de mantenimiento de una PYME que participa en las decisiones sobre el consumo de agua. | 1 | 3 a 5 | Presencial en el negocio o videollamada, con autorización de grabación. |
-| **Hogares y familias** | Persona adulta que paga, revisa o decide sobre el recibo y el mantenimiento del agua del hogar. | 1 | 3 a 5 | Presencial o videollamada, con autorización de grabación. |
+| **PYMES y comercios locales** | Propietario, administrador o responsable de mantenimiento de una PYME que participa en las decisiones sobre el consumo de agua. | 0 | 3 a 5 | Presencial en el negocio o videollamada, con autorización de grabación. |
+| **Hogares y familias** | Persona adulta que paga, revisa o decide sobre el recibo y el mantenimiento del agua del hogar. | 2 | 3 a 5 | Presencial o videollamada, con autorización de grabación. |
 
 Los participantes pueden ser personas que ya intervinieron en las entrevistas de Needfinding, lo que permite contrastar sus necesidades declaradas con su comportamiento frente al producto.
 
@@ -2228,7 +2228,7 @@ Las consignas se redactan sin nombrar botones ni pantallas, para observar si el 
 | T3 | Aplicación | F3 | "Acaban de instalar un sensor nuevo. Regístralo en tu cuenta e indica en qué punto de agua está." | El dispositivo queda vinculado y asignado a un Water Point en menos de 10 minutos y sin ayuda. |
 | T4 | Aplicación | F2 | "Te llega esta notificación. Cuéntame qué está pasando y qué harías." | Identifica dónde ocurre el problema, qué tan grave es y la acción recomendada, y marca la alerta como atendida. |
 
-La tarea T3 contrasta directamente la Hipótesis 3 (más del 85 % de los usuarios vincula su dispositivo en menos de 10 minutos sin asistencia técnica). La tarea T4 evalúa la comprensión de la alerta que pidieron los entrevistados en el Needfinding; la hipótesis sobre su atención en 24 horas solo puede comprobarse con uso prolongado y no en una sesión.
+La tarea T3 contrasta directamente la Hipótesis 5 (más del 85 % de los usuarios vincula su dispositivo en menos de 10 minutos sin asistencia técnica). La tarea T4 evalúa la comprensión de la alerta que pidieron los entrevistados en el Needfinding; la hipótesis sobre su atención en 24 horas solo puede comprobarse con uso prolongado y no en una sesión.
 
 ##### Qué se mide
 
@@ -2284,7 +2284,7 @@ Los problemas se clasifican según tres grupos de criterios: heurísticas de usa
 | Distrito | San Juan de Lurigancho |
 | Segmento | Hogares y familias |
 | Fecha | 1 de diciembre de 2026 |
-| Inicio y duración en el video | 00:00 - 05:12 |
+| Inicio y duración en el video | 00:00 - 09:40 |
 | Enlace del video | https://youtu.be/OZZ3BLNWCSU |
 | Captura del video | ![Entrevista de validación con Dick Isuiza](../images/interviews/entrevista-validacion-dick.png) |
 | Resumen | El entrevistado, del segmento Hogares y familias, también participó en el Needfinding, lo que permitió contrastar sus necesidades declaradas con su reacción frente a Qlic. Confirmó que controla el agua solo con el monto del recibo y recordó la fuga silenciosa en el tanque del inodoro, que tardó un fin de semana en ubicar. En la consulta del consumo, pidió verlo en la pantalla principal, comparado con meses anteriores y expresado en soles. Frente a la alerta de fuga, valoró que indique el lugar del problema y señaló que, además, debería mostrar desde cuándo se detecta, qué tan urgente es y cuánto dinero se pierde si no se atiende. Destacó la conversión del consumo a dinero para organizar el presupuesto familiar y comprobar si agrupar las lavadas le genera ahorro. Consideró necesario que las alertas también lleguen a su esposa y, al final, lo propuso como mejora, aunque la aplicación ya lo permite mediante la invitación de miembros, por lo que la opción no le resultó visible. Pidió información simple, sin datos técnicos, y un historial del consumo diario y mensual. Afirmó que usaría Qlic en su hogar con un plan básico, y que pasaría al avanzado si muestra el gasto diario; sus dudas son el precio y la precisión de las alertas. |
@@ -2301,7 +2301,7 @@ Usability · Inclusive Design · Information Architecture
 | **NRC** | 13984 |
 | **PROFESOR** | Quevedo Velasco, David Gerardo |
 | **AUDITOR** | WASD |
-| **CLIENTE(S)** |  |
+| **CLIENTE(S)** | Participantes del segmento Hogares y familias: Diego Alonso Guzmán Vera y Dick Isuiza (4.3.2). |
 
 **SITE o APP A EVALUAR:** Qlic – Landing Page y aplicación móvil (Android).
 
@@ -2315,7 +2315,7 @@ El alcance de esta evaluación incluye la revisión de la usabilidad de las sigu
 3. T3. Registrar un dispositivo con código QR y asignarlo a un Water Point (F3).
 4. T4. Atender una alerta de posible fuga (F2).
 
-No están incluidas en esta versión de la evaluación las siguientes tareas: **[AJUSTAR a lo que realmente no se probó, por ejemplo: contratar un plan, compartir el acceso con otro usuario, consultar reportes de consumo, solicitar una visita técnica]**.
+No están incluidas en esta versión de la evaluación las siguientes tareas: la contratación y el pago de un plan, la gestión de tanques y el soporte técnico. Tampoco se incluye el segmento PYMES y comercios locales, cuyas sesiones de validación quedan pendientes.
 
 **ESCALA DE SEVERIDAD**
 
@@ -2330,22 +2330,48 @@ No están incluidas en esta versión de la evaluación las siguientes tareas: **
 
 | # | Problema | Escala de severidad | Heurística/Principio violada(o) |
 |---:|---|---:|---|
-| 1 |  |  |  |
-| 2 | |  |  |
-| 3 |  |  |  |
+| 1 | La opción para que otra persona del hogar reciba las alertas no es visible: el participante la propuso como mejora, aunque la aplicación ya la ofrece. | 3 | Information Architecture: Is it findable? · Usability: Visibilidad del estado del sistema |
+| 2 | El panel principal muestra el consumo en litros, pero no el gasto en soles; el costo solo aparece en los reportes. | 2 | Usability: Coincidencia entre el sistema y el mundo real |
+| 3 | El panel muestra datos técnicos (caudal en L/min y presión en bar) que el usuario del hogar no necesita para decidir. | 2 | Usability: Diseño estético y minimalista |
+| 4 | El Landing Page no informa el costo de instalación del sensor, que los participantes señalaron como condición para contratar. | 2 | Usability: Ayuda y documentación · Information Architecture: Is it usable? |
 
 **DESCRIPCIÓN DE PROBLEMAS**
 
-##### PROBLEMA #1: [título corto]
+##### PROBLEMA #1: La opción de compartir las alertas no es visible
 
-- **Severidad:** 
-- **Heurística violada:** 
-- **Tarea y participante:** 
-- **Problema:** 
-- **Captura:** 
-- **Recomendación:** 
+- **Severidad:** 3
+- **Heurística violada:** Information Architecture: Is it findable?; Usability: Visibilidad del estado del sistema.
+- **Tarea y participante:** T4 y preguntas finales, Dick Isuiza.
+- **Problema:** El participante consideró indispensable que las alertas también lleguen a su esposa y, al final de la sesión, lo propuso como una mejora. La aplicación ya lo permite mediante la invitación de miembros a la cuenta (US08), pero la opción está en una sección separada de las alertas y no se ofrece en el momento en que el usuario la necesita.
+- **Captura:** Video de la entrevista de validación de Dick Isuiza (4.3.2).
+- **Recomendación:** Mostrar en el detalle de la alerta y en el Dashboard un acceso directo "Avisar también a…" que abra la invitación de miembros, y mencionar esta función en el Landing Page.
 
-*(Repetir el bloque por cada problema de la tabla resumen.)*
+##### PROBLEMA #2: El gasto en soles no aparece en el panel principal
+
+- **Severidad:** 2
+- **Heurística violada:** Usability: Coincidencia entre el sistema y el mundo real.
+- **Tarea y participante:** T1 (consulta del consumo), Dick Isuiza.
+- **Problema:** El participante organiza el presupuesto familiar en soles y pidió ver en la pantalla principal cuánto representa el consumo en dinero y cómo se compara con los meses anteriores. El Dashboard presenta el consumo en litros, y el costo estimado solo se encuentra en los reportes de consumo.
+- **Captura:** Video de la entrevista de validación de Dick Isuiza (4.3.2).
+- **Recomendación:** Agregar al Dashboard el gasto estimado del día y del mes en soles, con la variación frente al periodo anterior, a partir de la tarifa ya configurada para los reportes.
+
+##### PROBLEMA #3: Datos técnicos en el panel del hogar
+
+- **Severidad:** 2
+- **Heurística violada:** Usability: Diseño estético y minimalista.
+- **Tarea y participante:** Preguntas finales, Dick Isuiza.
+- **Problema:** El participante pidió información fácil de entender y sin datos técnicos; le interesa saber si hay una fuga, dónde está y cuánto cuesta. El Dashboard muestra el caudal en litros por minuto y la presión en bar, datos útiles para el responsable de mantenimiento de una PYME, pero no para el jefe de hogar.
+- **Captura:** Video de la entrevista de validación de Dick Isuiza (4.3.2).
+- **Recomendación:** En el plan Hogar, priorizar en el Dashboard el consumo, el gasto y el estado de las alertas, y mover el caudal y la presión al detalle de cada Water Point.
+
+##### PROBLEMA #4: El costo de instalación no se informa
+
+- **Severidad:** 2
+- **Heurística violada:** Usability: Ayuda y documentación; Information Architecture: Is it usable?
+- **Tarea y participante:** T1 (Landing Page) y preguntas finales, Diego Alonso Guzmán Vera y Dick Isuiza.
+- **Problema:** Ambos participantes manifestaron su intención de contratar el servicio, pero condicionaron la decisión al costo: Diego, al costo de instalación del sensor, y Dick, al precio del servicio y a la precisión de las alertas. La sección de planes del Landing Page muestra el precio mensual, pero no informa si la instalación tiene un costo adicional.
+- **Captura:** Videos de las entrevistas de validación (4.3.2).
+- **Recomendación:** Indicar en cada plan del Landing Page si la instalación está incluida o cuánto cuesta, y agregar una pregunta frecuente sobre cómo detecta Qlic las fugas y con qué precisión.
 
 **Criterios de referencia para clasificar**
 
@@ -2354,45 +2380,3 @@ No están incluidas en esta versión de la evaluación las siguientes tareas: **
 | Usability | Visibilidad del estado del sistema · Coincidencia con el mundo real · Libertad y control del usuario · Consistencia y estándares · Prevención de errores · Reconocer antes que recordar · Ayuda para reconocer y corregir errores |
 | Inclusive Design | Proporciona experiencias comparables · Texto alternativo en imágenes · Contraste y tamaño de los elementos táctiles · Considera distintas situaciones de uso |
 | Information Architecture | Is it findable? · Is it usable? · Etiquetas claras (Labelling) · Navegación coherente |
-
-### 4.3.4 Video About-the-Product
-
-El video **About-the-Product** está dirigido tanto a los visitantes del **Landing Page** interesados en comprender el modelo de negocio y la propuesta de valor de **Qlic**, como a los **jefes de hogar y administradores de PYMES** que utilizan nuestras aplicaciones móviles para prevenir fugas y optimizar su consumo hídrico. Manteniendo el tono cercano, confiable y preventivo que caracteriza la identidad de la marca, la pieza audiovisual presenta la problemática del desperdicio silencioso de agua, explica nuestros planes de suscripción (Hogar y PYME) y demuestra el flujo operativo completo de la solución: vinculación de sensores IoT mediante código QR, monitoreo en tiempo real de caudal, presión y nivel de tanques, detección automática de anomalías con notificaciones push inmediatas y recomendaciones accionables para atender alertas. Asimismo, incorpora el testimonio positivo de un usuario participante en nuestras entrevistas de validación, quien destaca la utilidad de recibir alertas tempranas y visualizar el gasto estimado en soles para evitar sobrecostos.
-
-* **Duración total (Timing):** `00:01:10`
-* **Enlace en OneDrive (repositorio del docente):** `https://acortar.link/wtBfPE`
-* **Enlace en YouTube (incrustado en Landing Page):** `https://www.youtube.com/watch?v=7ZnbcNBncN8`
-
-#### Pauta de secuencias del video
-
-| Tiempo de inicio (`hh:mm:ss`) | Sección / Escena                                | Descripción del contenido                                                                                                                                    |
-|:-----------------------------:|:------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|          `00:00:00`           | **Propuesta de valor y problemática**           | Presentación de Qlic, impacto de las fugas internas en hogares y PYMES, y explicación clara del modelo de negocio y planes disponibles.                      |
-|          `00:00:15`           | **Onboarding y vinculación de dispositivos**    | Demostración del registro de cuenta, aceptación de términos y escaneo de código QR para vincular sensores IoT a puntos de agua y tanques.                    |
-|          `00:00:30`           | **Monitoreo, simulación de fuga y alerta push** | Visualización del dashboard en tiempo real, disparo de flujo anómalo, recepción de notificación push en el móvil y atención de la alerta con guía de cierre. |
-|          `00:00:50`           | **Testimonio positivo de validación**           | Intervención de usuario entrevistado destacando la facilidad de uso de la aplicación y el ahorro frente a fugas no detectadas.                               |
-|          `00:01:10`           | **Cierre y llamado a la acción**                | Resumen de beneficios clave, invitación a visitar el Landing Page y descarga de la aplicación móvil.                                                         |
-
-*Tabla 4.34. Pauta de secuencias de contenido del video About-the-Product.*
-
-![product-video.png](../images/sprint3/product-video.png)
-
-### 4.3.5 Video About-The-Team
-
-El video **About-The-Team** presenta a los cuatro integrantes de la startup **WASD** (estudiantes de la carrera de Ingeniería de Software) y resume el proceso colaborativo desarrollado a lo largo del ciclo para concebir, diseñar, implementar y validar **Qlic**. La pieza audiovisual combina escenas de sesiones reales de planificación, seguimiento ágil de Sprints en Trello, desarrollo sobre los repositorios en GitHub y testimonios individuales ante cámara, donde cada miembro detalla las actividades ejecutadas, las competencias técnicas adquiridas y el logro del **ABET Student Outcome 7** mediante aprendizaje autónomo y continuo.
-
-* **Enlace en Microsoft Stream:** `https://acortar.link/3gsrgu`
-
-#### Pauta de secuencias del video
-
-| Tiempo de inicio (`hh:mm:ss`) | Sección / Escena                                  | Descripción del contenido                                                                                                                                                                                                         |
-|:-----------------------------:|:--------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|          `00:00:00`           | **Introducción y presentación de WASD**           | Apertura con identidad visual de Qlic, voz en off sobre el propósito del equipo y escenas de trabajo colaborativo en Discord, Trello y GitHub.                                                                                    |
-|          `00:01:08`           | **Testimonio: Avila Palacios, Aaron Alexander**   | Exposición ante cámara sobre el liderazgo en planificación, diseño e implementación del Landing Page, desarrollo core de la app Android (Kotlin) y configuración de Firebase App Distribution.                                    |
-|          `00:02:04`           | **Testimonio: Briceño Llanos, Ayrton Omar**       | Exposición ante cámara sobre el desarrollo de los bounded contexts de monitoreo, alertas y suscripciones en el RESTful API, pantallas de cuenta en Android Kotlin, automatización BDD con Cucumber y logro del Student Outcome 7. |
-|          `00:03:13`           | **Testimonio: Condori Lozano, Alessandro Ramiro** | Exposición ante cámara sobre el diseño UI/UX (wireframes, mock-ups y prototipos), desarrollo de la aplicación multiplataforma en Flutter y ejecución de entrevistas de validación con usuarios.                                   |
-|          `00:05:54`           | **Testimonio: Conde Huashuayo, Sebasthian Alex**  | Exposición ante cámara sobre la arquitectura del backend, implementación de seguridad JWT e IAM, despliegue continuo en Render con PostgreSQL, documentación OpenAPI/Swagger y consolidación del informe.                         |
-
-*Tabla 4.35. Pauta de secuencias de contenido del video About-The-Team.*
-
-![collage.png](../images/sprint3/collage.png)

@@ -6,8 +6,8 @@
 
 **Conclusiones**
 
-1. **Sobre el problema.** El Problem Statement planteaba que los responsables de PYMES y hogares de Lima solo advierten un consumo anormal cuando llega el recibo o cuando el daño ya es visible. Qlic responde a ese problema evaluando automáticamente cada lectura del medidor contra el umbral de su Water Point y notificando por push a todas las personas de la cuenta cuando el exceso se sostiene, sin que el usuario tenga que revisar la aplicación. La validación con el segmento de hogares confirmó el punto de partida del problema: el participante detectaba las anomalías solo por una facturación elevada o por humedad en las paredes, y valoró recibir la alerta con recomendaciones aunque estuviera fuera de casa.
-2. **Sobre los assumptions de usuario y de negocio.** Se confirmaron los supuestos de que el usuario prefiere un registro simple del dispositivo y una lectura visual del consumo: el participante calificó la facilidad de uso con 7 de 7, identificó por sí mismo el plan adecuado para su vivienda en el Landing Page y manifestó su disposición a contratar el servicio. Apareció un factor no previsto en los Business Assumptions: el costo de instalación del sensor condiciona la decisión de compra, por lo que debe comunicarse junto con el precio del plan.
+1. **Sobre el problema.** El Problem Statement planteaba que los responsables de PYMES y hogares de Lima solo advierten un consumo anormal cuando llega el recibo o cuando el daño ya es visible. Qlic responde a ese problema evaluando automáticamente cada lectura del medidor contra el umbral de su Water Point y notificando por push a todas las personas de la cuenta cuando el exceso se sostiene, sin que el usuario tenga que revisar la aplicación. Las sesiones de validación con el segmento de hogares confirmaron el punto de partida del problema: los participantes detectaban las anomalías solo por una facturación elevada o por humedad en las paredes; uno de ellos pagó durante dos meses recibos casi duplicados por una fuga silenciosa en el inodoro que tardó un fin de semana en ubicar. Ambos valoraron recibir la alerta con la ubicación del problema y recomendaciones aunque estuvieran fuera de casa.
+2. **Sobre los assumptions de usuario y de negocio.** Se confirmaron los supuestos de que el usuario prefiere un registro simple del dispositivo y una lectura visual del consumo: el primer participante calificó la facilidad de uso con 7 de 7, identificó por sí mismo el plan adecuado para su vivienda en el Landing Page y manifestó su disposición a contratar el servicio; el segundo afirmó que contrataría el plan básico y que pasaría al avanzado si le muestra el gasto diario. Se confirmó también el supuesto de que más de una persona del hogar participa en las decisiones, porque el segundo participante pidió que las alertas lleguen también a su esposa. Aparecieron factores no previstos en los Business Assumptions: el costo de instalación del sensor, el precio del servicio y la precisión percibida de las alertas condicionan la decisión de compra, y deben comunicarse junto con el precio del plan.
 3. **Sobre las hipótesis y sus criterios de éxito.** Los criterios de validación de las cinco hipótesis se expresan en métricas de uso posteriores al lanzamiento, como la retención anual, la atención de incidentes en menos de 24 horas, la reducción del consumo a los tres meses o el enlace de dispositivos en menos de 10 minutos. No pueden confirmarse dentro del ciclo académico, pero el producto ya registra buena parte de los datos necesarios para medirlas: cada alerta guarda su momento de detección, su estado y la acción con que se atendió (Hipótesis 2), los reportes comparan el consumo entre periodos (Hipótesis 3), los tanques registran su historial de nivel y la predicción de reabastecimiento (Hipótesis 4), y el registro por QR con asignación al Water Point permite medir el tiempo de instalación (Hipótesis 5).
 4. **Sobre el producto implementado.** Al cierre del Sprint 3 el RESTful API cubre todas las historias del Product Backlog que requieren servicios (US05 a US38 y las historias técnicas TS01 a TS07) en siete bounded contexts, con 84 operaciones documentadas en OpenAPI y desplegadas en Render en la versión v1.5.0. Las aplicaciones Android nativa y Flutter consumen el mismo API, y el Landing Page muestra los planes leídos del API y el video About-the-Product.
 5. **Sobre la arquitectura.** El diseño con Domain-Driven Design y eventos de dominio permitió agregar capacidades transversales sin modificar los contextos existentes: la detección automática de fugas, el aviso de medidor desconectado y las notificaciones push se incorporaron como reacciones a eventos publicados por Device Monitoring y Alerting. La cuenta tomada del token y los permisos `OWNER`, `OPERATOR` y `VIEWER` resolvieron el acceso compartido entre los miembros de un hogar o de un negocio.
@@ -17,10 +17,11 @@
 **Recomendaciones**
 
 1. Completar la validación con al menos tres participantes por segmento, con prioridad en PYMES y comercios locales, y contrastar sus resultados con los User Personas y los Journey Maps del segmento.
-2. Comunicar en el Landing Page y en los planes el costo de instalación del sensor, o evaluar incluirlo en el plan, porque fue el único factor que condicionó la intención de compra.
-3. Realizar un piloto con medidores físicos en un hogar y en una PYME para medir los criterios de éxito de las hipótesis con datos reales de uso. Para la Hipótesis 2, registrar además el momento en que se atiende cada alerta, de modo que el tiempo entre la detección y la atención se calcule directamente.
-4. Distribuir la integración de las aplicaciones a lo largo de cada Sprint e integrar con mayor frecuencia los archivos compartidos del informe, para evitar acumular el trabajo al cierre de las entregas.
-5. Antes de un lanzamiento comercial, incorporar al API límites de solicitudes por usuario, monitoreo de errores en producción y un plan del servicio de hosting que no suspenda el servidor por inactividad.
+2. Comunicar en el Landing Page y en los planes el costo de instalación del sensor, o evaluar incluirlo en el plan, porque junto con el precio del servicio fue lo que más condicionó la intención de compra.
+3. Atender los hallazgos de la evaluación heurística (4.3.3): mostrar el gasto en soles en el panel principal, hacer visible desde la alerta la opción de compartirla con otra persona del hogar y simplificar los datos técnicos del panel en el plan Hogar.
+4. Realizar un piloto con medidores físicos en un hogar y en una PYME para medir los criterios de éxito de las hipótesis con datos reales de uso. Para la Hipótesis 2, registrar además el momento en que se atiende cada alerta, de modo que el tiempo entre la detección y la atención se calcule directamente.
+5. Distribuir la integración de las aplicaciones a lo largo de cada Sprint e integrar con mayor frecuencia los archivos compartidos del informe, para evitar acumular el trabajo al cierre de las entregas.
+6. Antes de un lanzamiento comercial, incorporar al API límites de solicitudes por usuario, monitoreo de errores en producción y un plan del servicio de hosting que no suspenda el servidor por inactividad.
 
 ### 5.1.2. Video App Validation
 
@@ -28,68 +29,63 @@ En esta sección se documenta la evaluación de la aplicación móvil de Qlic me
 
 | Campo | Registro |
 |---|---|
-| Archivo | `upc-pre-202620-1acc0238-13984-wasd-appvalidation-tb2.mp4` |
-| Distribución de la aplicación | Firebase App Distribution, versión [COMPLETAR: versión del APK distribuido] |
-| Participantes | [COMPLETAR: número de participantes por segmento] |
-| Duración | [COMPLETAR: mm:ss] |
-| Enlace (OneDrive) | [COMPLETAR: enlace al video en el OneDrive del curso] |
+| Videos | Un video por sesión, registrados en 4.3.2. Registro de Entrevistas |
+| Distribución de la aplicación | Firebase App Distribution (APK de release de la aplicación Android) |
+| Participantes | 2 del segmento Hogares y familias: Diego Alonso Guzmán Vera y Dick Isuiza. Las sesiones del segmento PYMES y comercios locales quedan pendientes. |
+| Duración | 02:56 (Diego Alonso Guzmán Vera) y 09:40 (Dick Isuiza) |
+| Enlaces | Diego Alonso Guzmán Vera: https://acortar.link/00Av6A · Dick Isuiza: https://youtu.be/OZZ3BLNWCSU |
 
-![Cuadro del video App Validation](../images/videos/app-validation.png)
+![Cuadro de la sesión de validación con Dick Isuiza](../images/interviews/entrevista-validacion-dick.png)
 
-*Figura 5.1.* Cuadro representativo del video App Validation.
+*Figura 5.1.* Cuadro de la sesión de validación con Dick Isuiza.
 
-**Resumen de la validación.** [COMPLETAR: principales hallazgos de las sesiones, tareas completadas sin ayuda, problemas encontrados y cambios realizados en la aplicación a partir de ellos.]
+**Resumen de la validación.** Los dos participantes del segmento de hogares comprendieron la propuesta de Qlic desde el Landing Page, identificaron un plan adecuado para su vivienda y confirmaron que solo advertían las fugas por el recibo o por daños visibles. Valoraron el registro del sensor por código QR, la organización del Dashboard y, sobre todo, la alerta de fuga con la ubicación del problema, su urgencia y la recomendación para actuar; el primer participante calificó la facilidad de uso con 7 de 7. Los principales hallazgos fueron que la opción de compartir las alertas con otra persona del hogar no resultó visible, que el gasto en soles no aparece en el panel principal, que el panel muestra datos técnicos innecesarios para un hogar y que el costo de instalación no se informa en los planes. Estos hallazgos se detallan con su severidad y su recomendación en 4.3.3 y orientan las recomendaciones de 5.1.1.
 
 ### 5.1.3. Video About-the-Product
 
-El video About-the-Product está dirigido a los visitantes del Landing Page que desean conocer el modelo de negocio de Qlic y a los usuarios de la aplicación que desean aprender a realizar sus tareas principales. Mantiene el tono del producto: cercano, claro y orientado a la tranquilidad de saber qué ocurre con el agua del hogar o del negocio. El video se incrusta en el Landing Page desde YouTube.
+El video **About-the-Product** está dirigido tanto a los visitantes del **Landing Page** interesados en comprender el modelo de negocio y la propuesta de valor de **Qlic**, como a los **jefes de hogar y administradores de PYMES** que utilizan nuestras aplicaciones móviles para prevenir fugas y optimizar su consumo hídrico. Manteniendo el tono cercano, confiable y preventivo que caracteriza la identidad de la marca, la pieza audiovisual presenta la problemática del desperdicio silencioso de agua, explica nuestros planes de suscripción (Hogar y PYME) y demuestra el flujo operativo completo de la solución: vinculación de sensores IoT mediante código QR, monitoreo en tiempo real de caudal, presión y nivel de tanques, detección automática de anomalías con notificaciones push inmediatas y recomendaciones accionables para atender alertas. Asimismo, incorpora el testimonio positivo de un usuario participante en nuestras entrevistas de validación, quien destaca la utilidad de recibir alertas tempranas y visualizar el gasto estimado en soles para evitar sobrecostos.
 
-| Minuto | Contenido |
-|---|---|
-| [COMPLETAR] | Problema: fugas que se detectan tarde y consumo de agua que no se ve hasta que llega el recibo. |
-| [COMPLETAR] | Propuesta de valor de Qlic para hogares y PYMES, y planes disponibles. |
-| [COMPLETAR] | Recorrido por la aplicación: registro del medidor por código QR, panel de monitoreo, alertas de fuga, reportes y tanques. |
-| [COMPLETAR] | Testimonio de un participante de las entrevistas de validación. |
-| [COMPLETAR] | Cierre e invitación a iniciar la prueba gratuita desde el Landing Page. |
+*Pauta de secuencias de contenido.*
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+|---|---|---|
+| `00:00:00` | **Propuesta de valor y problemática** | Presentación de Qlic, impacto de las fugas internas en hogares y PYMES, y explicación clara del modelo de negocio y planes disponibles. |
+| `00:00:15` | **Onboarding y vinculación de dispositivos** | Demostración del registro de cuenta, aceptación de términos y escaneo de código QR para vincular sensores IoT a puntos de agua y tanques. |
+| `00:00:30` | **Monitoreo, simulación de fuga y alerta push** | Visualización del dashboard en tiempo real, disparo de flujo anómalo, recepción de notificación push en el móvil y atención de la alerta con guía de cierre. |
+| `00:00:50` | **Testimonio positivo de validación** | Intervención de usuario entrevistado destacando la facilidad de uso de la aplicación y el ahorro frente a fugas no detectadas. |
+| `00:01:10` | **Cierre y llamado a la acción** | Resumen de beneficios clave, invitación a visitar el Landing Page y descarga de la aplicación móvil. |
 
 | Campo | Registro |
 |---|---|
 | Archivo | `upc-pre-202620-1acc0238-13984-wasd-abouttheproduct-tb2.mp4` |
-| Duración | [COMPLETAR: mm:ss] |
-| Enlace (OneDrive) | [COMPLETAR: enlace al video en el OneDrive del curso] |
-| Enlace (YouTube, incrustado en el Landing Page) | [COMPLETAR: enlace de YouTube] |
-| Testimonio incluido | [COMPLETAR: nombre del participante de validación y segmento] |
+| Duración | 01:10 |
+| Enlace (OneDrive) | https://acortar.link/wtBfPE |
+| Enlace (YouTube, incrustado en el Landing Page) | https://www.youtube.com/watch?v=7ZnbcNBncN8 |
 
-![Cuadro del video About-the-Product](../images/videos/about-the-product.png)
+![Cuadro del video About-the-Product](../images/sprint3/product-video.png)
 
 *Figura 5.2.* Cuadro representativo del video About-the-Product.
 
 ### 5.1.4. Video About-the-Team
 
-El video About-the-Team resume el proceso de trabajo del equipo WASD durante el ciclo: la investigación con usuarios, el diseño de la solución, la implementación del Landing Page, el RESTful API y las aplicaciones móviles, y la validación del producto. Combina escenas de sesiones de trabajo reales del equipo con narración en voz en off, e incluye el testimonio ante cámara de cada integrante sobre las actividades que realizó, el logro del Student Outcome 7 y las competencias que desarrolló.
+El video **About-the-Team** presenta a los cuatro integrantes de la startup **WASD** (estudiantes de la carrera de Ingeniería de Software) y resume el proceso colaborativo desarrollado a lo largo del ciclo para concebir, diseñar, implementar y validar **Qlic**. La pieza audiovisual combina escenas de sesiones reales de planificación, seguimiento ágil de Sprints en Trello, desarrollo sobre los repositorios en GitHub y testimonios individuales ante cámara, donde cada miembro detalla las actividades ejecutadas, las competencias técnicas adquiridas y el logro del **ABET Student Outcome 7** mediante aprendizaje autónomo y continuo.
 
 *Pauta de secuencias de contenido.*
 
-| Inicio (hh:mm:ss) | Sección |
-|---|---|
-| [COMPLETAR] | Presentación del equipo WASD y de la startup Qlic. |
-| [COMPLETAR] | Investigación con usuarios y diseño de la solución (Lean UX, needfinding y Domain-Driven Design). |
-| [COMPLETAR] | Implementación por Sprints: Landing Page, RESTful API y aplicaciones móviles. |
-| [COMPLETAR] | Validación con usuarios y mejoras realizadas. |
-| [COMPLETAR] | Testimonio de Avila Palacios, Aaron Alexander. |
-| [COMPLETAR] | Testimonio de Briceño Llanos, Ayrton Omar. |
-| [COMPLETAR] | Testimonio de Conde Huashuayo, Sebasthian Alex. |
-| [COMPLETAR] | Testimonio de Condori Lozano, Alessandro Ramiro. |
-| [COMPLETAR] | Cierre: aprendizajes del equipo. |
+| Inicio (hh:mm:ss) | Sección | Contenido |
+|---|---|---|
+| `00:00:00` | **Introducción y presentación de WASD** | Apertura con identidad visual de Qlic, voz en off sobre el propósito del equipo y escenas de trabajo colaborativo en Discord, Trello y GitHub. |
+| `00:01:08` | **Testimonio: Avila Palacios, Aaron Alexander** | Exposición ante cámara sobre el liderazgo en planificación, diseño e implementación del Landing Page, desarrollo core de la app Android (Kotlin) y configuración de Firebase App Distribution. |
+| `00:02:04` | **Testimonio: Briceño Llanos, Ayrton Omar** | Exposición ante cámara sobre el desarrollo de los bounded contexts de monitoreo, alertas y suscripciones en el RESTful API, pantallas de cuenta en Android Kotlin, automatización BDD con Cucumber y logro del Student Outcome 7. |
+| `00:03:13` | **Testimonio: Condori Lozano, Alessandro Ramiro** | Exposición ante cámara sobre la arquitectura del backend, implementación de seguridad JWT e IAM, despliegue continuo en Render con PostgreSQL, documentación OpenAPI/Swagger y consolidación del informe. |
+| `00:05:54` | **Testimonio: Conde Huashuayo, Sebasthian Alex** | Exposición ante cámara sobre el diseño UI/UX (wireframes, mock-ups y prototipos), desarrollo de la aplicación multiplataforma en Flutter y ejecución de entrevistas de validación con usuarios. |
 
 | Campo | Registro |
 |---|---|
 | Archivo | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-tb2.mp4` |
-| Duración | [COMPLETAR: mm:ss] |
-| Enlace (Microsoft Stream u OneDrive) | [COMPLETAR: enlace al video] |
-| Enlace (YouTube, incrustado en el Landing Page) | [COMPLETAR: enlace de YouTube] |
+| Enlace (Microsoft Stream) | https://acortar.link/3gsrgu |
 
-![Cuadro del video About-the-Team](../images/videos/about-the-team.png)
+![Cuadro del video About-the-Team](../images/sprint3/collage.png)
 
 *Figura 5.3.* Cuadro representativo del video About-the-Team.
 
@@ -341,14 +337,14 @@ Adicionalmente, el informe referencia los siguientes videos de evidencia, tambi�
 
 | Video | Archivo | Sección del informe | Enlace |
 |---|---|---|---|
-| Entrevistas de needfinding | `upc-pre-202620-1acc0238-13984-wasd-needfinding-av1.mp4` | 2.2.2. Registro de entrevistas | [COMPLETAR: enlace] |
+| Entrevistas de needfinding | `upc-pre-202620-1acc0238-13984-wasd-needfinding-av1.mp4` | 2.2.2. Registro de entrevistas | Un enlace por entrevista en 2.2.2 |
 | Navegación del prototipo | `upc-pre-202620-1acc0238-13984-wasd-prototypenavigation-tb1.mp4` | 3.1.4.5. Mobile Applications Prototyping | [COMPLETAR: enlace] |
 | Navegación del producto | `upc-pre-202620-1acc0238-13984-wasd-productnavigation-tb1.mp4` | 4.2.1.6. Execution Evidence for Sprint Review | [COMPLETAR: enlace] |
 | About the Team | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-av2.mp4` | Presentación del equipo WASD y de su forma de trabajo; enlazado también desde la sección About the Team del Landing Page | [COMPLETAR: enlace] |
-| Entrevistas de validación | `upc-pre-202620-1acc0238-13984-qlic-validation-av2.mp4` | 4.3.2. Registro de Entrevistas | [COMPLETAR: enlace] |
-| App Validation | `upc-pre-202620-1acc0238-13984-wasd-appvalidation-tb2.mp4` | 5.1.2. Video App Validation | [COMPLETAR: enlace] |
-| About the Product | `upc-pre-202620-1acc0238-13984-wasd-abouttheproduct-tb2.mp4` | 5.1.3. Video About-the-Product | [COMPLETAR: enlace] |
-| About the Team (versión final) | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-tb2.mp4` | 5.1.4. Video About-the-Team | [COMPLETAR: enlace] |
+| Entrevistas de validación | `upc-pre-202620-1acc0238-13984-qlic-validation-av2.mp4` | 4.3.2. Registro de Entrevistas | https://acortar.link/00Av6A · https://youtu.be/OZZ3BLNWCSU |
+| App Validation | `upc-pre-202620-1acc0238-13984-wasd-appvalidation-tb2.mp4` | 5.1.2. Video App Validation | Videos de las sesiones de validación (4.3.2) |
+| About the Product | `upc-pre-202620-1acc0238-13984-wasd-abouttheproduct-tb2.mp4` | 5.1.3. Video About-the-Product | https://acortar.link/wtBfPE |
+| About the Team (versión final) | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-tb2.mp4` | 5.1.4. Video About-the-Team | https://acortar.link/3gsrgu |
 
 <div style="page-break-before: always;"></div>
 
