@@ -1885,6 +1885,36 @@ Al cierre del Sprint la suite del API se ejecutó con `gradlew clean test` sin f
 
 #### 4.2.3.6. Execution Evidence for Sprint Review
 
+Las siguientes evidencias se capturaron durante el recorrido de la aplicación Android nativa instalada en un dispositivo físico. El recorrido utiliza datos de demostración de una cuenta de prueba y evidencia la integración con el API desplegado, desde el acceso hasta la configuración de los recursos de monitoreo.
+
+![Inicio de sesión y dashboard de Qlic en Android](../images/sprint3/mobile-auth-dashboard.png)
+
+*Figura 4.25.* Pantallas de bienvenida y dashboard con consumo, caudal, presión y alertas activas.
+
+![Locales, Water Points y resumen del dashboard](../images/sprint3/mobile-locations-dashboard.png)
+
+*Figura 4.26.* Selector de locales y Water Points, seguido del dashboard con telemetría y estado de los dispositivos.
+
+![Reportes de consumo y alertas](../images/sprint3/mobile-reports-alerts.png)
+
+*Figura 4.27.* Reporte de consumo del periodo, comparación con el periodo anterior y listado de alertas de fuga.
+
+![Soporte, perfil y acceso compartido](../images/sprint3/mobile-support-profile-access.png)
+
+*Figura 4.28.* Registro de incidencias, perfil de la cuenta y pantalla de gestión del acceso compartido.
+
+![Dispositivos y tanques](../images/sprint3/mobile-devices-tanks.png)
+
+*Figura 4.29.* Administración de dispositivos conectados y consulta del nivel de los tanques registrados.
+
+![Planes y visita técnica](../images/sprint3/mobile-plans.png)
+
+*Figura 4.30.* Catálogo de planes, contratación o cambio de plan y solicitud de visita técnica.
+
+![Configuración de dispositivos y alertas](../images/sprint3/mobile-device-alert-settings.png)
+
+*Figura 4.31.* Asignación de dispositivos a Water Points, preferencias de notificación y configuración de umbrales de consumo.
+
 #### 4.2.3.7. Services Documentation Evidence for Sprint Review
 
 En el Sprint 3 el RESTful API completó el alcance del Product Backlog. Se agregaron los recursos de locales, Water Points, panel de monitoreo, reportes de consumo, tanques, notificaciones push y catálogo de planes, y se ampliaron los de dispositivos, lecturas e incidencias. La especificación OpenAPI 3 se sigue generando desde el código fuente con springdoc-openapi y se publica en Swagger UI. La versión desplegada al cierre del Sprint es la **v1.5.0**, con **84 operaciones** organizadas en 21 grupos.
@@ -1965,39 +1995,39 @@ Las siguientes capturas muestran la documentación publicada y la ejecución de 
 
 ![Swagger UI de la versión v1.5.0](../images/sprint3/swagger-overview.png)
 
-*Figura 4.25.* Swagger UI del RESTful API en la versión v1.5.0, con los grupos de endpoints del Sprint 3.
+*Figura 4.32.* Swagger UI del RESTful API en la versión v1.5.0, con los grupos de endpoints del Sprint 3.
 
 ![Ejecución del panel de monitoreo en Swagger UI](../images/sprint3/swagger-dashboard.png)
 
-*Figura 4.26.* Respuesta de `GET /api/v1/monitoring/dashboard` con el consumo, el caudal, la presión y el estado de los dispositivos.
+*Figura 4.33.* Respuesta de `GET /api/v1/monitoring/dashboard` con el consumo, el caudal, la presión y el estado de los dispositivos.
 
 ![Ejecución del reporte del periodo en Swagger UI](../images/sprint3/swagger-report.png)
 
-*Figura 4.27.* Respuesta de `GET /api/v1/consumption/reports/period` con el consumo por Water Point, el costo estimado y las recomendaciones de ahorro.
+*Figura 4.34.* Respuesta de `GET /api/v1/consumption/reports/period` con el consumo por Water Point, el costo estimado y las recomendaciones de ahorro.
 
 ![Ejecución del detalle de un tanque en Swagger UI](../images/sprint3/swagger-tank.png)
 
-*Figura 4.28.* Respuesta de `GET /api/v1/tanks/{tankId}` con el nivel actual y la predicción de reabastecimiento.
+*Figura 4.35.* Respuesta de `GET /api/v1/tanks/{tankId}` con el nivel actual y la predicción de reabastecimiento.
 
 ![Historial de lecturas en Swagger UI](../images/sprint3/swagger-readings.png)
 
-*Figura 4.29.* Respuesta de `GET /api/v1/consumption-readings` con las lecturas del periodo, su caudal y su presión.
+*Figura 4.36.* Respuesta de `GET /api/v1/consumption-readings` con las lecturas del periodo, su caudal y su presión.
 
 ![Registro de una lectura en Swagger UI](../images/sprint3/swagger-reading-post.png)
 
-*Figura 4.30.* Registro de una lectura con `POST /api/v1/consumption-readings` y su respuesta 201.
+*Figura 4.37.* Registro de una lectura con `POST /api/v1/consumption-readings` y su respuesta 201.
 
 ![Activación del modo demostración en Swagger UI](../images/sprint3/swagger-simulation.png)
 
-*Figura 4.31.* Respuesta de `PUT /api/v1/devices/{id}/simulation` con el escenario `LEAK` activado.
+*Figura 4.38.* Respuesta de `PUT /api/v1/devices/{id}/simulation` con el escenario `LEAK` activado.
 
 ![Sesión del miembro sobre la cuenta compartida en Swagger UI](../images/sprint3/swagger-session.png)
 
-*Figura 4.32.* Respuesta de `POST /api/v1/accounts/{accountId}/sessions` con el token y el permiso del miembro.
+*Figura 4.39.* Respuesta de `POST /api/v1/accounts/{accountId}/sessions` con el token y el permiso del miembro.
 
 ![Ejemplo de error documentado en Swagger UI](../images/sprint3/swagger-error-example.png)
 
-*Figura 4.33.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
+*Figura 4.40.* Ejemplo de respuesta de error en formato Problem Details documentado para una operación.
 
 **Commits relacionados con la documentación de servicios**
 
@@ -2064,15 +2094,19 @@ Al iniciar, la v1.5.0 elimina la restricción `CHECK` que Hibernate había cread
 
 ![Releases y tags del RESTful API en GitHub](../images/sprint3/github-tags.png)
 
-*Figura 4.34.* Tags de versión del repositorio `qlic-backend-api`.
+*Figura 4.41.* Tags de versión del repositorio `qlic-backend-api`.
 
 ![ultimo-deploy-render.png](../images/sprint3/ultimo-deploy-render.png)
 
-*Figura 4.35.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
+*Figura 4.42.* Historial de despliegues del servicio `qlic-backend-api` en Render con la versión v1.5.0.
 
 ![Versión publicada en Swagger UI](../images/sprint3/swagger-version.png)
 
-*Figura 4.36.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
+*Figura 4.43.* Swagger UI mostrando la versión v1.5.0 del RESTful API.
+
+![Instalación de Qlic desde Firebase App Distribution](../images/sprint3/firebase-app-distribution-installation.jpeg)
+
+*Figura 4.44.* Instalación de la aplicación Android Qlic distribuida mediante Firebase App Distribution en un dispositivo físico.
 
 #### 4.2.3.9. Team Collaboration Insights during Sprint
 
@@ -2090,23 +2124,23 @@ Durante el Sprint 3 el equipo trabajó en paralelo sobre cinco repositorios, coo
 
 ![GitHub Insights del RESTful API en el Sprint 3](../images/sprint3/insights-backend.png)
 
-*Figura 4.37.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
+*Figura 4.45.* Contribuciones al repositorio `qlic-backend-api` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Android en el Sprint 3](../images/sprint3/insights-kotlin.png)
 
-*Figura 4.38.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
+*Figura 4.46.* Contribuciones al repositorio `qlic-fronted-kotlin` durante el Sprint 3.
 
 ![GitHub Insights de la aplicación Flutter en el Sprint 3](../images/sprint3/insights-flutter.png)
 
-*Figura 4.39.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
+*Figura 4.47.* Contribuciones al repositorio `qlic-fronted-flutter` durante el Sprint 3.
 
 ![GitHub Insights del Landing Page en el Sprint 3](../images/sprint3/insights-landing.png)
 
-*Figura 4.40.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
+*Figura 4.48.* Contribuciones al repositorio `qlic-landing-page` durante el Sprint 3.
 
 ![GitHub Insights del informe en el Sprint 3](../images/sprint3/insights-report.png)
 
-*Figura 4.41.* Contribuciones al repositorio del informe durante el Sprint 3.
+*Figura 4.49.* Contribuciones al repositorio del informe durante el Sprint 3.
 
 **Interpretación.** Cada producto mantuvo un responsable principal. Alessandro completó los bounded contexts restantes del RESTful API, sus releases y la mayor parte de la documentación del informe. Aaron integró el API del Sprint 3 en la aplicación Android y renovó el Landing Page. Sebasthian construyó la navegación y las pantallas de alertas y dispositivos de la aplicación Flutter, y Ayrton documentó la validación con el segmento de hogares. El número de commits del API es mayor porque cada funcionalidad se registró en un commit de implementación y otro de pruebas, y cada versión en un commit de release. Como en el Sprint 2, la actividad se concentró en los últimos días del periodo, del 24 al 27 de noviembre. Como oportunidad de mejora, la aplicación Flutter no registró cambios después del 17 de noviembre. Por eso, la integración de las funcionalidades de la v1.5.0 (sesión del miembro, notificaciones push y panel sin conexión) en las dos aplicaciones queda como prioridad para el cierre del Sprint.
 
