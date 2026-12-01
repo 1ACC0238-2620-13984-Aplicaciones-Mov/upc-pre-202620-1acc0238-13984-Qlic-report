@@ -2343,7 +2343,29 @@ No están incluidas en esta versión de la evaluación las siguientes tareas: **
 | Inclusive Design | Proporciona experiencias comparables · Texto alternativo en imágenes · Contraste y tamaño de los elementos táctiles · Considera distintas situaciones de uso |
 | Information Architecture | Is it findable? · Is it usable? · Etiquetas claras (Labelling) · Navegación coherente |
 
-### 4.3.4 Video About-The-Team
+### 4.3.4 Video About-the-Product
+
+El video **About-the-Product** está dirigido tanto a los visitantes del **Landing Page** interesados en comprender el modelo de negocio y la propuesta de valor de **Qlic**, como a los **jefes de hogar y administradores de PYMES** que utilizan nuestras aplicaciones móviles para prevenir fugas y optimizar su consumo hídrico. Manteniendo el tono cercano, confiable y preventivo que caracteriza la identidad de la marca, la pieza audiovisual presenta la problemática del desperdicio silencioso de agua, explica nuestros planes de suscripción (Hogar y PYME) y demuestra el flujo operativo completo de la solución: vinculación de sensores IoT mediante código QR, monitoreo en tiempo real de caudal, presión y nivel de tanques, detección automática de anomalías con notificaciones push inmediatas y recomendaciones accionables para atender alertas. Asimismo, incorpora el testimonio positivo de un usuario participante en nuestras entrevistas de validación, quien destaca la utilidad de recibir alertas tempranas y visualizar el gasto estimado en soles para evitar sobrecostos.
+
+* **Duración total (Timing):** `00:01:10`
+* **Enlace en OneDrive (repositorio del docente):** `https://acortar.link/wtBfPE`
+* **Enlace en YouTube (incrustado en Landing Page):** `https://www.youtube.com/watch?v=7ZnbcNBncN8`
+
+#### Pauta de secuencias del video
+
+| Tiempo de inicio (`hh:mm:ss`) | Sección / Escena                                | Descripción del contenido                                                                                                                                    |
+|:-----------------------------:|:------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|          `00:00:00`           | **Propuesta de valor y problemática**           | Presentación de Qlic, impacto de las fugas internas en hogares y PYMES, y explicación clara del modelo de negocio y planes disponibles.                      |
+|          `00:00:15`           | **Onboarding y vinculación de dispositivos**    | Demostración del registro de cuenta, aceptación de términos y escaneo de código QR para vincular sensores IoT a puntos de agua y tanques.                    |
+|          `00:00:30`           | **Monitoreo, simulación de fuga y alerta push** | Visualización del dashboard en tiempo real, disparo de flujo anómalo, recepción de notificación push en el móvil y atención de la alerta con guía de cierre. |
+|          `00:00:50`           | **Testimonio positivo de validación**           | Intervención de usuario entrevistado destacando la facilidad de uso de la aplicación y el ahorro frente a fugas no detectadas.                               |
+|          `00:01:10`           | **Cierre y llamado a la acción**                | Resumen de beneficios clave, invitación a visitar el Landing Page y descarga de la aplicación móvil.                                                         |
+
+*Tabla 4.34. Pauta de secuencias de contenido del video About-the-Product.*
+
+![product-video.png](../images/sprint3/product-video.png)
+
+### 4.3.5 Video About-The-Team
 
 El video **About-The-Team** presenta a los cuatro integrantes de la startup **WASD** (estudiantes de la carrera de Ingeniería de Software) y resume el proceso colaborativo desarrollado a lo largo del ciclo para concebir, diseñar, implementar y validar **Qlic**. La pieza audiovisual combina escenas de sesiones reales de planificación, seguimiento ágil de Sprints en Trello, desarrollo sobre los repositorios en GitHub y testimonios individuales ante cámara, donde cada miembro detalla las actividades ejecutadas, las competencias técnicas adquiridas y el logro del **ABET Student Outcome 7** mediante aprendizaje autónomo y continuo.
 
@@ -2359,6 +2381,6 @@ El video **About-The-Team** presenta a los cuatro integrantes de la startup **WA
 |          `00:03:13`           | **Testimonio: Condori Lozano, Alessandro Ramiro** | Exposición ante cámara sobre el diseño UI/UX (wireframes, mock-ups y prototipos), desarrollo de la aplicación multiplataforma en Flutter y ejecución de entrevistas de validación con usuarios.                                   |
 |          `00:05:54`           | **Testimonio: Conde Huashuayo, Sebasthian Alex**  | Exposición ante cámara sobre la arquitectura del backend, implementación de seguridad JWT e IAM, despliegue continuo en Render con PostgreSQL, documentación OpenAPI/Swagger y consolidación del informe.                         |
 
-*Tabla 4.34. Pauta de secuencias de contenido del video About-The-Team.*
+*Tabla 4.35. Pauta de secuencias de contenido del video About-The-Team.*
 
 ![collage.png](../images/sprint3/collage.png)
