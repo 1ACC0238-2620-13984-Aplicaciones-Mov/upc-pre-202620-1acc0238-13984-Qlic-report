@@ -2342,3 +2342,23 @@ No están incluidas en esta versión de la evaluación las siguientes tareas: **
 | Usability | Visibilidad del estado del sistema · Coincidencia con el mundo real · Libertad y control del usuario · Consistencia y estándares · Prevención de errores · Reconocer antes que recordar · Ayuda para reconocer y corregir errores |
 | Inclusive Design | Proporciona experiencias comparables · Texto alternativo en imágenes · Contraste y tamaño de los elementos táctiles · Considera distintas situaciones de uso |
 | Information Architecture | Is it findable? · Is it usable? · Etiquetas claras (Labelling) · Navegación coherente |
+
+### 4.3.4 Video About-The-Team
+
+El video **About-The-Team** presenta a los cuatro integrantes de la startup **WASD** (estudiantes de la carrera de Ingeniería de Software) y resume el proceso colaborativo desarrollado a lo largo del ciclo para concebir, diseñar, implementar y validar **Qlic**. La pieza audiovisual combina escenas de sesiones reales de planificación, seguimiento ágil de Sprints en Trello, desarrollo sobre los repositorios en GitHub y testimonios individuales ante cámara, donde cada miembro detalla las actividades ejecutadas, las competencias técnicas adquiridas y el logro del **ABET Student Outcome 7** mediante aprendizaje autónomo y continuo.
+
+* **Enlace en Microsoft Stream:** `https://acortar.link/3gsrgu`
+
+#### Pauta de secuencias del video
+
+| Tiempo de inicio (`hh:mm:ss`) | Sección / Escena                                  | Descripción del contenido                                                                                                                                                                                                         |
+|:-----------------------------:|:--------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|          `00:00:00`           | **Introducción y presentación de WASD**           | Apertura con identidad visual de Qlic, voz en off sobre el propósito del equipo y escenas de trabajo colaborativo en Discord, Trello y GitHub.                                                                                    |
+|          `00:01:08`           | **Testimonio: Avila Palacios, Aaron Alexander**   | Exposición ante cámara sobre el liderazgo en planificación, diseño e implementación del Landing Page, desarrollo core de la app Android (Kotlin) y configuración de Firebase App Distribution.                                    |
+|          `00:02:04`           | **Testimonio: Briceño Llanos, Ayrton Omar**       | Exposición ante cámara sobre el desarrollo de los bounded contexts de monitoreo, alertas y suscripciones en el RESTful API, pantallas de cuenta en Android Kotlin, automatización BDD con Cucumber y logro del Student Outcome 7. |
+|          `00:03:13`           | **Testimonio: Condori Lozano, Alessandro Ramiro** | Exposición ante cámara sobre el diseño UI/UX (wireframes, mock-ups y prototipos), desarrollo de la aplicación multiplataforma en Flutter y ejecución de entrevistas de validación con usuarios.                                   |
+|          `00:05:54`           | **Testimonio: Conde Huashuayo, Sebasthian Alex**  | Exposición ante cámara sobre la arquitectura del backend, implementación de seguridad JWT e IAM, despliegue continuo en Render con PostgreSQL, documentación OpenAPI/Swagger y consolidación del informe.                         |
+
+*Tabla 4.34. Pauta de secuencias de contenido del video About-The-Team.*
+
+![collage.png](../images/sprint3/collage.png)
