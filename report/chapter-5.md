@@ -2,14 +2,173 @@
 
 ## 5.1. Conclusiones
 
-1. Qlic responde de manera integral a la problemática de detección tardía de fugas e invisibilidad del consumo de agua en hogares y PYMES de Lima Metropolitana, transformando lecturas de telemetría en alertas accionables con estimación económica en tiempo real.
-2. El análisis competitivo de referentes globales (Badger Meter, Itron, OptiRTC y Wint) permitió identificar capacidades críticas de medición inteligente y respuesta ante fugas, adaptándolas al contexto local mediante una arquitectura accesible, escalable y centrada en la experiencia móvil.
-3. La arquitectura backend diseñada bajo Clean Architecture y Tactical Domain-Driven Design (DDD) con Spring Boot y Kotlin demostró alta modularidad y mantenibilidad, permitiendo escalar sin fricción desde el monitoreo básico de dispositivos hacia la gestión avanzada de umbrales, preferencias de notificación, destinatarios autorizados y ciclo de vida completo de suscripciones.
-4. La implementación del 100% de los Bounded Contexts de Alerting (US15 a US20), Device Monitoring (US10 a US12) y Subscriptions (US31 a US34) valida la viabilidad técnica del modelo de negocio SaaS/IoT propuesto, cubriendo desde el periodo de prueba gratuito único hasta la facturación recurrente y el control de acceso por niveles de plan.
-5. La suite automatizada de pruebas unitarias y de aceptación en JUnit 5 alcanzó un 100% de casos exitosos (pass rate), garantizando que las reglas de negocio críticas —como el cálculo automático de umbrales sobre línea base, la supresión de falsas alarmas y la vigencia post-cancelación— operen con total exactitud antes de su consumo en clientes móviles.
-6. La contenerización multi-etapa con Docker (OpenJDK 24) y el despliegue continuo en la nube sobre Render junto con PostgreSQL y OpenAPI/Swagger UI consolidan una infraestructura de producción interoperable y documentada bajo estándares industriales.
+### 5.1.1. Conclusiones y recomendaciones
 
-## 5.2. Bibliografía
+**Conclusiones**
+
+1. **Sobre el problema.** El Problem Statement planteaba que los responsables de PYMES y hogares de Lima solo advierten un consumo anormal cuando llega el recibo o cuando el daño ya es visible. Qlic responde a ese problema evaluando automáticamente cada lectura del medidor contra el umbral de su Water Point y notificando por push a todas las personas de la cuenta cuando el exceso se sostiene, sin que el usuario tenga que revisar la aplicación. Las sesiones de validación con el segmento de hogares confirmaron el punto de partida del problema: los participantes detectaban las anomalías solo por una facturación elevada o por humedad en las paredes; uno de ellos pagó durante dos meses recibos casi duplicados por una fuga silenciosa en el inodoro que tardó un fin de semana en ubicar. Ambos valoraron recibir la alerta con la ubicación del problema y recomendaciones aunque estuvieran fuera de casa.
+2. **Sobre los assumptions de usuario y de negocio.** Se confirmaron los supuestos de que el usuario prefiere un registro simple del dispositivo y una lectura visual del consumo: el primer participante calificó la facilidad de uso con 7 de 7, identificó por sí mismo el plan adecuado para su vivienda en el Landing Page y manifestó su disposición a contratar el servicio; el segundo afirmó que contrataría el plan básico y que pasaría al avanzado si le muestra el gasto diario. Se confirmó también el supuesto de que más de una persona del hogar participa en las decisiones, porque el segundo participante pidió que las alertas lleguen también a su esposa. Aparecieron factores no previstos en los Business Assumptions: el costo de instalación del sensor, el precio del servicio y la precisión percibida de las alertas condicionan la decisión de compra, y deben comunicarse junto con el precio del plan.
+3. **Sobre las hipótesis y sus criterios de éxito.** Los criterios de validación de las cinco hipótesis se expresan en métricas de uso posteriores al lanzamiento, como la retención anual, la atención de incidentes en menos de 24 horas, la reducción del consumo a los tres meses o el enlace de dispositivos en menos de 10 minutos. No pueden confirmarse dentro del ciclo académico, pero el producto ya registra buena parte de los datos necesarios para medirlas: cada alerta guarda su momento de detección, su estado y la acción con que se atendió (Hipótesis 2), los reportes comparan el consumo entre periodos (Hipótesis 3), los tanques registran su historial de nivel y la predicción de reabastecimiento (Hipótesis 4), y el registro por QR con asignación al Water Point permite medir el tiempo de instalación (Hipótesis 5).
+4. **Sobre el producto implementado.** Al cierre del Sprint 3 el RESTful API cubre todas las historias del Product Backlog que requieren servicios (US05 a US38 y las historias técnicas TS01 a TS07) en siete bounded contexts, con 84 operaciones documentadas en OpenAPI y desplegadas en Render en la versión v1.5.0. Las aplicaciones Android nativa y Flutter consumen el mismo API, y el Landing Page muestra los planes leídos del API y el video About-the-Product.
+5. **Sobre la arquitectura.** El diseño con Domain-Driven Design y eventos de dominio permitió agregar capacidades transversales sin modificar los contextos existentes: la detección automática de fugas, el aviso de medidor desconectado y las notificaciones push se incorporaron como reacciones a eventos publicados por Device Monitoring y Alerting. La cuenta tomada del token y los permisos `OWNER`, `OPERATOR` y `VIEWER` resolvieron el acceso compartido entre los miembros de un hogar o de un negocio.
+6. **Sobre la calidad.** La suite de pruebas unitarias, de integración y de aceptación en Gherkin, ejecutada con Cucumber en cada build, permitió publicar cinco releases del API en el Sprint 3 sin romper las funcionalidades de los Sprints anteriores. El modo demostración de los medidores hizo posible validar el flujo completo de detección, notificación y atención de una fuga sin hardware físico.
+7. **Sobre el proceso.** Scrum con tres Sprints, GitFlow, Conventional Commits y el tablero de Trello dieron trazabilidad entre las historias, las tareas, los commits y las releases. La principal dificultad fue la concentración de la integración de las aplicaciones en los últimos días de cada Sprint, que redujo el tiempo disponible para las sesiones de validación.
+
+**Recomendaciones**
+
+1. Completar la validación con al menos tres participantes por segmento, con prioridad en PYMES y comercios locales, y contrastar sus resultados con los User Personas y los Journey Maps del segmento.
+2. Comunicar en el Landing Page y en los planes el costo de instalación del sensor, o evaluar incluirlo en el plan, porque junto con el precio del servicio fue lo que más condicionó la intención de compra.
+3. Atender los hallazgos de la evaluación heurística (4.3.3): mostrar el gasto en soles en el panel principal, hacer visible desde la alerta la opción de compartirla con otra persona del hogar y simplificar los datos técnicos del panel en el plan Hogar.
+4. Realizar un piloto con medidores físicos en un hogar y en una PYME para medir los criterios de éxito de las hipótesis con datos reales de uso. Para la Hipótesis 2, registrar además el momento en que se atiende cada alerta, de modo que el tiempo entre la detección y la atención se calcule directamente.
+5. Distribuir la integración de las aplicaciones a lo largo de cada Sprint e integrar con mayor frecuencia los archivos compartidos del informe, para evitar acumular el trabajo al cierre de las entregas.
+6. Antes de un lanzamiento comercial, incorporar al API límites de solicitudes por usuario, monitoreo de errores en producción y un plan del servicio de hosting que no suspenda el servidor por inactividad.
+
+### 5.1.2. Video App Validation
+
+En esta sección se documenta la evaluación de la aplicación móvil de Qlic mediante pruebas con usuarios de los segmentos objetivo. La aplicación Android se distribuye a los participantes con **Firebase App Distribution**, lo que permite instalar la versión de prueba en el celular de cada participante sin publicarla en Google Play y recoger su retroalimentación antes del lanzamiento. Las sesiones siguen el diseño de la sección 4.3.1 (tareas T1 a T4 sobre los flujos F1, F2 y F3) y los problemas encontrados se clasifican con el formato de evaluación según heurísticas de la sección 4.3.3.
+
+| Campo | Registro |
+|---|---|
+| Videos | Un video por sesión, registrados en 4.3.2. Registro de Entrevistas |
+| Distribución de la aplicación | Firebase App Distribution (APK de release de la aplicación Android) |
+| Participantes | 2 del segmento Hogares y familias: Diego Alonso Guzmán Vera y Dick Isuiza. Las sesiones del segmento PYMES y comercios locales quedan pendientes. |
+| Duración | 02:56 (Diego Alonso Guzmán Vera) y 09:40 (Dick Isuiza) |
+| Enlaces | Diego Alonso Guzmán Vera: https://acortar.link/00Av6A · Dick Isuiza: https://youtu.be/OZZ3BLNWCSU |
+
+![Cuadro de la sesión de validación con Dick Isuiza](../images/interviews/entrevista-validacion-dick.png)
+
+*Figura 5.1.* Cuadro de la sesión de validación con Dick Isuiza.
+
+**Resumen de la validación.** Los dos participantes del segmento de hogares comprendieron la propuesta de Qlic desde el Landing Page, identificaron un plan adecuado para su vivienda y confirmaron que solo advertían las fugas por el recibo o por daños visibles. Valoraron el registro del sensor por código QR, la organización del Dashboard y, sobre todo, la alerta de fuga con la ubicación del problema, su urgencia y la recomendación para actuar; el primer participante calificó la facilidad de uso con 7 de 7. Los principales hallazgos fueron que la opción de compartir las alertas con otra persona del hogar no resultó visible, que el gasto en soles no aparece en el panel principal, que el panel muestra datos técnicos innecesarios para un hogar y que el costo de instalación no se informa en los planes. Estos hallazgos se detallan con su severidad y su recomendación en 4.3.3 y orientan las recomendaciones de 5.1.1.
+
+### 5.1.3. Video About-the-Product
+
+El video **About-the-Product** está dirigido tanto a los visitantes del **Landing Page** interesados en comprender el modelo de negocio y la propuesta de valor de **Qlic**, como a los **jefes de hogar y administradores de PYMES** que utilizan nuestras aplicaciones móviles para prevenir fugas y optimizar su consumo hídrico. Manteniendo el tono cercano, confiable y preventivo que caracteriza la identidad de la marca, la pieza audiovisual presenta la problemática del desperdicio silencioso de agua, explica nuestros planes de suscripción (Hogar y PYME) y demuestra el flujo operativo completo de la solución: vinculación de sensores IoT mediante código QR, monitoreo en tiempo real de caudal, presión y nivel de tanques, detección automática de anomalías con notificaciones push inmediatas y recomendaciones accionables para atender alertas. Asimismo, incorpora el testimonio positivo de un usuario participante en nuestras entrevistas de validación, quien destaca la utilidad de recibir alertas tempranas y visualizar el gasto estimado en soles para evitar sobrecostos.
+
+*Pauta de secuencias de contenido.*
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+|---|---|---|
+| `00:00:00` | **Propuesta de valor y problemática** | Presentación de Qlic, impacto de las fugas internas en hogares y PYMES, y explicación clara del modelo de negocio y planes disponibles. |
+| `00:00:15` | **Onboarding y vinculación de dispositivos** | Demostración del registro de cuenta, aceptación de términos y escaneo de código QR para vincular sensores IoT a puntos de agua y tanques. |
+| `00:00:30` | **Monitoreo, simulación de fuga y alerta push** | Visualización del dashboard en tiempo real, disparo de flujo anómalo, recepción de notificación push en el móvil y atención de la alerta con guía de cierre. |
+| `00:00:50` | **Testimonio positivo de validación** | Intervención de usuario entrevistado destacando la facilidad de uso de la aplicación y el ahorro frente a fugas no detectadas. |
+| `00:01:10` | **Cierre y llamado a la acción** | Resumen de beneficios clave, invitación a visitar el Landing Page y descarga de la aplicación móvil. |
+
+| Campo | Registro |
+|---|---|
+| Archivo | `upc-pre-202620-1acc0238-13984-wasd-abouttheproduct-tb2.mp4` |
+| Duración | 01:10 |
+| Enlace (OneDrive) | https://acortar.link/wtBfPE |
+| Enlace (YouTube, incrustado en el Landing Page) | https://www.youtube.com/watch?v=7ZnbcNBncN8 |
+
+![Cuadro del video About-the-Product](../images/sprint3/product-video.png)
+
+*Figura 5.2.* Cuadro representativo del video About-the-Product.
+
+### 5.1.4. Video About-the-Team
+
+El video **About-the-Team** presenta a los cuatro integrantes de la startup **WASD** (estudiantes de la carrera de Ingeniería de Software) y resume el proceso colaborativo desarrollado a lo largo del ciclo para concebir, diseñar, implementar y validar **Qlic**. La pieza audiovisual combina escenas de sesiones reales de planificación, seguimiento ágil de Sprints en Trello, desarrollo sobre los repositorios en GitHub y testimonios individuales ante cámara, donde cada miembro detalla las actividades ejecutadas, las competencias técnicas adquiridas y el logro del **ABET Student Outcome 7** mediante aprendizaje autónomo y continuo.
+
+*Pauta de secuencias de contenido.*
+
+| Inicio (hh:mm:ss) | Sección | Contenido |
+|---|---|---|
+| `00:00:00` | **Introducción y presentación de WASD** | Apertura con identidad visual de Qlic, voz en off sobre el propósito del equipo y escenas de trabajo colaborativo en Discord, Trello y GitHub. |
+| `00:01:08` | **Testimonio: Avila Palacios, Aaron Alexander** | Exposición ante cámara sobre el liderazgo en planificación, diseño e implementación del Landing Page, desarrollo core de la app Android (Kotlin) y configuración de Firebase App Distribution. |
+| `00:02:04` | **Testimonio: Briceño Llanos, Ayrton Omar** | Exposición ante cámara sobre el desarrollo de los bounded contexts de monitoreo, alertas y suscripciones en el RESTful API, pantallas de cuenta en Android Kotlin, automatización BDD con Cucumber y logro del Student Outcome 7. |
+| `00:03:13` | **Testimonio: Condori Lozano, Alessandro Ramiro** | Exposición ante cámara sobre la arquitectura del backend, implementación de seguridad JWT e IAM, despliegue continuo en Render con PostgreSQL, documentación OpenAPI/Swagger y consolidación del informe. |
+| `00:05:54` | **Testimonio: Conde Huashuayo, Sebasthian Alex** | Exposición ante cámara sobre el diseño UI/UX (wireframes, mock-ups y prototipos), desarrollo de la aplicación multiplataforma en Flutter y ejecución de entrevistas de validación con usuarios. |
+
+| Campo | Registro |
+|---|---|
+| Archivo | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-tb2.mp4` |
+| Enlace (Microsoft Stream) | https://acortar.link/3gsrgu |
+
+![Cuadro del video About-the-Team](../images/sprint3/collage.png)
+
+*Figura 5.3.* Cuadro representativo del video About-the-Team.
+
+<div style="page-break-before: always;"></div>
+
+## 5.2. Glosario
+
+En esta sección se definen los términos clave del informe, agrupados por ámbito, para que lectores técnicos y no técnicos compartan el mismo significado. Los términos del dominio de Qlic se detallan con mayor amplitud en el Ubiquitous Language de la sección 2.3.6.
+
+*Dominio del negocio*
+
+| Término | Definición |
+|---|---|
+| Alerta de fuga | Aviso que Qlic emite cuando el caudal de un Water Point supera su umbral de forma sostenida, con su urgencia, el volumen y el costo estimados y la acción recomendada. |
+| Caudal | Volumen de agua que circula por un punto en un intervalo de tiempo, expresado en litros por minuto. |
+| Línea base | Consumo habitual de un Water Point, a partir del cual se calcula el umbral automático de las alertas. |
+| Medidor inteligente (dispositivo IoT) | Sensor que mide el consumo, el caudal y la presión de un punto de la red de agua y envía sus lecturas a Qlic por internet. |
+| Presión | Fuerza del agua en la tubería, expresada en bar. |
+| PYME | Pequeña y mediana empresa; en Qlic, negocios como restaurantes, lavanderías o talleres que dependen del agua para operar. |
+| Tanque | Depósito de agua del inmueble cuyo nivel Qlic monitorea para avisar cuando baja del nivel crítico y predecir cuándo se agotará. |
+| Umbral de consumo | Límite de litros por hora a partir del cual el consumo de un Water Point se considera anómalo; puede definirlo el suscriptor o calcularlo el sistema. |
+| Water Point (punto de agua) | Lugar del inmueble donde se mide el consumo, como la cocina, un baño, el jardín o la línea principal. |
+
+*Experiencia de usuario y Lean UX*
+
+| Término | Definición |
+|---|---|
+| Evaluación heurística | Revisión de una interfaz con base en principios reconocidos de usabilidad, arquitectura de información y diseño inclusivo, que clasifica cada problema según su severidad. |
+| Hypothesis Statement | Enunciado verificable que relaciona una funcionalidad con el resultado que se espera lograr en un segmento, y el criterio con el que se confirmará. |
+| Lean UX | Enfoque de diseño que formula supuestos e hipótesis y los valida con usuarios en ciclos cortos, en lugar de producir documentación extensa. |
+| Needfinding | Proceso de descubrir las necesidades reales de los usuarios a partir de entrevistas y observación. |
+| User Flow | Secuencia de pantallas y acciones que sigue un usuario para cumplir un objetivo en la aplicación. |
+| User Persona | Arquetipo de usuario construido a partir de las entrevistas, que representa los objetivos, frustraciones y hábitos de un segmento. |
+| Wireframe, mock-up y prototipo | Representaciones de una interfaz con fidelidad creciente: estructura sin estilo visual, diseño visual estático y simulación navegable. |
+
+*Ingeniería de software y Domain-Driven Design*
+
+| Término | Definición |
+|---|---|
+| Aggregate | Conjunto de objetos de dominio que se modifica como una unidad y protege sus reglas de negocio. |
+| Anti-Corruption Layer (ACL) | Capa que traduce la información de un bounded context al modelo de otro, para que no dependan de sus modelos internos. |
+| Bounded Context | Límite dentro del cual un modelo de dominio y su lenguaje tienen un significado único; en Qlic, por ejemplo, Alerting o Subscriptions. |
+| C4 Model | Notación para representar la arquitectura de software en cuatro niveles: contexto, contenedores, componentes y código. |
+| Domain-Driven Design (DDD) | Enfoque de diseño de software que organiza el código alrededor del dominio del negocio y de su lenguaje. |
+| EventStorming | Técnica colaborativa para descubrir el dominio a partir de los eventos que ocurren en él. |
+| Ubiquitous Language | Lenguaje común entre el equipo y el negocio que se usa igual en las conversaciones, en los documentos y en el código. |
+
+*Desarrollo, pruebas y despliegue*
+
+| Término | Definición |
+|---|---|
+| APK | Archivo de instalación de una aplicación Android. |
+| Conventional Commits | Convención para redactar los mensajes de commit con un tipo y un alcance, por ejemplo `feat(alerting): ...`. |
+| Endpoint | Dirección de un RESTful API que, combinada con un método HTTP, expone una operación del servicio. |
+| ETag | Identificador de la versión de una respuesta HTTP que permite a la aplicación saber si la copia que guardó sigue vigente. |
+| Firebase App Distribution | Servicio de Google para distribuir versiones de prueba de una aplicación a un grupo de testers. |
+| Firebase Cloud Messaging (FCM) | Servicio de Google para enviar notificaciones push a los dispositivos móviles. |
+| Flutter | Framework de Google para crear aplicaciones multiplataforma desde un solo código en Dart. |
+| Gherkin | Lenguaje para describir escenarios de aceptación con la estructura Dado / Cuando / Entonces, usado en archivos `.feature`. |
+| GitFlow | Modelo de ramas de Git con `main`, `develop`, `feature/*`, `release/*` y `hotfix/*`. |
+| Jetpack Compose | Kit de herramientas de Android para construir interfaces de forma declarativa con Kotlin. |
+| JWT (JSON Web Token) | Token firmado que identifica al usuario de la sesión y la cuenta en la que trabaja, enviado en cada solicitud al API. |
+| Material Design 3 | Sistema de diseño de Google que define componentes, colores, tipografía y comportamiento de las interfaces. |
+| OpenAPI / Swagger UI | Especificación estándar para describir un RESTful API y la interfaz web que permite probar sus endpoints. |
+| Problem Details | Formato estándar (RFC 9457) para las respuestas de error de un API, con su título, estado, detalle y código. |
+| Render | Plataforma en la nube donde se despliegan el RESTful API y su base de datos PostgreSQL. |
+| RESTful API | Servicio web que expone recursos mediante URLs y métodos HTTP siguiendo los principios REST. |
+| Spring Boot | Framework para construir servicios web en la JVM; en Qlic se usa con Kotlin. |
+
+*Gestión ágil*
+
+| Término | Definición |
+|---|---|
+| LACX (Leadership-and-Collaboration Matrix) | Matriz que indica, por Sprint, qué integrante lidera y quiénes colaboran en cada aspecto del trabajo. |
+| Product Backlog | Lista priorizada de todas las historias que forman el producto. |
+| Sprint | Periodo de trabajo con un objetivo definido al final del cual se entrega un incremento del producto. |
+| Story Point | Unidad relativa con la que el equipo estima el esfuerzo de una historia. |
+| User Story, Technical Story y Spike | Requisito expresado desde el usuario, requisito técnico expresado desde el desarrollador e investigación acotada para reducir una incertidumbre técnica. |
+| Velocity | Cantidad de Story Points que el equipo completa en un Sprint. |
+
+<div style="page-break-before: always;"></div>
+
+## 5.3. Bibliografía
 
 Badger Meter. (s. f.). *Smart water solutions and BEACON Software as a Service (SaaS)*. Recuperado el 15 de septiembre de 2026, de https://www.badgermeter.com/
 
@@ -37,7 +196,7 @@ VMware. (2026). *Spring Boot Reference Documentation*. Spring IO. https://docs.s
 
 Wint Water Intelligence. (s. f.). *AI-powered water management and commercial leak mitigation*. Recuperado el 15 de septiembre de 2026, de https://wint.ai/
 
-### 5.2.1. Dominio de negocio y competidores
+### 5.3.1. Dominio de negocio y competidores
 
 Badger Meter. (s. f.). *BlueEdge Suite of Scalable Solutions*. https://www.badgermeter.com/blueedge/
 
@@ -59,7 +218,7 @@ Zipdo. (2025). *Water crisis statistics*. https://zipdo.co/water-crisis-statisti
 
 Wint. (s. f.). *Commercial Water Management & Leak Prevention Solutions*. https://wint.ai/
 
-### 5.2.2. Métodos y técnicas de ingeniería de software
+### 5.3.2. Métodos y técnicas de ingeniería de software
 
 Colegio de Ingenieros del Perú. (2018). *Código de ética del Colegio de Ingenieros del Perú*. https://www.cip.org.pe/publicaciones/reglamentosCNCD2018/codigo_de_etica_del_cip.pdf
 
@@ -101,7 +260,7 @@ Universidad Peruana de Ciencias Aplicadas. (2026). *Trabajo Final 1ACC0238 20262
 
 Wiggins, A. (s. f.). *The twelve-factor app: III. Config*. https://12factor.net/config
 
-### 5.2.3. Herramientas y documentación técnica
+### 5.3.3. Herramientas y documentación técnica
 
 Dart. (s. f.). *Effective Dart: Style*. https://dart.dev/effective-dart/style
 
@@ -141,7 +300,7 @@ springdoc. (s. f.). *springdoc-openapi*. https://springdoc.org/
 
 W3Schools. (s. f.). *HTML style guide and coding conventions*. https://www.w3schools.com/html/html5_syntax.asp
 
-## 5.3. Anexos
+## 5.4. Anexos
 
 Cada anexo inicia en una nueva página y se identifica con una letra mayúscula. Los anexos reúnen los recursos que, por su extensión o naturaleza, complementan el cuerpo del informe: recursos gráficos, videos de exposición, enlaces a los artefactos y productos, y los términos y condiciones del servicio.
 
@@ -172,16 +331,20 @@ En este anexo se registran los enlaces privados a los videos de exposición de c
 | AV1 | `upc-pre-202620-1acc0238-13984-wasd-expo-av1.mp4` | Startup Profile, Solution Profile, entrevistas, needfinding y diseño de la solución (Capítulos I y II) | [COMPLETAR: enlace al video de AV1] |
 | TB1 | `upc-pre-202620-1acc0238-13984-wasd-expo-tb1.mp4` | Solution UI/UX Design (Capítulo III) e implementación del Sprint 1 (Capítulo IV) | [COMPLETAR: enlace al video de TB1] |
 | AV2 | `upc-pre-202620-1acc0238-13984-wasd-expo-av2.mp4` | Implementación del Sprint 2 (Capítulo IV), Validation Interviews (4.3) y avance de las aplicaciones móviles | [COMPLETAR: enlace al video de AV2] |
+| TB2 | `upc-pre-202620-1acc0238-13984-wasd-expo-tb2.mp4` | Implementación del Sprint 3 (Capítulo IV), validación del producto (4.3), videos About-the-Product y About-the-Team, y conclusiones del ciclo | [COMPLETAR: enlace al video de TB2] |
 
 Adicionalmente, el informe referencia los siguientes videos de evidencia, también publicados en el OneDrive del curso:
 
 | Video | Archivo | Sección del informe | Enlace |
 |---|---|---|---|
-| Entrevistas de needfinding | `upc-pre-202620-1acc0238-13984-wasd-needfinding-av1.mp4` | 2.2.2. Registro de entrevistas | [COMPLETAR: enlace] |
+| Entrevistas de needfinding | `upc-pre-202620-1acc0238-13984-wasd-needfinding-av1.mp4` | 2.2.2. Registro de entrevistas | Un enlace por entrevista en 2.2.2 |
 | Navegación del prototipo | `upc-pre-202620-1acc0238-13984-wasd-prototypenavigation-tb1.mp4` | 3.1.4.5. Mobile Applications Prototyping | [COMPLETAR: enlace] |
 | Navegación del producto | `upc-pre-202620-1acc0238-13984-wasd-productnavigation-tb1.mp4` | 4.2.1.6. Execution Evidence for Sprint Review | [COMPLETAR: enlace] |
 | About the Team | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-av2.mp4` | Presentación del equipo WASD y de su forma de trabajo; enlazado también desde la sección About the Team del Landing Page | [COMPLETAR: enlace] |
-| Entrevistas de validación | `upc-pre-202620-1acc0238-13984-qlic-validation-av2.mp4` | 4.3.2. Registro de Entrevistas | [COMPLETAR: enlace] |
+| Entrevistas de validación | `upc-pre-202620-1acc0238-13984-qlic-validation-av2.mp4` | 4.3.2. Registro de Entrevistas | https://acortar.link/00Av6A · https://youtu.be/OZZ3BLNWCSU |
+| App Validation | `upc-pre-202620-1acc0238-13984-wasd-appvalidation-tb2.mp4` | 5.1.2. Video App Validation | Videos de las sesiones de validación (4.3.2) |
+| About the Product | `upc-pre-202620-1acc0238-13984-wasd-abouttheproduct-tb2.mp4` | 5.1.3. Video About-the-Product | https://acortar.link/wtBfPE |
+| About the Team (versión final) | `upc-pre-202620-1acc0238-13984-wasd-abouttheteam-tb2.mp4` | 5.1.4. Video About-the-Team | https://acortar.link/3gsrgu |
 
 <div style="page-break-before: always;"></div>
 

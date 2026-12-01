@@ -132,7 +132,7 @@ La investigación utilizará entrevistas semiestructuradas para conocer cómo lo
 | Segmento | Perfil de inclusión | Cantidad requerida | Exclusión | Modalidad sugerida |
 |---|---|---:|---|---|
 | **PYMES y comercios locales** | Propietario, administrador o responsable de operaciones/mantenimiento de una PYME que participa en decisiones sobre consumo o incidencias de agua. | **2 entrevistas registradas** | Personas que no conocen el consumo, mantenimiento ni decisiones asociadas al agua del negocio. | Presencial en el negocio o videollamada, con autorización de grabación. |
-| **Hogares y familias** | Persona adulta que paga, revisa o participa en decisiones sobre el recibo, el mantenimiento o el uso de agua del hogar. | **1 entrevista registrada** | Personas que no tienen experiencia ni responsabilidad sobre el consumo o mantenimiento del hogar. | Presencial o videollamada, con autorización de grabación. |
+| **Hogares y familias** | Persona adulta que paga, revisa o participa en decisiones sobre el recibo, el mantenimiento o el uso de agua del hogar. | **3 entrevistas registradas** | Personas que no tienen experiencia ni responsabilidad sobre el consumo o mantenimiento del hogar. | Presencial o videollamada, con autorización de grabación. |
 
 #### Segmento 1: PYMES y comercios locales
 
@@ -1033,42 +1033,44 @@ El Product Backlog reúne la totalidad de los requisitos especificados en la sec
 |       9 | US11          | Asignar un dispositivo a un Water Point               |                                3 |      1 |
 |      10 | US05          | Registrar una cuenta de suscriptor                    |                                3 |      1 |
 |      11 | US06          | Iniciar sesión en la aplicación móvil                 |                                2 |      1 |
-|      12 | US21          | Consultar el reporte de consumo del periodo           |                                5 |      2 |
-|      13 | US22          | Comparar el consumo entre periodos                    |                                5 |      2 |
-|      14 | US23          | Conocer el costo estimado del consumo                 |                                3 |      2 |
+|      12 | US21          | Consultar el reporte de consumo del periodo           |                                5 |      3 |
+|      13 | US22          | Comparar el consumo entre periodos                    |                                5 |      3 |
+|      14 | US23          | Conocer el costo estimado del consumo                 |                                3 |      3 |
 |      15 | US24          | Identificar consumo en horarios sin actividad         |                                5 |      2 |
 |      16 | US17          | Configurar el umbral de consumo                       |                                5 |      2 |
 |      17 | US18          | Limitar la frecuencia de las notificaciones           |                                3 |      2 |
 |      18 | US19          | Notificar la alerta a los usuarios autorizados        |                                3 |      2 |
 |      19 | US20          | Confirmar la atención de una alerta                   |                                3 |      2 |
-|      20 | US28          | Consultar el nivel del tanque de agua                 |                                3 |      2 |
-|      21 | US29          | Recibir aviso de nivel bajo en el tanque              |                                5 |      2 |
-|      22 | US13          | Organizar los dispositivos por local                  |                                3 |      2 |
+|      20 | US28          | Consultar el nivel del tanque de agua                 |                                3 |      3 |
+|      21 | US29          | Recibir aviso de nivel bajo en el tanque              |                                5 |      3 |
+|      22 | US13          | Organizar los dispositivos por local                  |                                3 |      3 |
 |      23 | US08          | Compartir el acceso con otro usuario                  |                                5 |      2 |
 |      24 | US35          | Registrar una incidencia                              |                                3 |      2 |
-|      25 | US31          | Contratar un plan de suscripción                      |                                5 |      3 |
-|      26 | US32          | Acceder a un periodo de prueba                        |                                3 |      3 |
-|      27 | US33          | Cambiar o cancelar el plan contratado                 |                                5 |      3 |
-|      28 | US34          | Consultar el historial de pagos                       |                                2 |      3 |
+|      25 | US31          | Contratar un plan de suscripción                      |                                5 |      2 |
+|      26 | US32          | Acceder a un periodo de prueba                        |                                3 |      2 |
+|      27 | US33          | Cambiar o cancelar el plan contratado                 |                                5 |      2 |
+|      28 | US34          | Consultar el historial de pagos                       |                                2 |      2 |
 |      29 | US30          | Conocer la predicción de reabastecimiento             |                                8 |      3 |
 |      30 | US25          | Recibir recomendaciones de ahorro                     |                                5 |      3 |
 |      31 | US26          | Compartir el reporte de consumo                       |                                3 |      3 |
-|      32 | US36          | Solicitar una visita técnica                          |                                5 |      3 |
-|      33 | US37          | Hacer seguimiento a una incidencia                    |                                3 |      3 |
+|      32 | US36          | Solicitar una visita técnica                          |                                5 |      2 |
+|      33 | US37          | Hacer seguimiento a una incidencia                    |                                3 |      2 |
 |      34 | US14          | Consultar el panel de monitoreo sin conexión          |                                5 |      3 |
 |      35 | US27          | Establecer un objetivo de sostenibilidad              |                                3 |      3 |
-|      36 | US07          | Recuperar el acceso a la cuenta                       |                                3 |      3 |
-|      37 | US09          | Actualizar los datos del perfil                       |                                2 |      3 |
-|      38 | US38          | Consultar los términos y condiciones del servicio     |                                2 |      3 |
+|      36 | US07          | Recuperar el acceso a la cuenta                       |                                3 |      2 |
+|      37 | US09          | Actualizar los datos del perfil                       |                                2 |      2 |
+|      38 | US38          | Consultar los términos y condiciones del servicio     |                                2 |      2 |
 
 **Resumen de la distribución**
 
-| Sprint | Cantidad de ítems | Story Points |
+| Sprint | User Stories | Story Points |
 |---|---:|---:|
-| Sprint 1 | 16 | 64 |
-| Sprint 2 | 16 | 63 |
-| Sprint 3 | 16 | 62 |
-| **Total** | **48** | **189** |
+| Sprint 1 | 11 | 40 |
+| Sprint 2 | 16 | 57 |
+| Sprint 3 | 11 | 48 |
+| **Total** | **38** | **145** |
+
+La asignación de Sprints refleja el avance real del equipo. En el Sprint 2 se adelantaron las historias de gestión de la cuenta (US07–US09), suscripciones (US31–US34) y soporte (US35–US38), que la aplicación móvil necesitaba para completar sus flujos, y se trasladaron al Sprint 3 las historias de reportes de consumo (US21–US23), tanques (US28 y US29) y organización por local (US13). Las Technical Stories y Spike Stories se atienden en el Sprint de las historias que habilitan: TS01 y TS08 en el Sprint 1; SP01, TS03, TS04 y TS07 en el Sprint 2; y SP02, TS05 y TS06 en el Sprint 3. TS02 se inicia en el Sprint 1 con el registro de dispositivos y se completa en el Sprint 3 con la gestión de Water Points y la actualización de dispositivos.
 
 ## 2.5. Strategic-Level Domain-Driven Design
 
@@ -1386,7 +1388,7 @@ El Container Diagram descompone el sistema Qlic en sus unidades desplegables, id
 | Landing Page | HTML5, CSS3 y JavaScript (sitio estático) | Presenta el modelo de negocio, la propuesta de valor, los planes y los videos About-the-Product y About-the-Team; incluye el llamado a la acción hacia la descarga de la aplicación. |
 | Mobile App (nativa) | Kotlin sobre Android | Experiencia nativa del suscriptor: panel de monitoreo, registro de dispositivos por QR, alertas, reportes y gestión de la suscripción. |
 | Mobile App (multiplataforma) | Flutter con Dart | Versión multiplataforma de la experiencia del suscriptor, que consume los mismos servicios RESTful. |
-| RESTful API | Spring Boot con Java | Expone los endpoints de todos los bounded contexts, aplica las reglas de negocio, autentica mediante token y coordina la integración con los servicios externos. |
+| RESTful API | Spring Boot con Kotlin sobre la JVM (Java 24), Spring Security y Spring Data JPA | Expone los endpoints de todos los bounded contexts, aplica las reglas de negocio, autentica mediante token y coordina la integración con los servicios externos. |
 | Base de datos relacional | PostgreSQL | Persiste cuentas, dispositivos, Water Points, lecturas, alertas, reportes, suscripciones e incidencias. |
 | Almacenamiento local del dispositivo | Almacenamiento nativo de la plataforma móvil | Conserva la última información sincronizada para permitir la consulta del panel de monitoreo sin conexión. |
 
@@ -1398,7 +1400,7 @@ El Container Diagram descompone el sistema Qlic en sus unidades desplegables, id
 | Mobile App (multiplataforma) | RESTful API | HTTPS/JSON con token de acceso en el encabezado de autorización. |
 | Dispositivos IoT | RESTful API | HTTPS/JSON hacia el endpoint de ingesta de lecturas. |
 | RESTful API | Base de datos relacional | JDBC sobre conexión cifrada. |
-| RESTful API | Proveedor de notificaciones push | HTTPS/JSON a través de la Anticorruption Layer del contexto Alerting. |
+| RESTful API | Proveedor de notificaciones push | HTTPS/JSON hacia Firebase Cloud Messaging, a través del gateway del contexto Notifications, que reacciona a los eventos de Alerting y Device Monitoring. |
 | RESTful API | Pasarela de pagos | HTTPS/JSON a través de la Anticorruption Layer del contexto Subscriptions. |
 | Mobile App | Almacenamiento local | API de almacenamiento de la plataforma. |
 | Landing Page | Visitante | HTTPS, contenido estático servido desde el proveedor de hosting. |
@@ -1420,6 +1422,8 @@ El Deployment Diagram muestra cómo los containers descritos se distribuyen sobr
 | Proveedor de nube (servicio de base de datos) | Producción | Base de datos relacional |
 | Infraestructura del suscriptor | Local u hogar | Dispositivos IoT instalados en los Water Points |
 | Infraestructura de terceros | Producción | Proveedor de notificaciones push y pasarela de pagos |
+
+En la implementación, estos nodos corresponden a los siguientes servicios: el Landing Page se publica en GitHub Pages; el RESTful API se ejecuta como servicio Docker en Render (región Oregon) y la base de datos relacional es una instancia PostgreSQL administrada por Render; las aplicaciones Android se distribuyen a los usuarios de prueba mediante Firebase App Distribution; y el proveedor de notificaciones push es Firebase Cloud Messaging. El detalle de cada despliegue se presenta en las secciones Software Deployment Evidence de cada Sprint (4.2.x.8).
 
 **Explicación del diagrama.** El despliegue distingue tres ámbitos de responsabilidad: la infraestructura del suscriptor, donde residen los sensores; la infraestructura gestionada por WASD en el proveedor de nube, donde se ejecutan el API y la base de datos; y la infraestructura de terceros, sobre la que el equipo no tiene control y cuya sustitución se previó mediante las Anticorruption Layers definidas en el diseño estratégico. Las aplicaciones móviles se distribuyen mediante Firebase App Distribution durante la etapa de validación, conforme a lo establecido para el alcance del proyecto.
 
@@ -1444,7 +1448,7 @@ workspace "Qlic" "Gestión inteligente del agua con IoT" {
             landing = container "Landing Page" "Presenta el modelo de negocio y los planes." "HTML5, CSS3, JavaScript"
             appNativa = container "Mobile App (nativa)" "Experiencia nativa del suscriptor." "Kotlin / Android"
             appMultiplataforma = container "Mobile App (multiplataforma)" "Versión multiplataforma de la experiencia del suscriptor." "Flutter / Dart"
-            api = container "RESTful API" "Expone los endpoints del dominio y aplica las reglas de negocio." "Spring Boot / Java"
+            api = container "RESTful API" "Expone los endpoints del dominio y aplica las reglas de negocio." "Spring Boot / Kotlin"
             db = container "Base de datos relacional" "Persiste cuentas, dispositivos, lecturas, alertas y suscripciones." "PostgreSQL" "Database"
         }
 
@@ -1500,7 +1504,7 @@ workspace "Qlic" "Gestión inteligente del agua con IoT" {
 
 ## 2.6. Tactical-Level Domain-Driven Design
 
-En esta sección el equipo presenta la perspectiva táctica del diseño de la solución Qlic. Para cada uno de los seis bounded contexts identificados en la sección 2.5 se detallan las clases que conforman sus cuatro capas, a manera de diccionario, explicando el propósito de cada una junto con sus atributos, métodos y relaciones. Se incluye además, por cada bounded context, el Component Diagram de C4 Model correspondiente a su container, el Class Diagram de UML del Domain Layer y el Database Diagram con los objetos de persistencia asociados.
+En esta sección el equipo presenta la perspectiva táctica del diseño de la solución Qlic. Para cada uno de los seis bounded contexts identificados en la sección 2.5, y para el contexto genérico Notifications incorporado durante la implementación, se detallan las clases que conforman sus cuatro capas, a manera de diccionario, explicando el propósito de cada una junto con sus atributos, métodos y relaciones. Se incluye además, por cada bounded context, el Component Diagram de C4 Model correspondiente a su container, el Class Diagram de UML del Domain Layer y el Database Diagram con los objetos de persistencia asociados.
 
 Los bounded contexts se presentan en el mismo orden de importancia adoptado en la sección 2.5.1.3, iniciando por los dos contextos core de la solución.
 
@@ -1561,7 +1565,8 @@ Alerting constituye el núcleo diferenciador de la solución. Su responsabilidad
 
 **Reglas de negocio implementadas en el dominio**
 
-- Una alerta se genera únicamente cuando la desviación se sostiene durante el periodo mínimo definido; las lecturas aisladas no la producen.
+- Una alerta se genera únicamente cuando la desviación se sostiene durante el periodo mínimo definido; las lecturas aisladas no la producen. En la implementación, el caudal es sostenido cuando dos lecturas consecutivas del mismo Water Point, registradas con menos de 30 minutos de diferencia, superan el umbral.
+- Cada lectura registrada se evalúa automáticamente al recibirse el evento `ConsumptionReadingRegisteredEvent`; una alerta activa solo se notifica de nuevo cuando su urgencia aumenta.
 - Ante ausencia de umbral definido por el suscriptor, `ConsumptionThreshold` se construye a partir de la línea base provista por `ConsumptionBaselineProvider`.
 - Una anomalía sobre un Water Point con alerta activa invoca `escalate` en lugar de crear una nueva instancia.
 - Una alerta en estado `ACKNOWLEDGED` cuya anomalía reaparece genera una nueva instancia enlazada mediante `linkTo`.
@@ -1591,6 +1596,8 @@ Alerting constituye el núcleo diferenciador de la solución. Su responsabilidad
 | `ConfigureThresholdCommandHandler` | Command Handler | Valida el valor recibido, registra el umbral con origen `USER_DEFINED` y lo persiste. |
 | `GetAlertsByAccountQuery` | Query | Solicita las alertas de una cuenta, con filtros de estado y periodo. |
 | `GetAlertsByAccountQueryHandler` | Query Handler | Recupera las alertas verificando que pertenezcan a la cuenta del solicitante. |
+| `LeakDetectionService` | Application Service | Calcula el umbral efectivo del Water Point, invoca `EvaluateConsumptionReadingCommandHandler` y, si la urgencia alcanza la mínima configurada, publica el evento que dispara la notificación push. Lo usan la evaluación manual y la evaluación automática de lecturas. |
+| `ConsumptionReadingRegisteredEventHandler` | Event Handler | Implementa `ConsumptionReadingConsumer`: tras confirmarse cada lectura, evalúa su caudal en una transacción propia, de modo que una falla de la evaluación nunca rechaza la lectura. |
 | `LeakAlertGeneratedEventHandler` | Event Handler | Reacciona a la generación de una alerta: determina los destinatarios habilitados y solicita el envío de la notificación a través de `NotificationGateway`. |
 | `IncidentResolvedEventHandler` | Event Handler | Reacciona a la resolución de una incidencia cerrando la alerta que la originó. |
 
@@ -1997,7 +2004,8 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 | `WaterTank` | Entity | Depósito de almacenamiento cuyo nivel es monitoreado por un dispositivo. |
 | `ConsumptionReading` | Entity | Lectura registrada por un dispositivo en un momento determinado. |
 | `Location` | Aggregate Root | Local u hogar del suscriptor que agrupa Water Points y declara su horario de actividad. |
-| `DeviceStatus` | Value Object (enum) | Estado operativo del dispositivo: `ACTIVE`, `DISCONNECTED`, `UNASSIGNED`. |
+| `DeviceStatus` | Value Object (enum) | Estado operativo del dispositivo: `ACTIVE`, `DISCONNECTED`, `UNASSIGNED`. En la implementación se representa con `ONLINE`, `OFFLINE`, `LOW_BATTERY` y `CALIBRATING`; la falta de Water Point se indica con `waterPointId` nulo. |
+| `SimulationScenario` | Value Object (enum) | Escenario del modo demostración de un dispositivo: `NORMAL` (perfil de consumo diario) o `LEAK` (caudal continuo sobre el umbral). Permite validar la solución con usuarios sin medidores físicos. |
 | `DeviceSerial` | Value Object | Identificador único del dispositivo, codificado en su código QR. |
 | `Volume` | Value Object | Cantidad de agua con su unidad de medida. |
 | `TankLevel` | Value Object | Nivel de un tanque expresado en porcentaje de su capacidad. |
@@ -2019,7 +2027,8 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 
 - Un `IoTDevice` se asocia a un único `WaterPoint` a la vez; la reasignación libera la anterior.
 - Un dispositivo no puede vincularse a más de una cuenta, condición validada por `DeviceRegistrationService`.
-- Un dispositivo que no reporta lecturas durante el periodo límite transiciona a `DISCONNECTED` y publica `DeviceDisconnectedEvent`.
+- Un dispositivo que no reporta lecturas durante el periodo límite (60 minutos) transiciona a `DISCONNECTED` (`OFFLINE`) y publica `DeviceDisconnectedEvent` una sola vez por desconexión; su siguiente lectura lo devuelve a `ONLINE`.
+- Solo un dispositivo asignado a un Water Point puede activar el modo demostración, porque las lecturas simuladas se registran por el mismo flujo que las reales.
 - La cantidad de dispositivos registrables está determinada por el plan vigente, consultado mediante `PlanEntitlementProvider`.
 
 #### 2.6.3.2. Interface Layer
@@ -2052,7 +2061,9 @@ Device Monitoring administra el ciclo de vida de los dispositivos IoT y garantiz
 | `GetDashboardQueryHandler` | Query Handler | Recupera dispositivos, últimas lecturas y estados, filtrando por local cuando se indica. |
 | `GetReadingsByPeriodQuery` | Query | Solicita las lecturas de un periodo, consumida por Consumption Analytics. |
 | `GetReadingsByPeriodQueryHandler` | Query Handler | Recupera las lecturas agregadas por Water Point para el periodo solicitado. |
-| `DeviceHealthCheckEventHandler` | Event Handler | Evalúa periódicamente el estado de conexión de los dispositivos y publica `DeviceDisconnectedEvent` cuando corresponde. |
+| `DeviceHealthCheckEventHandler` | Event Handler | Evalúa periódicamente el estado de conexión de los dispositivos y publica `DeviceDisconnectedEvent` cuando corresponde. Implementado como el servicio programado `DeviceConnectivityMonitor`, que se ejecuta cada 5 minutos. |
+| `ConfigureDeviceSimulationCommand` | Command | Solicita activar el modo demostración de un dispositivo con un escenario, o desactivarlo. |
+| `MeterSimulator` | Application Service | Servicio programado que, a intervalos regulares, registra una lectura por cada dispositivo en modo demostración mediante `RegisterReadingCommandHandler`, de modo que el panel, los reportes, la detección de fugas y las notificaciones se comportan como con un medidor real. |
 | `TankLevelEvaluationEventHandler` | Event Handler | Evalúa el nivel reportado por los tanques y publica `TankLevelLowEvent` al alcanzarse el valor crítico. |
 
 #### 2.6.3.4. Infrastructure Layer
@@ -2510,6 +2521,8 @@ IAM administra la identidad de los suscriptores y el acceso compartido a una mis
 | `ConfirmPasswordResetCommandHandler` | Command Handler | Valida la vigencia del token, actualiza la contraseña y lo invalida. |
 | `InviteUserCommand` | Command | Solicita invitar a una persona a acceder a una cuenta. |
 | `InviteUserCommandHandler` | Command Handler | Consulta el límite del plan, registra la invitación y dispara su notificación. |
+| `SwitchAccountCommand` | Command | Solicita abrir una sesión sobre una cuenta a la que el usuario tiene acceso, propia o compartida, sin volver a ingresar la contraseña. |
+| `SwitchAccountCommandHandler` | Command Handler | Verifica que el usuario sea el titular de la cuenta o un usuario autorizado y emite un token con el permiso correspondiente (`OWNER`, `OPERATOR` o `VIEWER`). |
 | `UpdateProfileCommand` | Command | Solicita actualizar los datos del perfil. |
 | `UpdateProfileCommandHandler` | Command Handler | Valida los datos obligatorios y persiste los cambios. |
 | `VerifyPermissionQuery` | Query | Solicita verificar si un usuario cuenta con un permiso sobre una cuenta. |
@@ -2873,6 +2886,213 @@ TechnicianRepository ..> Technician : administra >
 
 ---
 
+### 2.6.7. Bounded Context: Notifications
+
+Notifications entrega las notificaciones push en los celulares de los suscriptores. Durante la implementación del Sprint 3 el equipo separó esta responsabilidad del contexto Alerting, donde inicialmente se ubicaba como una Anticorruption Layer, porque además de las alertas de fuga debe avisar del nivel bajo de los tanques, y porque registrar los dispositivos, enviar los mensajes y auditar cada entrega es un problema propio que no forma parte de las reglas de detección de fugas. Es un contexto **genérico**: no contiene reglas del negocio del agua, reacciona a los eventos de dominio de Alerting y Device Monitoring y se integra con Firebase Cloud Messaging (FCM) mediante un gateway (TS06).
+
+#### 2.6.7.1. Domain Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `DeviceToken` | Aggregate Root | Token de registro de la aplicación móvil en un celular del suscriptor. Un mismo celular conserva un único token: registrarlo de nuevo lo asocia a la cuenta de la sesión y lo reactiva. Expone solo los últimos caracteres del token (`maskedToken`), porque es una credencial del dispositivo. |
+| `PushDelivery` | Entity | Registro de cada intento de envío: cuenta, token enmascarado, categoría, título, resultado, identificador del mensaje en el proveedor y código de error. |
+| `PushMessage` | Value Object | Contenido de una notificación: título, cuerpo, categoría y datos para que la aplicación abra la pantalla correspondiente (por ejemplo, el `alertId` o el `tankId`). |
+| `DevicePlatform` | Value Object (enum) | Plataforma del celular: `ANDROID`, `IOS` o `WEB`. |
+| `NotificationCategory` | Value Object (enum) | Motivo de la notificación: `LEAK_ALERT`, `TANK_LEVEL_LOW`, `DEVICE_OFFLINE` o `TEST`. |
+| `PushDeliveryStatus` | Value Object (enum) | Resultado de un intento: `SENT` (el proveedor aceptó el mensaje), `INVALID_TOKEN` (el proveedor rechazó el token), `FAILED` (falla temporal) o `DISABLED` (el entorno no tiene credenciales de Firebase). |
+| `GatewayResult` | Value Object | Respuesta del proveedor a un envío: estado, identificador del mensaje y código de error. |
+| `PushNotificationGateway` | Interface (puerto) | Abstracción del proveedor de notificaciones push, implementada en la capa de infraestructura. |
+| `DeviceTokenRepository` | Repository (interfaz) | Persistencia y búsqueda de tokens por valor y por cuenta. |
+| `PushDeliveryRepository` | Repository (interfaz) | Persistencia de los intentos de envío y consulta de los más recientes por cuenta. |
+| `DeviceTokenNotFoundException` | Domain Exception | El token no está registrado en la cuenta de la sesión (404). |
+
+**Reglas de negocio implementadas en el dominio**
+
+- Un token pertenece a una sola cuenta a la vez; si otro usuario inicia sesión en el mismo celular, el token pasa a su cuenta.
+- Cuando el proveedor rechaza un token, este se marca como inactivo con su fecha de invalidación y deja de recibir mensajes (TS06, escenario 2).
+- Cada intento de envío queda registrado con su resultado, también cuando Firebase no está configurado (TS06, escenario 1).
+- El token completo nunca se devuelve en las respuestas del API.
+
+#### 2.6.7.2. Interface Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `NotificationController` | Controller | Expone `POST`, `GET` y `DELETE /api/v1/notifications/device-tokens` para registrar, listar y dar de baja el celular de la sesión; `POST /api/v1/notifications/test` para enviar una notificación de prueba; y `GET /api/v1/notifications/deliveries` para consultar los últimos intentos de envío. |
+| `RegisterDeviceTokenResource` | Resource | Representación de entrada del token y la plataforma del celular. |
+| `DeviceTokenResource` | Resource | Representación de salida de un token registrado, con el token enmascarado y su estado. |
+| `PushDeliveryResource` | Resource | Representación de salida de un intento de envío. |
+
+#### 2.6.7.3. Application Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `PushNotificationService` | Application Service | Registra y da de baja tokens, y envía un mensaje a todos los celulares activos de una cuenta y a los destinatarios autorizados de la alerta. Cada envío se ejecuta en una transacción propia, invalida los tokens rechazados y registra el resultado en `PushDelivery`. |
+| `NotificationEventListeners` | Event Handler | Escucha `LeakAlertRaisedEvent` (Alerting), `TankLevelLowEvent` y `DeviceDisconnectedEvent` (Device Monitoring) después de que su transacción se confirma, arma el mensaje en el idioma configurado y solicita el envío. Una falla del envío no revierte la alerta ni la lectura que la originó. |
+
+#### 2.6.7.4. Infrastructure Layer
+
+| Clase | Categoría | Propósito |
+|---|---|---|
+| `FirebasePushNotificationGateway` | Adapter | Implementa `PushNotificationGateway` con el SDK Firebase Admin y traduce las respuestas de FCM a `PushDeliveryStatus`. |
+| `DisabledPushNotificationGateway` | Adapter | Implementación que se usa cuando el entorno no tiene credenciales de Firebase; registra los envíos como `DISABLED` sin interrumpir el servicio. |
+| `PushGatewayConfiguration` | Configuration | Elige el gateway según la variable `FIREBASE_CREDENTIALS_BASE64`, que contiene la clave de la cuenta de servicio de Firebase codificada en base64. |
+| `JpaDeviceTokenRepositoryImpl` | Repository Impl | Implementa `DeviceTokenRepository` mediante Spring Data JPA. |
+| `JpaPushDeliveryRepositoryImpl` | Repository Impl | Implementa `PushDeliveryRepository` mediante Spring Data JPA. |
+| `DeviceTokenEntity`, `PushDeliveryEntity` | Persistence Entity | Representaciones de persistencia del token y del intento de envío. |
+
+#### 2.6.7.5. Bounded Context Software Architecture Component Level Diagrams
+
+| Componente | Responsabilidad | Se comunica con |
+|---|---|---|
+| Notification Controller | Recibe las solicitudes de las aplicaciones móviles para registrar su token y consultar los envíos. | Push Notification Service |
+| Notification Event Listeners | Reaccionan a los eventos de alerta de fuga y de nivel bajo de tanque. | Push Notification Service |
+| Push Notification Service | Coordina el envío a los celulares de la cuenta y el registro de cada intento. | Repositorios, Push Gateway |
+| Push Gateway | Traduce el mensaje al formato del proveedor y entrega su respuesta. | Firebase Cloud Messaging (HTTPS) |
+| Repositorios | Guardan tokens e intentos de envío. | Base de datos PostgreSQL (JDBC) |
+
+```plantuml
+@startuml Notifications Components
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+Container(app, "Mobile App", "Kotlin / Flutter")
+System_Ext(fcm, "Firebase Cloud Messaging", "Proveedor de notificaciones push")
+ContainerDb(db, "Base de datos relacional", "PostgreSQL")
+Container_Boundary(api, "RESTful API - Notifications") {
+  Component(ctrl, "Notification Controller", "Spring MVC")
+  Component(listeners, "Notification Event Listeners", "Spring Events")
+  Component(service, "Push Notification Service", "Application Service")
+  Component(gateway, "Push Gateway", "Firebase Admin SDK")
+  Component(repos, "Token and Delivery Repositories", "Spring Data JPA")
+}
+Rel(app, ctrl, "Registra su token y consulta envíos", "HTTPS/JSON")
+Rel(listeners, service, "Solicita el envío")
+Rel(ctrl, service, "Usa")
+Rel(service, repos, "Lee y escribe")
+Rel(service, gateway, "Envía el mensaje")
+Rel(gateway, fcm, "Entrega la notificación", "HTTPS")
+Rel(repos, db, "Persiste", "JDBC")
+@enduml
+```
+
+El componente de eventos permite que Alerting y Device Monitoring publiquen lo ocurrido sin conocer cómo se entregan las notificaciones; el gateway aísla al resto del sistema del proveedor, de modo que cambiar FCM por otro servicio solo afecta a la capa de infraestructura.
+
+#### 2.6.7.6. Bounded Context Software Architecture Code Level Diagrams
+
+##### 2.6.7.6.1. Bounded Context Domain Layer Class Diagrams
+
+```plantuml
+@startuml Notifications Domain Layer
+
+enum DevicePlatform { ANDROID \n IOS \n WEB }
+enum NotificationCategory { LEAK_ALERT \n TANK_LEVEL_LOW \n TEST }
+enum PushDeliveryStatus { SENT \n INVALID_TOKEN \n FAILED \n DISABLED }
+
+class DeviceToken <<Aggregate Root>> {
+  - id: UUID
+  - accountId: UUID
+  - token: String
+  - platform: DevicePlatform
+  - active: Boolean
+  - registeredAt: Instant
+  - lastSentAt: Instant
+  - invalidatedAt: Instant
+  + register(accountId: UUID, platform: DevicePlatform)
+  + markSent()
+  + invalidate()
+  + maskedToken(): String
+}
+
+class PushDelivery <<Entity>> {
+  - id: UUID
+  - accountId: UUID
+  - deviceTokenId: UUID
+  - maskedToken: String
+  - category: NotificationCategory
+  - title: String
+  - status: PushDeliveryStatus
+  - providerMessageId: String
+  - errorCode: String
+  - attemptedAt: Instant
+}
+
+class PushMessage <<Value Object>> {
+  - title: String
+  - body: String
+  - category: NotificationCategory
+  - data: Map<String, String>
+}
+
+class GatewayResult <<Value Object>> {
+  - status: PushDeliveryStatus
+  - providerMessageId: String
+  - errorCode: String
+}
+
+interface PushNotificationGateway {
+  + send(token: String, message: PushMessage): GatewayResult
+}
+interface DeviceTokenRepository {
+  + save(deviceToken: DeviceToken): DeviceToken
+  + findByToken(token: String): DeviceToken
+  + findByAccountId(accountId: UUID): List<DeviceToken>
+  + delete(deviceToken: DeviceToken)
+}
+interface PushDeliveryRepository {
+  + save(delivery: PushDelivery): PushDelivery
+  + findRecentByAccountId(accountId: UUID, limit: Int): List<PushDelivery>
+}
+
+DeviceToken --> DevicePlatform
+PushDelivery --> NotificationCategory
+PushDelivery --> PushDeliveryStatus
+PushDelivery "0..*" --> "0..1" DeviceToken : se envió a >
+PushMessage --> NotificationCategory
+PushNotificationGateway ..> PushMessage : envía >
+PushNotificationGateway ..> GatewayResult : devuelve >
+DeviceTokenRepository ..> DeviceToken : administra >
+PushDeliveryRepository ..> PushDelivery : administra >
+
+@enduml
+```
+
+##### 2.6.7.6.2. Bounded Context Database Design Diagram
+
+| Tabla | Columnas principales | Constraints |
+|---|---|---|
+| `device_tokens` | `id` (PK), `account_id`, `token`, `platform`, `active`, `registered_at`, `last_sent_at`, `invalidated_at` | PK sobre `id` · `token` único · índice `idx_device_tokens_account` sobre `account_id` |
+| `push_deliveries` | `id` (PK), `account_id`, `device_token_id`, `masked_token`, `category`, `title`, `status`, `provider_message_id`, `error_code`, `attempted_at` | PK sobre `id` · índice `idx_push_deliveries_account` sobre (`account_id`, `attempted_at`) · `device_token_id` conserva la referencia aunque el token se elimine |
+
+```plantuml
+@startuml Notifications Database
+entity device_tokens {
+  * id : uuid <<PK>>
+  --
+  * account_id : uuid
+  * token : varchar <<UNIQUE>>
+  * platform : varchar(10)
+  * active : boolean
+  * registered_at : timestamp
+  last_sent_at : timestamp
+  invalidated_at : timestamp
+}
+entity push_deliveries {
+  * id : uuid <<PK>>
+  --
+  * account_id : uuid
+  device_token_id : uuid
+  * masked_token : varchar(16)
+  * category : varchar
+  * title : varchar
+  * status : varchar
+  provider_message_id : varchar(200)
+  error_code : varchar(80)
+  * attempted_at : timestamp
+}
+device_tokens ||..o{ push_deliveries
+@enduml
+```
+
+---
+
 ### Resumen de la sección 2.6
 
 | Bounded Context | Clasificación | Agregados | Clases de dominio | Endpoints expuestos | Tablas |
@@ -2883,5 +3103,6 @@ TechnicianRepository ..> Technician : administra >
 | Subscriptions | Supporting | 2 | 20 | 5 controladores + 1 consumidor | 4 |
 | IAM | Generic | 1 | 19 | 5 controladores | 5 |
 | Support | Supporting | 1 | 17 | 3 controladores | 3 |
+| Notifications | Generic | 1 | 11 | 1 controlador + 2 consumidores de eventos | 2 |
 
-La distribución evidencia la concentración de complejidad de dominio en los dos contextos core, conforme a lo establecido en el Candidate Context Discovery de la sección 2.5.1.1. En total, el modelo táctico comprende 8 agregados, 116 clases de dominio y 27 tablas de persistencia distribuidas en los seis bounded contexts.
+La distribución evidencia la concentración de complejidad de dominio en los dos contextos core, conforme a lo establecido en el Candidate Context Discovery de la sección 2.5.1.1. En total, el modelo táctico comprende 9 agregados, 127 clases de dominio y 29 tablas de persistencia distribuidas en los siete bounded contexts. Notifications se incorporó durante el Sprint 3 al separar el envío de notificaciones push del contexto Alerting.
