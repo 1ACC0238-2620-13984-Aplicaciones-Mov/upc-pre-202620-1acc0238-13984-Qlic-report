@@ -1,4 +1,4 @@
-# Capítulo IV: Product Implementation & Validation
+﻿# Capítulo IV: Product Implementation & Validation
 
 ## 4.1. Software Configuration Management
 
@@ -2284,7 +2284,7 @@ Los problemas se clasifican según tres grupos de criterios: heurísticas de usa
 | Distrito | San Juan de Lurigancho |
 | Segmento | Hogares y familias |
 | Fecha | 1 de diciembre de 2026 |
-| Inicio y duración en el video | 00:00 - DURACION_DEL_VIDEO |
+| Inicio y duración en el video | 00:00 - 05:12 |
 | Enlace del video | https://youtu.be/OZZ3BLNWCSU |
 | Captura del video | ![Entrevista de validación con Dick Isuiza](../images/interviews/entrevista-validacion-dick.png) |
 | Resumen | El entrevistado, del segmento Hogares y familias, también participó en el Needfinding, lo que permitió contrastar sus necesidades declaradas con su reacción frente a Qlic. Confirmó que controla el agua solo con el monto del recibo y recordó la fuga silenciosa en el tanque del inodoro, que tardó un fin de semana en ubicar. En la consulta del consumo, pidió verlo en la pantalla principal, comparado con meses anteriores y expresado en soles. Frente a la alerta de fuga, valoró que indique el lugar del problema y señaló que, además, debería mostrar desde cuándo se detecta, qué tan urgente es y cuánto dinero se pierde si no se atiende. Destacó la conversión del consumo a dinero para organizar el presupuesto familiar y comprobar si agrupar las lavadas le genera ahorro. Consideró necesario que las alertas también lleguen a su esposa y, al final, lo propuso como mejora, aunque la aplicación ya lo permite mediante la invitación de miembros, por lo que la opción no le resultó visible. Pidió información simple, sin datos técnicos, y un historial del consumo diario y mensual. Afirmó que usaría Qlic en su hogar con un plan básico, y que pasaría al avanzado si muestra el gasto diario; sus dudas son el precio y la precisión de las alertas. |
